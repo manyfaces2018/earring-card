@@ -5,15 +5,52 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>百臉 Manyfaces - 耳卡打孔模擬器</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
     <style>
+        /* 直接讀取 GitHub fonts/ 內的 5 支 .ttf 字型檔，並關閉瀏覽器假加粗 */
+        @font-face {
+            font-family: 'MF Noto Sans TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Sans TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Serif TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Serif TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Huninn';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         * {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
             user-select: none;
             -webkit-user-select: none;
+            font-synthesis: none;
         }
-        input {
+        input, textarea {
             user-select: auto;
             -webkit-user-select: auto;
         }
@@ -245,27 +282,32 @@
         </div>
 
         <div class="relative w-full flex-1 flex items-center overflow-hidden my-2">
-            <button type="button" onclick="scrollStep2Carousel(-1)" title="上一個版型" class="euro-btn hidden sm:flex absolute left-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white/95 hover:bg-orange-50">‹</button>
+            <button type="button" onclick="scrollStep2Carousel(-1)" title="上一個版型" class="flex absolute left-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white border-2 border-[#111111] rounded-xl shadow-[2.5px_2.5px_0px_#111111] hover:bg-orange-50">‹</button>
             <div id="step2-carousel" class="w-full h-full flex items-center overflow-x-auto no-scrollbar snap-x snap-mandatory px-6 gap-5 cursor-grab">
                 <!-- 由 JS 動態生成版型卡片 -->
             </div>
-            <button type="button" onclick="scrollStep2Carousel(1)" title="下一個版型" class="euro-btn hidden sm:flex absolute right-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white/95 hover:bg-orange-50">›</button>
+            <button type="button" onclick="scrollStep2Carousel(1)" title="下一個版型" class="flex absolute right-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white border-2 border-[#111111] rounded-xl shadow-[2.5px_2.5px_0px_#111111] hover:bg-orange-50">›</button>
         </div>
     </section>
 
     <!-- ==================== 第三關：客製化拖曳與文字 ==================== -->
     <section id="step3" class="hidden w-full flex-1 flex-col justify-between pt-3 max-w-md mx-auto relative overflow-hidden">
         <!-- 頂部導覽列 -->
-        <div class="flex items-center justify-between w-full px-4 z-20 shrink-0">
-            <div class="w-[82px] flex justify-start">
-                <button type="button" onclick="backToStep2()" class="euro-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5">
+        <div class="flex items-center justify-between w-full px-4 z-20 shrink-0 gap-2">
+            <div class="w-[74px] flex justify-start shrink-0">
+                <button type="button" onclick="backToStep2()" class="euro-btn px-2.5 py-1.5 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
                     <span>←</span> 上一頁
                 </button>
             </div>
-            <span id="step3-title-size" class="font-extrabold text-sm bg-white px-3 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111]"></span>
-            <div class="w-[82px] flex justify-end">
-                <span class="text-xs font-extrabold text-black/70 tracking-wider">STEP 3</span>
+            <span id="step3-title-size" class="font-extrabold text-[11px] bg-white px-2.5 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111] whitespace-nowrap truncate"></span>
+            <div class="w-[54px] flex justify-end shrink-0">
+                <span class="text-xs font-extrabold text-black/70 tracking-wider whitespace-nowrap">STEP 3</span>
             </div>
+        </div>
+
+        <!-- 尺寸跨級距浮動提示 -->
+        <div id="step3-unit-toast" class="hidden absolute top-14 left-4 right-4 z-40 pointer-events-none justify-center">
+            <div id="step3-unit-toast-text" class="bg-[#111111] text-white text-xs font-extrabold px-3.5 py-2 rounded-xl border-2 border-orange-400 shadow-[3px_3px_0px_#f97316] text-center leading-snug"></div>
         </div>
 
         <!-- 互動畫布區 -->
@@ -281,7 +323,8 @@
                         <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
                     </svg>
                 </button>
-                <button type="button" onclick="addLogoBox()" title="新增 LOGO 方塊" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-[10px] tracking-tighter bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">LOGO</button>
+                <button type="button" onclick="handleLogoUploadClick()" title="上傳 LOGO / 圖片 (JPG / PNG)" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-[10px] tracking-tighter bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">LOGO</button>
+                <input id="input-logo-file" type="file" accept="image/jpeg,image/png,image/jpg" class="hidden" onchange="handleLogoFileSelected(event)">
                 <button type="button" onclick="openBgColorModal()" title="變更背景顏色" class="euro-btn w-10 h-10 flex flex-col items-center justify-center font-black text-[10px] leading-none gap-0.5 bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
                     <span>BG</span>
                     <span id="bg-btn-dot" class="w-4 h-1.5 rounded-full border border-black" style="background-color:#ffffff;"></span>
@@ -389,27 +432,82 @@
 
             <!-- 材質選項 1：銅西卡 + 正面霧膜 -->
             <div id="mat-card-coated" onclick="selectMaterial('coated')" class="euro-card-orange p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-2">
-                        <input id="radio-mat-coated" type="radio" name="material-opt" checked>
-                        <span class="font-black text-sm text-gray-900">銅西卡 + 正面霧膜</span>
+                <div class="flex flex-col gap-2.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-1 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <input id="radio-mat-coated" type="radio" name="material-opt" checked>
+                                <span class="font-black text-sm text-gray-900">銅西卡 + 正面霧膜</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-extrabold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-300">基本價</span>
+                                <span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded border border-orange-300">熱銷推薦</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">紙質挺拔滑順，正面覆霧膜具防潑水與細緻絲絨觸感，色彩飽和度佳。</p>
+                        <div class="pl-6 mt-2">
+                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('coated')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
+                                觀看材質影片
+                            </button>
+                        </div>
                     </div>
-                    <span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded border border-orange-300">熱銷推薦</span>
+                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
+                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/coated.jpg" alt="銅西卡 + 正面霧膜" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
                 </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">紙質挺拔滑順，正面覆霧膜具防潑水與細緻絲絨觸感，色彩飽和度佳。</p>
             </div>
 
             <!-- 材質選項 2：頂級象牙 -->
             <div id="mat-card-ivory" onclick="selectMaterial('ivory')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1">
-                    <div class="flex items-center gap-2">
-                        <input id="radio-mat-ivory" type="radio" name="material-opt">
-                        <span class="font-black text-sm text-gray-900">頂級象牙</span>
+                <div class="flex flex-col gap-2.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-1 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <input id="radio-mat-ivory" type="radio" name="material-opt">
+                                <span class="font-black text-sm text-gray-900">頂級象牙</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span class="text-[10px] font-extrabold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-300">基本價</span>
+                                <span class="text-[10px] font-extrabold bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-300">文青質感</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">天生具備3-8%淺黃色，表面無上膜，不建議印深色底色。</p>
+                        <p id="ivory-dark-bg-warning" class="hidden text-[11px] font-extrabold text-orange-600 pl-6 mt-1.5 leading-snug">※ 偵測到您的底色偏深，建議改選銅西卡＋霧膜效果較佳</p>
+                        <div class="pl-6 mt-2">
+                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('ivory')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
+                                觀看材質影片
+                            </button>
+                        </div>
                     </div>
-                    <span class="text-[10px] font-extrabold bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-300">文青質感</span>
+                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
+                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/P_ivo_n330.jpg" alt="頂級象牙" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
                 </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">天生具備3-8%淺黃色，表面無上膜，不建議印深色底色。</p>
-                <p id="ivory-dark-bg-warning" class="hidden text-[11px] font-extrabold text-orange-600 pl-6 mt-1.5 leading-snug">※ 偵測到您的底色偏深，建議改選銅西卡＋霧膜效果較佳</p>
+            </div>
+
+            <!-- 材質選項 3：285g星幻紙 -->
+            <div id="mat-card-stardream" onclick="selectMaterial('stardream')" class="euro-card p-4 cursor-pointer transition-all">
+                <div class="flex flex-col gap-2.5">
+                    <div>
+                        <div class="flex items-center justify-between mb-1 gap-2">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <input id="radio-mat-stardream" type="radio" name="material-opt">
+                                <span class="font-black text-sm text-gray-900">285g星幻紙</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <span id="stardream-diff-badge" class="text-[10px] font-extrabold text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded border border-orange-300">+$150 起</span>
+                                <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded border border-amber-300">珠光質感</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">天生鵝黃色具備金屬光澤感。</p>
+                        <p id="stardream-dark-bg-warning" class="hidden text-[11px] font-extrabold text-orange-600 pl-6 mt-1.5 leading-snug">※ 偵測到您的底色偏深，建議改選銅西卡＋霧膜效果較佳</p>
+                        <div class="pl-6 mt-2">
+                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('stardream')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
+                                觀看材質影片
+                            </button>
+                        </div>
+                    </div>
+                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
+                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/stardream.jpg" alt="285g星幻紙" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
+                </div>
             </div>
         </div>
 
@@ -452,11 +550,11 @@
 
                 <div class="border-t border-orange-200 pt-2.5 space-y-1.5">
                     <div class="flex items-center justify-between text-xs font-bold text-gray-600">
-                        <span>原價(百臉幫你抓版型):</span>
+                        <span>原價:</span>
                         <span id="price-original" class="text-sm font-black text-gray-800">$1,200</span>
                     </div>
                     <div class="flex items-center justify-between text-xs font-extrabold text-orange-600">
-                        <span>我可以自己抓版型:</span>
+                        <span>線上排版價:</span>
                         <span id="price-self" class="text-base font-black text-orange-600">$1,000</span>
                     </div>
                 </div>
@@ -474,7 +572,8 @@
 
     <!-- ==================== 共用彈跳視窗 ==================== -->
     <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4">
-        <div class="euro-card w-full max-w-xs p-4 flex flex-col gap-3 bg-white">
+        <div class="euro-card w-full max-w-xs p-4 flex flex-col gap-3 bg-white relative">
+            <button type="button" id="modal-close-x" onclick="closeCustomModal()" aria-label="關閉" class="hidden absolute top-3 right-3 w-7 h-7 rounded-lg border-2 border-black bg-white font-black text-xs items-center justify-center">X</button>
             <h3 id="modal-title" class="font-black text-base text-gray-900">提示</h3>
             <p id="modal-message" class="text-xs font-bold text-gray-600 whitespace-pre-line leading-relaxed"></p>
             <input id="modal-input" type="text" class="hidden w-full border-2 border-black rounded-lg px-3 py-2 text-sm font-bold focus:border-orange-500 outline-none" placeholder="">
@@ -509,11 +608,17 @@
                 </div>
 
                 <div id="modal-font-row" class="hidden flex-col gap-1.5 pt-1 border-t border-gray-200">
-                    <span class="text-xs font-bold text-gray-600">字體</span>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gray-600">字體</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-weight="R" onclick="selectModalItemWeight('R')" class="item-weight-btn euro-btn w-7 h-6 text-[11px] font-black flex items-center justify-center bg-orange-100 border-orange-500" title="標準 (Regular)">R</button>
+                            <button type="button" data-weight="B" onclick="selectModalItemWeight('B')" class="item-weight-btn euro-btn w-7 h-6 text-[11px] font-black flex items-center justify-center bg-white" title="粗體 (Bold)">B</button>
+                        </div>
+                    </div>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" data-font="Noto Sans TC" onclick="selectModalItemFont('Noto Sans TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-bold bg-white" style="font-family:'Noto Sans TC', sans-serif;">思源黑體</button>
-                        <button type="button" data-font="Noto Serif TC" onclick="selectModalItemFont('Noto Serif TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-bold bg-white" style="font-family:'Noto Serif TC', serif;">思源宋體</button>
-                        <button type="button" data-font="Huninn" onclick="selectModalItemFont('Huninn')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-bold bg-white" style="font-family:'Huninn', sans-serif;">粉圓體</button>
+                        <button type="button" data-font="Noto Sans TC" onclick="selectModalItemFont('Noto Sans TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Noto Sans TC', sans-serif;">思源黑體</button>
+                        <button type="button" data-font="Noto Serif TC" onclick="selectModalItemFont('Noto Serif TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Noto Serif TC', serif;">思源宋體</button>
+                        <button type="button" data-font="Huninn" onclick="selectModalItemFont('Huninn')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Huninn', sans-serif;">粉圓體</button>
                     </div>
                 </div>
 
@@ -547,6 +652,19 @@
                     <button type="button" onclick="rotateModalItem()" class="euro-btn px-2.5 py-1 text-xs font-bold bg-white">↻ 旋轉 90°</button>
                 </div>
                 <button type="button" onclick="deleteModalItem()" class="mt-1 text-xs font-bold text-red-500 border border-red-300 rounded-lg py-1 bg-red-50">🗑️ 刪除此物件</button>
+            </div>
+
+            <div id="modal-confirm-order-controls" class="hidden flex-col gap-2.5 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                <div class="flex flex-col gap-1">
+                    <label for="modal-contact-input" class="text-xs font-extrabold text-gray-800">IG 帳號或 Email <span class="text-red-500">*</span></label>
+                    <input id="modal-contact-input" type="text" placeholder="請輸入真實 IG 帳號或完整 Email"
+                           class="w-full border-2 border-black rounded-lg px-3 py-2 text-xs font-bold focus:border-orange-500 outline-none bg-white">
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label for="modal-note-input" class="text-xs font-extrabold text-gray-800">留言給百臉 <span class="text-gray-400 font-bold">(選填)</span></label>
+                    <textarea id="modal-note-input" rows="3" placeholder="有任何急件需求、特殊疑問或想跟百臉說的話都可以寫在這裡喔～"
+                              class="w-full border-2 border-black rounded-lg px-3 py-2 text-xs font-bold focus:border-orange-500 outline-none bg-white resize-none"></textarea>
+                </div>
             </div>
 
             <div id="modal-bg-controls" class="hidden flex-col gap-2.5 bg-gray-50 p-3 rounded-xl border border-gray-200">
@@ -583,6 +701,11 @@
                         <button type="button" onclick="adjustHoleSpacing(1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
                     </div>
                 </div>
+            </div>
+
+            <div id="modal-video-controls" class="hidden flex-col gap-2 bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+                <video id="modal-material-video" class="w-full max-h-[280px] rounded-lg bg-black object-contain" controls playsinline muted loop preload="metadata"></video>
+                <p id="modal-video-fallback" class="hidden text-[11px] font-bold text-orange-600 text-center py-2">尚未偵測到影片檔，請確認已上傳對應 .mp4 至 GitHub 的 video 資料夾中。</p>
             </div>
 
             <div class="flex gap-2 mt-1">
@@ -634,6 +757,7 @@
             selectedHoleIdx: -1,
             hasTagHole: false,
             showEarringPreview: true,
+            hasShownLogoUploadTip: false,
             holes: [],
             customItems: [],
             material: 'coated',
@@ -788,9 +912,30 @@
         }
 
         function getFontFamilyCSS(fontKey) {
-            if (fontKey === 'Noto Serif TC') return "'Noto Serif TC', serif";
-            if (fontKey === 'Huninn') return "'Huninn', sans-serif";
-            return "'Noto Sans TC', sans-serif";
+            if (fontKey === 'Noto Serif TC') return "'MF Noto Serif TC', serif";
+            if (fontKey === 'Huninn') return "'MF Huninn', sans-serif";
+            return "'MF Noto Sans TC', sans-serif";
+        }
+
+        // 統一預覽與匯出 SVG 使用的 IG 圖示幾何路徑（viewBox 0 0 24 24，純填色）
+        const IG_ICON_PATHS_HTML = `
+            <path d="M7 1H17A6 6 0 0 1 23 7V17A6 6 0 0 1 17 23H7A6 6 0 0 1 1 17V7A6 6 0 0 1 7 1ZM7 3A4 4 0 0 0 3 7V17A4 4 0 0 0 7 21H17A4 4 0 0 0 21 17V7A4 4 0 0 0 17 3H7Z"/>
+            <path d="M12 7A5 5 0 1 1 7 12A5 5 0 0 1 12 7ZM12 9A3 3 0 1 0 15 12A3 3 0 0 0 12 9Z"/>
+            <circle cx="17.5" cy="6.5" r="1.2"/>
+        `;
+
+        // 依據字體與字重（預設 R）計算預覽文字樣式；粉圓體 B 以 0.1pt 同色圓角外框模擬加粗
+        function getPreviewTextStyle(item) {
+            const fontKey = item.font || 'Noto Sans TC';
+            const weight = item.weight === 'B' ? 'B' : 'R';
+            const color = item.color || '#000000';
+            const fontCss = getFontFamilyCSS(fontKey);
+            const cssWeight = (fontKey !== 'Huninn' && weight === 'B') ? '700' : '400';
+            const strokePx = (0.1 * (25.4 / 72) * PX_PER_MM).toFixed(3);
+            const strokeCss = (fontKey === 'Huninn' && weight === 'B')
+                ? `-webkit-text-stroke:${strokePx}px ${color}; paint-order:stroke fill; stroke-linejoin:round; stroke-linecap:round;`
+                : '';
+            return `font-family:${fontCss}; font-weight:${cssWeight}; line-height:1; color:${color}; ${strokeCss}`;
         }
 
         // ==================== 繪製橘色半透明耳環預覽圖 ====================
@@ -939,7 +1084,10 @@
         function scrollStep2Carousel(dir) {
             const carousel = document.getElementById('step2-carousel');
             if (!carousel) return;
-            carousel.scrollBy({ left: dir * 300, behavior: 'smooth' });
+            const prevSnap = carousel.style.scrollSnapType;
+            carousel.style.scrollSnapType = 'none';
+            carousel.scrollLeft += dir * 300;
+            carousel.style.scrollSnapType = prevSnap;
         }
 
         // 電腦版第二關支援滑鼠滾輪與按住拖曳左右切換版型
@@ -1001,6 +1149,7 @@
                 const w_mm = isLand ? Math.max(t.w, t.h) : Math.min(t.w, t.h);
                 const h_mm = isLand ? Math.min(t.w, t.h) : Math.max(t.w, t.h);
                 const holes = computeDefaultHoles(t.id, cfg.orientation, cfg.holeType, w_mm, h_mm);
+                const startQuote = getStartingQuoteForSize(w_mm, h_mm, 'coated', 0);
 
                 const previewScale = Math.min(180 / (w_mm * PX_PER_MM), 160 / (h_mm * PX_PER_MM), 1);
                 const pxW = w_mm * PX_PER_MM;
@@ -1017,7 +1166,10 @@
                     <div class="euro-card p-4 flex flex-col">
                         <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-3">
                             <span class="bg-black text-white text-[11px] font-extrabold px-2 py-0.5 rounded">${t.tag}</span>
-                            <span class="font-black text-sm">${t.label}</span>
+                            <div class="text-right leading-tight">
+                                <div class="font-black text-sm">${t.label}</div>
+                                <div class="text-[11px] font-extrabold text-orange-600">${startQuote.baseQty} 張 $${startQuote.selfPrice.toLocaleString()} 起</div>
+                            </div>
                         </div>
 
                         <div class="w-full h-[185px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center overflow-hidden mb-3">
@@ -1118,7 +1270,14 @@
         }
 
         function renderStep3Scene() {
-            document.getElementById('step3-title-size').innerText = `${state.cardW} x ${state.cardH} mm`;
+            const mods = getFinalMods(state.cardW, state.cardH);
+            const titleEl = document.getElementById('step3-title-size');
+            if (mods === 'ERROR_MIN_SIZE') {
+                titleEl.innerText = `${state.cardW} × ${state.cardH} mm｜無法裁切`;
+            } else {
+                const liveQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'coated', 0);
+                titleEl.innerText = `${state.cardW} × ${state.cardH} mm｜${mods} 單位 · $${liveQuote.selfPrice.toLocaleString()} 起`;
+            }
             document.getElementById('input-card-w').value = state.cardW;
             document.getElementById('input-card-h').value = state.cardH;
 
@@ -1172,7 +1331,7 @@
                 </div>`;
             });
 
-            // 客製化文字與 IG 圖示
+            // 客製化文字與 IG 圖示 / LOGO 圖片
             state.customItems.forEach((item, idx) => {
                 const leftPx = item.x * PX_PER_MM;
                 const topPx = item.y * PX_PER_MM;
@@ -1181,12 +1340,11 @@
                     : '';
                 if (item.type === 'text') {
                     const fontPx = item.size * (PX_PER_MM * 0.3527);
-                    const textColor = item.color || '#000000';
-                    const fontCss = getFontFamilyCSS(item.font);
+                    const textStyle = getPreviewTextStyle(item);
                     html += `
-                    <div class="custom-item absolute cursor-pointer whitespace-nowrap font-bold px-1"
+                    <div class="custom-item absolute cursor-pointer whitespace-nowrap"
                          data-idx="${idx}"
-                         style="left:${leftPx}px; top:${topPx}px; font-size:${fontPx}px; font-family:${fontCss}; color:${textColor}; ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
+                         style="left:${leftPx}px; top:${topPx}px; font-size:${fontPx}px; ${textStyle} ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
                         ${escapeHTML(item.text)}
                     </div>`;
                 } else if (item.type === 'ig') {
@@ -1196,22 +1354,29 @@
                     <div class="custom-item absolute cursor-pointer flex items-center justify-center"
                          data-idx="${idx}"
                          style="left:${leftPx}px; top:${topPx}px; width:${sizePx}px; height:${sizePx}px; ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
-                        <svg viewBox="0 0 24 24" class="w-full h-full pointer-events-none" fill="none" stroke="${igColor}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        <svg viewBox="0 0 24 24" class="w-full h-full pointer-events-none" fill="${igColor}" stroke="none">
+                            ${IG_ICON_PATHS_HTML}
                         </svg>
                     </div>`;
                 } else if (item.type === 'logo') {
                     const wPx = item.w * PX_PER_MM;
                     const hPx = item.h * PX_PER_MM;
-                    const fontSize = Math.max(7, Math.min(wPx * 0.24, hPx * 0.42, 14));
-                    html += `
-                    <div class="custom-item absolute cursor-pointer flex items-center justify-center font-black text-gray-700"
-                         data-idx="${idx}"
-                         style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; background-color:rgba(0,0,0,0.25); border-radius:5px; font-size:${fontSize}px; ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
-                        LOGO
-                    </div>`;
+                    if (item.imgDataUrl) {
+                        html += `
+                        <div class="custom-item absolute cursor-pointer flex items-center justify-center"
+                             data-idx="${idx}"
+                             style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
+                            <img src="${item.imgDataUrl}" alt="LOGO" class="w-full h-full object-contain pointer-events-none">
+                        </div>`;
+                    } else {
+                        const fontSize = Math.max(7, Math.min(wPx * 0.24, hPx * 0.42, 14));
+                        html += `
+                        <div class="custom-item absolute cursor-pointer flex items-center justify-center font-black text-gray-700"
+                             data-idx="${idx}"
+                             style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; background-color:rgba(0,0,0,0.25); border-radius:5px; font-size:${fontSize}px; ${selectedOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
+                            LOGO
+                        </div>`;
+                    }
                 }
             });
 
@@ -1595,7 +1760,36 @@
         }
 
         // ==================== 尺寸、吊牌孔與左側工具列功能 ====================
+        let step3UnitToastTimer = null;
+
+        function showStep3UnitToast(msg) {
+            const toast = document.getElementById('step3-unit-toast');
+            const textEl = document.getElementById('step3-unit-toast-text');
+            if (!toast || !textEl) return;
+            textEl.innerText = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            if (step3UnitToastTimer) clearTimeout(step3UnitToastTimer);
+            step3UnitToastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        function notifyIfUnitChanged(prevMods) {
+            const nextMods = getFinalMods(state.cardW, state.cardH);
+            if (typeof prevMods !== 'number' || typeof nextMods !== 'number' || prevMods === nextMods) return;
+            const quote = getStartingQuoteForSize(state.cardW, state.cardH, 'coated', 0);
+            const priceStr = `$${quote.selfPrice.toLocaleString()}`;
+            if (nextMods > prevMods) {
+                showStep3UnitToast(`尺寸跨級距囉！已變為 ${nextMods} 單位（基本量 ${quote.baseQty} 張，${priceStr} 起）`);
+            } else {
+                showStep3UnitToast(`太棒了，省一級距價格！已回到 ${nextMods} 單位（基本量共有${quote.baseQty} 張，${priceStr} 起）`);
+            }
+        }
+
         function adjustCardDim(axis, delta) {
+            const prevMods = getFinalMods(state.cardW, state.cardH);
             pushStep3History();
             if (axis === 'w') {
                 state.cardW = Math.max(10, Math.min(200, state.cardW + delta));
@@ -1603,15 +1797,18 @@
                 state.cardH = Math.max(10, Math.min(200, state.cardH + delta));
             }
             renderStep3Scene();
+            notifyIfUnitChanged(prevMods);
         }
 
         function manualCardDimChange() {
+            const prevMods = getFinalMods(state.cardW, state.cardH);
             pushStep3History();
             const wVal = parseInt(document.getElementById('input-card-w').value, 10);
             const hVal = parseInt(document.getElementById('input-card-h').value, 10);
             if (!isNaN(wVal)) state.cardW = Math.max(10, Math.min(200, wVal));
             if (!isNaN(hVal)) state.cardH = Math.max(10, Math.min(200, hVal));
             renderStep3Scene();
+            notifyIfUnitChanged(prevMods);
         }
 
         function toggleTagHole(enable) {
@@ -1707,7 +1904,7 @@
             renderStep3Items();
         }
 
-        // ==================== 新增文字 / IG / LOGO 與背景顏色 ====================
+        // ==================== 新增文字 / IG / 上傳圖片與背景顏色 ====================
         function addCustomText() {
             openCustomModal({
                 title: '新增文字',
@@ -1726,6 +1923,7 @@
                         y: Number(Math.max(6, state.cardH - 6).toFixed(2)),
                         size: 8,
                         font: 'Noto Sans TC',
+                        weight: 'R',
                         color: '#000000',
                         baseColor: '#000000',
                         lightness: 0,
@@ -1774,6 +1972,7 @@
                 y: yPos,
                 size: 8,
                 font: 'Noto Sans TC',
+                weight: 'R',
                 color: '#000000',
                 baseColor: '#000000',
                 lightness: 0,
@@ -1784,19 +1983,95 @@
             renderStep3Items();
         }
 
+        function handleLogoUploadClick() {
+            const fileInput = document.getElementById('input-logo-file');
+            if (!fileInput) return;
+            if (!state.hasShownLogoUploadTip) {
+                state.hasShownLogoUploadTip = true;
+                openCustomModal({
+                    title: '上傳圖片提醒',
+                    message: '功能僅模擬，實際印刷需要您額外提供高畫質檔案',
+                    showInput: false,
+                    onConfirm: () => {
+                        fileInput.value = '';
+                        fileInput.click();
+                    }
+                });
+            } else {
+                fileInput.value = '';
+                fileInput.click();
+            }
+        }
+
+        function handleLogoFileSelected(event) {
+            const file = event && event.target && event.target.files ? event.target.files[0] : null;
+            if (!file) return;
+
+            const isPng = file.type === 'image/png';
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    // 自動壓縮圖片（長邊上限 600px），保留 PNG 透明背景
+                    const maxDim = 600;
+                    let targetW = img.width;
+                    let targetH = img.height;
+                    if (targetW > maxDim || targetH > maxDim) {
+                        if (targetW >= targetH) {
+                            targetH = Math.round((targetH / targetW) * maxDim);
+                            targetW = maxDim;
+                        } else {
+                            targetW = Math.round((targetW / targetH) * maxDim);
+                            targetH = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(1, targetW);
+                    canvas.height = Math.max(1, targetH);
+                    const ctx = canvas.getContext('2d');
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    const mimeType = isPng ? 'image/png' : 'image/jpeg';
+                    const compressedDataUrl = isPng
+                        ? canvas.toDataURL('image/png')
+                        : canvas.toDataURL('image/jpeg', 0.85);
+
+                    const aspect = targetW / Math.max(1, targetH);
+                    let initW = 15;
+                    let initH = Number((initW / aspect).toFixed(1));
+                    if (initH > state.cardH * 0.7) {
+                        initH = Number((state.cardH * 0.7).toFixed(1));
+                        initW = Number((initH * aspect).toFixed(1));
+                    }
+
+                    pushStep3History();
+                    state.customItems.push({
+                        type: 'logo',
+                        x: Number((state.cardW / 2).toFixed(2)),
+                        y: Number((state.cardH / 2).toFixed(2)),
+                        w: Math.max(3, initW),
+                        h: Math.max(3, initH),
+                        aspect: aspect,
+                        imgDataUrl: compressedDataUrl,
+                        imgMimeType: mimeType,
+                        imgExt: isPng ? 'png' : 'jpg',
+                        rotation: 0
+                    });
+                    const newIdx = state.customItems.length - 1;
+                    state.selectedCustomIdx = newIdx;
+                    state.selectedHoleIdx = -1;
+                    renderStep3Items();
+                    openEditItemModal(newIdx);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
         function addLogoBox() {
-            pushStep3History();
-            state.customItems.push({
-                type: 'logo',
-                x: Number((state.cardW / 2).toFixed(2)),
-                y: Number((state.cardH / 2).toFixed(2)),
-                w: 15,
-                h: 10,
-                rotation: 0
-            });
-            state.selectedCustomIdx = state.customItems.length - 1;
-            state.selectedHoleIdx = -1;
-            renderStep3Items();
+            handleLogoUploadClick();
         }
 
         // ==================== 背景顏色設定 ====================
@@ -1929,24 +2204,45 @@
                 });
                 updateItemColorUI(item);
             } else if (item.type === 'logo') {
-                sizeRow.classList.add('hidden');
-                sizeRow.classList.remove('flex');
-                logoDims.classList.remove('hidden');
-                logoDims.classList.add('flex');
-                document.getElementById('modal-logo-w').value = item.w;
-                document.getElementById('modal-logo-h').value = item.h;
-                fontRow.classList.add('hidden');
-                fontRow.classList.remove('flex');
-                colorRow.classList.add('hidden');
-                colorRow.classList.remove('flex');
+                if (item.imgDataUrl) {
+                    sizeRow.classList.remove('hidden');
+                    sizeRow.classList.add('flex');
+                    sizeLabel.innerText = '圖片大小';
+                    sizeVal.innerText = `${item.w} mm`;
+                    logoDims.classList.add('hidden');
+                    logoDims.classList.remove('flex');
+                    fontRow.classList.add('hidden');
+                    fontRow.classList.remove('flex');
+                    colorRow.classList.add('hidden');
+                    colorRow.classList.remove('flex');
 
-                openCustomModal({
-                    title: '編輯 LOGO 方塊',
-                    message: '',
-                    showInput: false,
-                    showItemControls: true,
-                    onConfirm: () => { editingItemIdx = -1; }
-                });
+                    openCustomModal({
+                        title: '調整圖片大小',
+                        message: '點擊下方 - / + 可等比例調整圖片尺寸：',
+                        showInput: false,
+                        showItemControls: true,
+                        onConfirm: () => { editingItemIdx = -1; }
+                    });
+                } else {
+                    sizeRow.classList.add('hidden');
+                    sizeRow.classList.remove('flex');
+                    logoDims.classList.remove('hidden');
+                    logoDims.classList.add('flex');
+                    document.getElementById('modal-logo-w').value = item.w;
+                    document.getElementById('modal-logo-h').value = item.h;
+                    fontRow.classList.add('hidden');
+                    fontRow.classList.remove('flex');
+                    colorRow.classList.add('hidden');
+                    colorRow.classList.remove('flex');
+
+                    openCustomModal({
+                        title: '編輯 LOGO 方塊',
+                        message: '',
+                        showInput: false,
+                        showItemControls: true,
+                        onConfirm: () => { editingItemIdx = -1; }
+                    });
+                }
             }
         }
 
@@ -1960,6 +2256,13 @@
             } else if (item.type === 'ig') {
                 item.size = Number(Math.max(1.5, Math.min(20, item.size + delta * 0.5)).toFixed(1));
                 if (sizeVal) sizeVal.innerText = `${item.size} mm`;
+            } else if (item.type === 'logo' && item.imgDataUrl) {
+                const aspect = item.aspect || (item.w / Math.max(0.1, item.h));
+                const nextW = Number(Math.max(3, Math.min(state.cardW, item.w + delta * 1)).toFixed(1));
+                const nextH = Number(Math.max(2, nextW / aspect).toFixed(1));
+                item.w = nextW;
+                item.h = nextH;
+                if (sizeVal) sizeVal.innerText = `${item.w} mm`;
             }
             renderStep3Items();
         }
@@ -1989,8 +2292,18 @@
 
         function updateItemFontUI(item) {
             const curFont = item.font || 'Noto Sans TC';
+            const curWeight = item.weight === 'B' ? 'B' : 'R';
             document.querySelectorAll('.item-font-btn').forEach(btn => {
                 if (btn.dataset.font === curFont) {
+                    btn.classList.add('bg-orange-100', 'border-orange-500');
+                    btn.classList.remove('bg-white');
+                } else {
+                    btn.classList.remove('bg-orange-100', 'border-orange-500');
+                    btn.classList.add('bg-white');
+                }
+            });
+            document.querySelectorAll('.item-weight-btn').forEach(btn => {
+                if (btn.dataset.weight === curWeight) {
                     btn.classList.add('bg-orange-100', 'border-orange-500');
                     btn.classList.remove('bg-white');
                 } else {
@@ -2004,6 +2317,16 @@
             const item = state.customItems[editingItemIdx];
             if (!item || item.type !== 'text') return;
             item.font = fontKey;
+            // 切換字體時一律自動重置為標準字重 R
+            item.weight = 'R';
+            updateItemFontUI(item);
+            renderStep3Items();
+        }
+
+        function selectModalItemWeight(weightKey) {
+            const item = state.customItems[editingItemIdx];
+            if (!item || item.type !== 'text') return;
+            item.weight = (weightKey === 'B') ? 'B' : 'R';
             updateItemFontUI(item);
             renderStep3Items();
         }
@@ -2087,13 +2410,22 @@
             const msgEl = document.getElementById('modal-message');
             const inputEl = document.getElementById('modal-input');
             const itemCtrl = document.getElementById('modal-item-controls');
+            const confirmOrderCtrl = document.getElementById('modal-confirm-order-controls');
             const bgCtrl = document.getElementById('modal-bg-controls');
             const holeCtrl = document.getElementById('modal-hole-controls');
+            const videoCtrl = document.getElementById('modal-video-controls');
             const cancelBtn = document.getElementById('modal-cancel-btn');
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            const closeXBtn = document.getElementById('modal-close-x');
 
             titleEl.innerText = opts.title || '提示';
             msgEl.innerText = opts.message || '';
             msgEl.classList.toggle('hidden', !opts.message);
+            if (confirmBtn) confirmBtn.innerText = opts.confirmText || '確定';
+            if (closeXBtn) {
+                closeXBtn.classList.toggle('hidden', !opts.showVideoControls);
+                closeXBtn.classList.toggle('flex', Boolean(opts.showVideoControls));
+            }
 
             if (opts.showInput) {
                 inputEl.classList.remove('hidden');
@@ -2111,6 +2443,21 @@
             } else {
                 itemCtrl.classList.add('hidden');
                 itemCtrl.classList.remove('flex');
+            }
+
+            if (confirmOrderCtrl) {
+                if (opts.showConfirmOrderControls) {
+                    confirmOrderCtrl.classList.remove('hidden');
+                    confirmOrderCtrl.classList.add('flex');
+                    const cInput = document.getElementById('modal-contact-input');
+                    const nInput = document.getElementById('modal-note-input');
+                    if (cInput) cInput.value = opts.defaultContact || '';
+                    if (nInput) nInput.value = opts.defaultNote || '';
+                    setTimeout(() => { if (cInput && !cInput.value) cInput.focus(); }, 50);
+                } else {
+                    confirmOrderCtrl.classList.add('hidden');
+                    confirmOrderCtrl.classList.remove('flex');
+                }
             }
 
             if (opts.showBgControls) {
@@ -2131,6 +2478,21 @@
                 }
             }
 
+            if (videoCtrl) {
+                if (opts.showVideoControls) {
+                    videoCtrl.classList.remove('hidden');
+                    videoCtrl.classList.add('flex');
+                } else {
+                    videoCtrl.classList.add('hidden');
+                    videoCtrl.classList.remove('flex');
+                    const vidEl = document.getElementById('modal-material-video');
+                    if (vidEl) {
+                        vidEl.pause();
+                        vidEl.removeAttribute('src');
+                    }
+                }
+            }
+
             if (opts.showCancel) {
                 cancelBtn.classList.remove('hidden');
             } else {
@@ -2144,6 +2506,11 @@
 
         function closeCustomModal() {
             const modal = document.getElementById('custom-modal');
+            const vidEl = document.getElementById('modal-material-video');
+            if (vidEl) {
+                vidEl.pause();
+                vidEl.removeAttribute('src');
+            }
             modal.classList.add('hidden');
             modal.classList.remove('flex');
             modalConfirmCallback = null;
@@ -2179,22 +2546,26 @@
                 const topPx = item.y * PX_PER_MM;
                 if (item.type === 'text') {
                     const fontPx = item.size * (PX_PER_MM * 0.3527);
-                    const fontCss = getFontFamilyCSS(item.font);
-                    inner += `<div class="absolute whitespace-nowrap font-bold px-1" style="left:${leftPx}px; top:${topPx}px; font-size:${fontPx}px; font-family:${fontCss}; color:${item.color || '#000000'}; transform:translate(-50%, -50%) rotate(${item.rotation}deg);">${escapeHTML(item.text)}</div>`;
+                    const textStyle = getPreviewTextStyle(item);
+                    inner += `<div class="absolute whitespace-nowrap" style="left:${leftPx}px; top:${topPx}px; font-size:${fontPx}px; ${textStyle} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">${escapeHTML(item.text)}</div>`;
                 } else if (item.type === 'ig') {
                     const sizePx = item.size * PX_PER_MM;
                     inner += `<div class="absolute flex items-center justify-center" style="left:${leftPx}px; top:${topPx}px; width:${sizePx}px; height:${sizePx}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
-                        <svg viewBox="0 0 24 24" class="w-full h-full" fill="none" stroke="${item.color || '#000000'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        <svg viewBox="0 0 24 24" class="w-full h-full" fill="${item.color || '#000000'}" stroke="none">
+                            ${IG_ICON_PATHS_HTML}
                         </svg>
                     </div>`;
                 } else if (item.type === 'logo') {
                     const wPx = item.w * PX_PER_MM;
                     const hPx = item.h * PX_PER_MM;
-                    const fontSize = Math.max(7, Math.min(wPx * 0.24, hPx * 0.42, 14));
-                    inner += `<div class="absolute flex items-center justify-center font-black text-gray-700" style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; background-color:rgba(0,0,0,0.25); border-radius:5px; font-size:${fontSize}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);">LOGO</div>`;
+                    if (item.imgDataUrl) {
+                        inner += `<div class="absolute flex items-center justify-center" style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);">
+                            <img src="${item.imgDataUrl}" alt="LOGO" class="w-full h-full object-contain">
+                        </div>`;
+                    } else {
+                        const fontSize = Math.max(7, Math.min(wPx * 0.24, hPx * 0.42, 14));
+                        inner += `<div class="absolute flex items-center justify-center font-black text-gray-700" style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; background-color:rgba(0,0,0,0.25); border-radius:5px; font-size:${fontSize}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);">LOGO</div>`;
+                    }
                 }
             });
 
@@ -2223,6 +2594,12 @@
             const holeLabel = state.holeType === 'pin' ? '耳針孔' : '耳夾孔';
             const tagLabel = state.hasTagHole ? '含 5mm 吊牌孔' : '無吊牌孔';
             document.getElementById('step4-spec-summary').innerText = `尺寸：${state.cardW} x ${state.cardH} mm ｜ ${mods} 單位 ｜ ${holeLabel} ｜ ${tagLabel}`;
+            const baseQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'coated', 0);
+            const starQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'stardream', 0);
+            const starDiffBadge = document.getElementById('stardream-diff-badge');
+            if (starDiffBadge) {
+                starDiffBadge.innerText = `+$${(starQuote.selfPrice - baseQuote.selfPrice).toLocaleString()} 起`;
+            }
             selectMaterial(state.material || 'coated');
             showStep(4);
         }
@@ -2231,27 +2608,77 @@
             state.material = mat;
             const coatedCard = document.getElementById('mat-card-coated');
             const ivoryCard = document.getElementById('mat-card-ivory');
+            const stardreamCard = document.getElementById('mat-card-stardream');
             const coatedRadio = document.getElementById('radio-mat-coated');
             const ivoryRadio = document.getElementById('radio-mat-ivory');
+            const stardreamRadio = document.getElementById('radio-mat-stardream');
             const darkWarn = document.getElementById('ivory-dark-bg-warning');
+            const stardreamDarkWarn = document.getElementById('stardream-dark-bg-warning');
+
+            coatedCard.className = 'euro-card p-4 cursor-pointer transition-all';
+            ivoryCard.className = 'euro-card p-4 cursor-pointer transition-all';
+            if (stardreamCard) stardreamCard.className = 'euro-card p-4 cursor-pointer transition-all';
 
             if (mat === 'coated') {
                 coatedCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
-                ivoryCard.className = 'euro-card p-4 cursor-pointer transition-all';
                 coatedRadio.checked = true;
-            } else {
-                coatedCard.className = 'euro-card p-4 cursor-pointer transition-all';
+            } else if (mat === 'ivory') {
                 ivoryCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
                 ivoryRadio.checked = true;
+            } else if (mat === 'stardream' && stardreamCard && stardreamRadio) {
+                stardreamCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
+                stardreamRadio.checked = true;
             }
 
+            const bgLightness = hexToHsl(state.cardBg || '#ffffff').l;
             if (darkWarn) {
-                const bgLightness = hexToHsl(state.cardBg || '#ffffff').l;
                 if (mat === 'ivory' && bgLightness < 60) {
                     darkWarn.classList.remove('hidden');
                 } else {
                     darkWarn.classList.add('hidden');
                 }
+            }
+            if (stardreamDarkWarn) {
+                if (mat === 'stardream' && bgLightness < 60) {
+                    stardreamDarkWarn.classList.remove('hidden');
+                } else {
+                    stardreamDarkWarn.classList.add('hidden');
+                }
+            }
+        }
+
+        function getMaterialLabel(matKey) {
+            if (matKey === 'ivory') return '頂級象牙';
+            if (matKey === 'stardream') return '285g星幻紙';
+            return '銅西卡 + 正面霧膜';
+        }
+
+        function openMaterialVideoModal(matKey) {
+            const videoMap = {
+                coated: { title: '銅西卡 + 正面霧膜 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/coated.mp4' },
+                ivory: { title: '頂級象牙 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/P_ivo_n330.mp4' },
+                stardream: { title: '285g星幻紙 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/stardream.mp4' }
+            };
+            const info = videoMap[matKey] || videoMap.coated;
+            openCustomModal({
+                title: info.title,
+                message: '',
+                showInput: false,
+                showVideoControls: true,
+                confirmText: '關閉'
+            });
+            const vidEl = document.getElementById('modal-material-video');
+            const fallbackEl = document.getElementById('modal-video-fallback');
+            if (fallbackEl) fallbackEl.classList.add('hidden');
+            if (vidEl) {
+                vidEl.classList.remove('hidden');
+                vidEl.onerror = () => {
+                    vidEl.classList.add('hidden');
+                    if (fallbackEl) fallbackEl.classList.remove('hidden');
+                };
+                vidEl.src = info.src;
+                vidEl.load();
+                vidEl.play().catch(() => {});
             }
         }
 
@@ -2293,18 +2720,62 @@
             return Math.min(modsNormal, modsRotated);
         }
 
+        function getStartingQuoteForSize(w, h, material = 'coated', qtyStep = 0) {
+            const mods = getFinalMods(w, h);
+            const moldUnits = (typeof mods === 'number') ? mods : 1;
+            const baseQty = (moldUnits === 0.5) ? 500 : 250;
+            const qtyMultiplier = Math.pow(2, qtyStep);
+            const totalQty = baseQty * qtyMultiplier;
+
+            // 0.5 單位與 1 單位的 1 倍基本量基準價皆為 1 份基準價；2 單位以上依單位數等比放大
+            const unitFactor = (moldUnits <= 1) ? 1 : moldUnits;
+            const totalFactor = unitFactor * qtyMultiplier;
+
+            const isStardream = (material === 'stardream');
+            const baseSelf = isStardream ? 1150 : 1000;
+            const baseOriginal = isStardream ? 1300 : 1200;
+
+            let selfPrice = baseSelf;
+            let originalPrice = baseOriginal;
+
+            if (totalFactor > 1) {
+                originalPrice = Math.round(baseOriginal * totalFactor * 0.9);
+                selfPrice = Math.round(baseSelf * totalFactor * 0.89);
+            }
+
+            return {
+                baseQty,
+                moldUnits,
+                totalQty,
+                originalPrice,
+                selfPrice
+            };
+        }
+
         function computeMoldInfo() {
             const mods = getFinalMods(state.cardW, state.cardH);
             const moldUnits = (typeof mods === 'number') ? mods : 1;
-            return { baseQty: 500, moldUnits: moldUnits };
+            const baseQty = (moldUnits === 0.5) ? 500 : 250;
+            return { baseQty: baseQty, moldUnits: moldUnits };
+        }
+
+        function calculateQuotePrices() {
+            return getStartingQuoteForSize(state.cardW, state.cardH, state.material, state.qtyStep);
         }
 
         function goToStep5() {
             state.qtyStep = 0;
+            analytics.submitted = false;
+            const confirmBtn = document.getElementById('btn-confirm-order');
+            if (confirmBtn) {
+                confirmBtn.disabled = false;
+                confirmBtn.innerText = '確 認 製 作';
+                confirmBtn.classList.remove('opacity-70');
+            }
             document.getElementById('step5-preview-box').innerHTML = buildStaticCardPreviewHTML(240, 125);
             const holeLabel = state.holeType === 'pin' ? '耳針孔' : '耳夾孔';
             const tagLabel = state.hasTagHole ? '是 (5mm)' : '否';
-            const matLabel = state.material === 'coated' ? '銅西卡 + 正面霧膜' : '頂級象牙';
+            const matLabel = getMaterialLabel(state.material);
             document.getElementById('step5-spec-summary').innerHTML = `
                 <div>• 成品尺寸：${state.cardW} × ${state.cardH} mm</div>
                 <div>• 打孔款式：${holeLabel}（吊牌孔：${tagLabel}）</div>
@@ -2320,13 +2791,7 @@
         }
 
         function updatePricing() {
-            const { baseQty, moldUnits } = computeMoldInfo();
-            const multiplier = state.qtyStep + 1;
-            const totalQty = baseQty * multiplier;
-
-            const basePricePerUnit = (state.material === 'coated') ? 1000 : 1100;
-            const selfPrice = basePricePerUnit * moldUnits * multiplier;
-            const originalPrice = selfPrice + 200;
+            const { baseQty, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
 
             document.getElementById('qty-unit-label').innerText = `數量(基本量${baseQty})`;
             document.getElementById('qty-display').innerText = `${totalQty.toLocaleString()} 張`;
@@ -2418,18 +2883,49 @@
             sendAnalyticsPing(true);
         });
 
-        // ==================== 1:1 mm SVG 產生器（供 Illustrator 完稿用） ====================
-        function getFontDisplayName(fontKey) {
-            if (fontKey === 'Noto Serif TC') return '思源宋體 (Noto Serif TC)';
-            if (fontKey === 'Huninn') return '粉圓體 (Huninn)';
-            return '思源黑體 (Noto Sans TC)';
+        // ==================== 1:1 mm SVG 產生器（含 opentype.js 文字轉外框 <path>） ====================
+        const FONT_FILE_URLS = {
+            'Noto Sans TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf',
+            'Noto Sans TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf',
+            'Noto Serif TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf',
+            'Noto Serif TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf',
+            'Huninn|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf',
+            'Huninn|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf'
+        };
+        const loadedOpentypeFonts = {};
+
+        async function loadOpentypeFont(fontKey, weightKey) {
+            const normFont = fontKey || 'Noto Sans TC';
+            const normWeight = weightKey === 'B' ? 'B' : 'R';
+            const cacheKey = `${normFont}|${normWeight}`;
+            if (loadedOpentypeFonts[cacheKey]) return loadedOpentypeFonts[cacheKey];
+            const url = FONT_FILE_URLS[cacheKey] || FONT_FILE_URLS['Noto Sans TC|R'];
+            if (!window.opentype || !url) return null;
+            try {
+                const res = await fetch(url);
+                if (!res.ok) return null;
+                const buf = await res.arrayBuffer();
+                const parsed = window.opentype.parse(buf);
+                loadedOpentypeFonts[cacheKey] = parsed;
+                return parsed;
+            } catch (_) {
+                return null;
+            }
         }
 
-        function generateDesignSVG() {
+        function getFontDisplayName(fontKey, weightKey) {
+            const wLabel = weightKey === 'B' ? 'B' : 'R';
+            if (fontKey === 'Noto Serif TC') return `思源宋體 (Noto Serif TC - ${wLabel})`;
+            if (fontKey === 'Huninn') return `粉圓體 (Huninn - ${wLabel})`;
+            return `思源黑體 (Noto Sans TC - ${wLabel})`;
+        }
+
+        function generateDesignSVG(fontCache = loadedOpentypeFonts) {
             const w = state.cardW;
             const h = state.cardH;
             const ptToMm = 25.4 / 72; // 1pt = 0.352778mm
             const borderStrokeMm = (0.75 * ptToMm).toFixed(4);
+            const huninnBoldStrokeMm = (0.1 * ptToMm).toFixed(4);
 
             // 刀模圖層（耳孔與吊牌孔）
             let diecutSvg = '';
@@ -2450,36 +2946,62 @@
                 }
             });
 
-            // 圖文圖層（文字、IG 圖示、LOGO 方塊）
+            // 圖文圖層（文字轉外框 <path>、純填色 IG 圖示、LOGO 圖片／方塊）
             let artworkSvg = '';
             state.customItems.forEach(item => {
                 const rot = item.rotation || 0;
                 if (item.type === 'text') {
-                    const fontSizeMm = (item.size * ptToMm).toFixed(3);
+                    const fontSizeMmNum = item.size * ptToMm;
+                    const fontSizeMm = fontSizeMmNum.toFixed(3);
                     const fontFam = item.font || 'Noto Sans TC';
-                    artworkSvg += `    <text x="0" y="0" transform="translate(${item.x}, ${item.y}) rotate(${rot})" font-family="${fontFam}, sans-serif" font-size="${fontSizeMm}" font-weight="700" fill="${item.color || '#000000'}" text-anchor="middle" dominant-baseline="central">${escapeHTML(item.text)}</text>\n`;
+                    const weightKey = item.weight === 'B' ? 'B' : 'R';
+                    const fillColor = item.color || '#000000';
+                    const isHuninnBold = (fontFam === 'Huninn' && weightKey === 'B');
+                    const strokeAttrs = isHuninnBold
+                        ? ` stroke="${fillColor}" stroke-width="${huninnBoldStrokeMm}" stroke-linejoin="round" stroke-linecap="round"`
+                        : '';
+                    const otFont = fontCache ? fontCache[`${fontFam}|${weightKey}`] : null;
+
+                    if (otFont && typeof otFont.getPath === 'function') {
+                        const rawPath = otFont.getPath(String(item.text || ''), 0, 0, fontSizeMmNum);
+                        const bbox = rawPath.getBoundingBox();
+                        const cx = (bbox.x1 + bbox.x2) / 2;
+                        const cy = (bbox.y1 + bbox.y2) / 2;
+                        const pathData = rawPath.toPathData(3);
+                        artworkSvg += `    <path d="${pathData}" transform="translate(${item.x}, ${item.y}) rotate(${rot}) translate(${(-cx).toFixed(3)}, ${(-cy).toFixed(3)})" fill="${fillColor}"${strokeAttrs}/>\n`;
+                    } else {
+                        const fallbackWeight = (fontFam !== 'Huninn' && weightKey === 'B') ? '700' : '400';
+                        artworkSvg += `    <text x="0" y="0" transform="translate(${item.x}, ${item.y}) rotate(${rot})" font-family="${fontFam}, sans-serif" font-size="${fontSizeMm}" font-weight="${fallbackWeight}" fill="${fillColor}"${strokeAttrs} text-anchor="middle" dominant-baseline="central">${escapeHTML(item.text)}</text>\n`;
+                    }
                 } else if (item.type === 'ig') {
                     const s = item.size;
                     const half = (s / 2).toFixed(3);
                     const scale = (s / 24).toFixed(6);
-                    artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot}) translate(-${half}, -${half}) scale(${scale})" fill="none" stroke="${item.color || '#000000'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">\n`;
-                    artworkSvg += `      <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>\n`;
-                    artworkSvg += `      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>\n`;
-                    artworkSvg += `      <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>\n`;
+                    const igFill = item.color || '#000000';
+                    artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot}) translate(-${half}, -${half}) scale(${scale})" fill="${igFill}" stroke="none">\n`;
+                    artworkSvg += `      <path d="M7 1H17A6 6 0 0 1 23 7V17A6 6 0 0 1 17 23H7A6 6 0 0 1 1 17V7A6 6 0 0 1 7 1ZM7 3A4 4 0 0 0 3 7V17A4 4 0 0 0 7 21H17A4 4 0 0 0 21 17V7A4 4 0 0 0 17 3H7Z"/>\n`;
+                    artworkSvg += `      <path d="M12 7A5 5 0 1 1 7 12A5 5 0 0 1 12 7ZM12 9A3 3 0 1 0 15 12A3 3 0 0 0 12 9Z"/>\n`;
+                    artworkSvg += `      <circle cx="17.5" cy="6.5" r="1.2"/>\n`;
                     artworkSvg += `    </g>\n`;
                 } else if (item.type === 'logo') {
                     const hw = (item.w / 2).toFixed(3);
                     const hh = (item.h / 2).toFixed(3);
-                    const fs = Math.max(2, Math.min(item.w * 0.24, item.h * 0.42, 4.5)).toFixed(2);
-                    artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot})">\n`;
-                    artworkSvg += `      <rect x="-${hw}" y="-${hh}" width="${item.w}" height="${item.h}" rx="1.5" fill="rgba(0,0,0,0.25)"/>\n`;
-                    artworkSvg += `      <text x="0" y="0" font-family="Noto Sans TC, sans-serif" font-size="${fs}" font-weight="900" fill="#374151" text-anchor="middle" dominant-baseline="central">LOGO</text>\n`;
-                    artworkSvg += `    </g>\n`;
+                    if (item.imgDataUrl) {
+                        artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot})">\n`;
+                        artworkSvg += `      <image href="${item.imgDataUrl}" x="-${hw}" y="-${hh}" width="${item.w}" height="${item.h}" preserveAspectRatio="xMidYMid meet"/>\n`;
+                        artworkSvg += `    </g>\n`;
+                    } else {
+                        const fs = Math.max(2, Math.min(item.w * 0.24, item.h * 0.42, 4.5)).toFixed(2);
+                        artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot})">\n`;
+                        artworkSvg += `      <rect x="-${hw}" y="-${hh}" width="${item.w}" height="${item.h}" rx="1.5" fill="rgba(0,0,0,0.25)"/>\n`;
+                        artworkSvg += `      <text x="0" y="0" font-family="Noto Sans TC, sans-serif" font-size="${fs}" font-weight="900" fill="#374151" text-anchor="middle" dominant-baseline="central">LOGO</text>\n`;
+                        artworkSvg += `    </g>\n`;
+                    }
                 }
             });
 
             return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">
   <g id="card-background">
     <rect x="0" y="0" width="${w}" height="${h}" fill="${state.cardBg || '#ffffff'}" stroke="#000000" stroke-width="${borderStrokeMm}" />
   </g>
@@ -2490,78 +3012,129 @@ ${artworkSvg}  </g>
 </svg>`;
         }
 
-        // ==================== 第五關：確認製作與寄信 ====================
-        function handleConfirmProduction() {
-            const curIg = (state.userIg || '').trim();
-            if (!curIg || curIg.toLowerCase() === 'fun') {
-                openCustomModal({
-                    title: '請填寫聯絡方式',
-                    message: '確認製作需要您的真實 IG 帳號或完整 Email，方便百臉與您聯繫確認細節喔！',
-                    showInput: true,
-                    placeholder: '請輸入真實 IG 帳號或完整 Email',
-                    showCancel: true,
-                    onConfirm: (val) => {
-                        const contact = (val || '').trim();
-                        if (!contact || contact.toLowerCase() === 'fun') {
-                            openCustomModal({
-                                title: '聯絡方式未完成',
-                                message: '請填寫真實 IG 帳號或完整 Email（不能填 fun）才能送出確認製作喔！',
-                                showInput: false
-                            });
-                            return;
-                        }
-                        if (contact.includes('@') && contact.indexOf('@') > 0 && !contact.includes('.')) {
-                            openCustomModal({
-                                title: 'Email 格式有誤',
-                                message: '請輸入完整的 Email 地址（例如：name@gmail.com）或您的 IG 帳號。',
-                                showInput: false
-                            });
-                            return;
-                        }
-                        state.userIg = contact;
-                        const step1Input = document.getElementById('input-user-ig');
-                        if (step1Input) step1Input.value = contact;
-                        promptFinalConfirmAndSend();
-                    }
-                });
-                return;
-            }
-            promptFinalConfirmAndSend();
+        async function prepareFontsForExport() {
+            const textItems = state.customItems.filter(it => it.type === 'text');
+            const uniquePairs = new Map();
+            textItems.forEach(it => {
+                const fk = it.font || 'Noto Sans TC';
+                const wk = it.weight === 'B' ? 'B' : 'R';
+                uniquePairs.set(`${fk}|${wk}`, { fk, wk });
+            });
+            await Promise.all(
+                Array.from(uniquePairs.values()).map(({ fk, wk }) => loadOpentypeFont(fk, wk))
+            );
+            return loadedOpentypeFonts;
         }
 
-        function promptFinalConfirmAndSend() {
-            openCustomModal({
-                title: '確認送出製作？',
-                message: `系統將把您的設計圖檔 (SVG) 與規格寄送給百臉。\n聯絡帳號：${state.userIg}\n\n確定送出嗎？`,
-                showInput: false,
-                showCancel: true,
-                onConfirm: () => submitOrderToGAS()
+        function generateDesignJPG() {
+            return new Promise((resolve) => {
+                try {
+                    const svgStr = generateDesignSVG();
+                    const scale = 12; // 12 px/mm 高解析度輸出
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.max(120, Math.round(state.cardW * scale));
+                    canvas.height = Math.max(120, Math.round(state.cardH * scale));
+                    const ctx = canvas.getContext('2d');
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                    const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                    const url = URL.createObjectURL(svgBlob);
+                    const img = new Image();
+                    img.onload = () => {
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        URL.revokeObjectURL(url);
+                        const dataUrl = canvas.toDataURL('image/jpeg', 0.92);
+                        resolve(dataUrl.split(',')[1] || '');
+                    };
+                    img.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        resolve('');
+                    };
+                    img.src = url;
+                } catch (_) {
+                    resolve('');
+                }
             });
         }
 
-        async function submitOrderToGAS() {
+        // ==================== 第五關：確認製作與寄信 ====================
+        function handleConfirmProduction() {
+            openCustomModal({
+                title: '製作前溫馨提醒',
+                message: '1. 百臉還會再跟您對稿一次。\n2. 若有上傳圖片，請之後要提供高畫質圖(此模擬圖都會自動壓縮)\n3. 印刷成品與螢幕顏色有5-18%誤差值\n4. 裁切可能會有1-2mm誤差值\n5. 雷射雕刻打孔的邊緣會有些許燒焦痕(背面比較明顯)',
+                showInput: false,
+                showCancel: true,
+                confirmText: '我已了解，下一步',
+                onConfirm: () => openConfirmContactModal()
+            });
+        }
+
+        function openConfirmContactModal() {
+            const curIg = (state.userIg || '').trim();
+            const prefillContact = (curIg && curIg.toLowerCase() !== 'fun') ? curIg : '';
+
+            openCustomModal({
+                title: '確認製作與最終對稿聯絡',
+                message: '百臉還會找您做最終對稿，請輸入您的 IG 帳號或者信箱，這樣才能找到你喔！',
+                showInput: false,
+                showConfirmOrderControls: true,
+                defaultContact: prefillContact,
+                defaultNote: '',
+                showCancel: true,
+                confirmText: '確認送出',
+                onConfirm: () => {
+                    const contactEl = document.getElementById('modal-contact-input');
+                    const noteEl = document.getElementById('modal-note-input');
+                    const contact = contactEl ? contactEl.value.trim() : '';
+                    const customerNote = noteEl ? noteEl.value.trim() : '';
+
+                    if (!contact || contact.toLowerCase() === 'fun') {
+                        openCustomModal({
+                            title: '聯絡方式未完成',
+                            message: '請填寫真實 IG 帳號或完整 Email（不能填 fun）才能送出確認製作喔！',
+                            showInput: false,
+                            onConfirm: () => openConfirmContactModal()
+                        });
+                        return;
+                    }
+                    if (contact.includes('@') && contact.indexOf('@') > 0 && !contact.includes('.')) {
+                        openCustomModal({
+                            title: 'Email 格式有誤',
+                            message: '請輸入完整的 Email 地址（例如：name@gmail.com）或您的 IG 帳號。',
+                            showInput: false,
+                            onConfirm: () => openConfirmContactModal()
+                        });
+                        return;
+                    }
+
+                    state.userIg = contact;
+                    const step1Input = document.getElementById('input-user-ig');
+                    if (step1Input) step1Input.value = contact;
+                    submitOrderToGAS(customerNote);
+                }
+            });
+        }
+
+        async function submitOrderToGAS(customerNote = '') {
             const btn = document.getElementById('btn-confirm-order');
             if (btn) {
                 btn.disabled = true;
                 btn.innerText = '傳送設計中...';
             }
 
-            const { baseQty, moldUnits } = computeMoldInfo();
-            const multiplier = state.qtyStep + 1;
-            const totalQty = baseQty * multiplier;
-            const basePricePerUnit = (state.material === 'coated') ? 1000 : 1100;
-            const selfPrice = basePricePerUnit * moldUnits * multiplier;
-            const originalPrice = selfPrice + 200;
+            const { moldUnits, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
 
-            const matLabel = state.material === 'coated' ? '銅西卡 + 正面霧膜' : '頂級象牙';
+            const matLabel = getMaterialLabel(state.material);
             const holeLabel = state.holeType === 'pin' ? '耳針孔' : '耳夾孔';
             const tagLabel = state.hasTagHole ? '是 (5mm)' : '否';
 
             const textDetails = state.customItems
                 .filter(it => it.type === 'text')
-                .map((it, i) => `文字${i + 1}：「${it.text}」／字體：${getFontDisplayName(it.font)}／大小：${it.size}pt／色碼：${it.color || '#000000'}`);
+                .map((it, i) => `文字${i + 1}：「${it.text}」／字體：${getFontDisplayName(it.font, it.weight)}／大小：${it.size}pt／色碼：${it.color || '#000000'}`);
             const igItem = state.customItems.find(it => it.type === 'ig');
-            const igDetail = igItem ? `IG 圖示：${igItem.size}mm／色碼：${igItem.color || '#000000'}` : '無 IG 圖示';
+            const igColor = igItem ? (igItem.color || '#000000') : '無';
+            const igDetail = igItem ? `IG 圖示：${igItem.size}mm／色碼：${igColor}` : '無 IG 圖示';
 
             const specs = {
                 material: matLabel,
@@ -2569,13 +3142,24 @@ ${artworkSvg}  </g>
                 size: `${state.cardW} x ${state.cardH} mm (${moldUnits} 單位)`,
                 holeStyle: `${holeLabel}（吊牌孔：${tagLabel}）`,
                 bgColor: state.cardBg || '#ffffff',
+                igColor: igColor,
                 igDetail: igDetail,
                 textDetails: textDetails.length > 0 ? textDetails : ['無新增文字'],
                 originalPrice: `$${originalPrice.toLocaleString()}`,
-                selfPrice: `$${selfPrice.toLocaleString()}`
+                selfPrice: `$${selfPrice.toLocaleString()}`,
+                customerNote: customerNote || '無'
             };
-
-            const svgContent = generateDesignSVG();
+            await prepareFontsForExport();
+            const svgContent = generateDesignSVG(loadedOpentypeFonts);
+            const jpgBase64 = await generateDesignJPG();
+            const uploadedLogos = state.customItems
+                .filter(it => it.type === 'logo' && it.imgDataUrl)
+                .map((it, idx) => ({
+                    index: idx + 1,
+                    base64: it.imgDataUrl.split(',')[1] || '',
+                    mimeType: it.imgMimeType || 'image/png',
+                    ext: it.imgExt || 'png'
+                }));
 
             if (!GAS_WEB_APP_URL) {
                 if (btn) {
@@ -2593,7 +3177,9 @@ ${artworkSvg}  </g>
             analytics.submitted = true;
             const payload = buildAnalyticsPayload('submit_order', {
                 specs: specs,
-                svgContent: svgContent
+                svgContent: svgContent,
+                jpgBase64: jpgBase64,
+                uploadedLogos: uploadedLogos
             });
 
             try {
