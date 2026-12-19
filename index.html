@@ -54,6 +54,9 @@
             user-select: auto;
             -webkit-user-select: auto;
         }
+        html, body {
+            touch-action: manipulation;
+        }
         body {
             font-family: 'Noto Sans TC', sans-serif;
             background-color: #f8f9fa;
@@ -69,6 +72,9 @@
             flex-direction: column;
         }
         /* 歐美粗框立體卡片與按鈕風格 */
+        #step3 {
+            touch-action: manipulation;
+        }
         .euro-card {
             background: #ffffff;
             border: 2.5px solid #111111;
@@ -234,10 +240,11 @@
 
             <!-- IG 帳號輸入區 -->
             <div class="w-full bg-white border-2 border-[#111111] rounded-xl p-3 shadow-[2.5px_2.5px_0px_#111111]">
-                <label for="input-user-ig" class="block text-xs font-extrabold text-gray-800 mb-1.5">
-                    請輸入您的 IG 帳號 <span class="text-orange-600">（若無請輸入 fun）</span>
+                <label for="input-user-ig" class="block text-xs font-extrabold text-gray-800 mb-1.5 leading-snug">
+                    請輸入您的 IG 帳號<br>
+                    <span class="text-orange-600">（會自動帶入背卡內容喔，很方便）</span>
                 </label>
-                <input id="input-user-ig" type="text" placeholder="例如：@manyfaces2018 或 fun"
+                <input id="input-user-ig" type="text" placeholder="" oninput="handleStep1IgInput(this)"
                        class="w-full border-2 border-black rounded-lg px-3 py-2 text-sm font-bold focus:border-orange-500 outline-none bg-gray-50">
             </div>
 
@@ -271,7 +278,7 @@
 
         <!-- 底部英文標語 -->
         <div class="text-[11px] font-bold text-gray-400 tracking-[0.2em] uppercase mt-4">
-            MINIMALIST CARD SIMULATOR
+            ManyFaces
         </div>
     </section>
 
@@ -340,7 +347,7 @@
                     </svg>
                 </button>
                 <button type="button" onclick="handleLogoUploadClick()" title="上傳 LOGO / 圖片 (JPG / PNG)" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-[10px] tracking-tighter bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">LOGO</button>
-                <input id="input-logo-file" type="file" accept=".png,.jpg,.jpeg" class="hidden" onchange="handleLogoFileSelected(event)">
+                <input id="input-logo-file" type="file" accept="image/*" class="hidden" onchange="handleLogoFileSelected(event)">
                 <button type="button" onclick="openBgColorModal()" title="變更背景顏色" class="euro-btn w-10 h-10 flex flex-col items-center justify-center font-black text-[10px] leading-none gap-0.5 bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
                     <span>BG</span>
                     <span id="bg-btn-dot" class="w-4 h-1.5 rounded-full border border-black" style="background-color:#ffffff;"></span>
@@ -590,12 +597,37 @@
 
                 <div class="border-t border-orange-200 pt-2.5 space-y-1.5">
                     <div class="flex items-center justify-between text-xs font-bold text-gray-600">
-                        <span>原價:</span>
+                        <span>原價：</span>
                         <span id="price-original" class="text-sm font-black text-gray-800">$1,200</span>
                     </div>
-                    <div class="flex items-center justify-between text-xs font-extrabold text-orange-600">
-                        <span>線上排版價:</span>
-                        <span id="price-self" class="text-base font-black text-orange-600">$1,000</span>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700">
+                        <span>線上排版價：</span>
+                        <span id="price-self" class="text-sm font-black text-gray-900">$1,000</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-orange-600">
+                        <span>折扣碼優惠：</span>
+                        <span id="price-discount" class="text-sm font-black text-orange-600">$0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700 pt-1 border-t border-orange-200/70">
+                        <span>商品小計：</span>
+                        <span id="price-subtotal" class="text-sm font-black text-gray-900">$1,000</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700">
+                        <span>運費(賣貨便出貨，滿千免運)：</span>
+                        <span id="price-shipping" class="text-sm font-black text-gray-900">$0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-extrabold text-orange-600 pt-1 border-t border-orange-200/70">
+                        <span>應付總額：</span>
+                        <span id="price-total" class="text-base font-black text-orange-600">$1,000</span>
+                    </div>
+                    <!-- 折扣碼輸入區 -->
+                    <div class="pt-2 border-t border-orange-200/70 flex flex-col gap-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <input id="input-discount-code" type="text" placeholder="輸入折扣碼"
+                                   class="flex-1 min-w-0 border-2 border-black rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase focus:border-orange-500 outline-none bg-white">
+                            <button type="button" onclick="applyDiscountCode()" class="euro-btn px-3 py-1.5 text-xs font-extrabold bg-white hover:bg-orange-50 shrink-0">套用</button>
+                        </div>
+                        <div id="discount-status-msg" class="hidden text-[11px] font-extrabold text-orange-600"></div>
                     </div>
                 </div>
             </div>
@@ -605,7 +637,7 @@
             </button>
 
             <div class="text-[11px] font-bold text-gray-500 text-center leading-relaxed px-2">
-                ※ 請截圖此畫面私訊百臉 IG (@manyfaces2018) 討論後續製作細節！
+                下單後歡迎私訊百臉IG (manyfaces2018)
             </div>
         </div>
     </section>
@@ -723,6 +755,7 @@
                     <span class="text-xs font-bold text-gray-600">旋轉角度</span>
                     <button type="button" onclick="rotateModalItem()" class="euro-btn px-2.5 py-1 text-xs font-bold bg-white">↻ 旋轉 90°</button>
                 </div>
+                <button type="button" id="modal-recrop-btn" onclick="openRecropLogoModal()" class="hidden euro-btn w-full py-1.5 text-xs font-extrabold bg-orange-50 text-orange-700 border-orange-400">✂ 重新裁切</button>
                 <button type="button" id="modal-delete-btn" onclick="deleteModalItem()" class="mt-0.5 text-xs font-bold text-red-500 border border-red-300 rounded-lg py-1 bg-red-50">🗑️ 刪除此物件</button>
             </div>
 
@@ -850,6 +883,13 @@
         const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby5QwGGqG91vHcaNxftoNIbJbaEXKJ-9QxKIRejCsU75crtYh58UJMFnKw9Vko0pRTZkA/exec";
         const PX_PER_MM = 3.2;
 
+        // ★ 折扣碼設定區（可直接新增、刪除或修改）
+        const DISCOUNT_CODES = {
+            'MF999': { type: 'percent', value: 0.9, label: '再享 9 折優惠' },
+            // 未來想新增滿額折抵或不同折數，只要多加一行：
+            // 'MF100': { type: 'fixed', value: 100, label: '折抵 $100' }
+        };
+
         // 貼耳: 45x54, 80x27, 40x30
         // 垂墜: 90x54, 54x54, 80x80
         // 都有: 54x54, 70x54
@@ -862,7 +902,6 @@
             { id: '80x80', tag: '大方款', label: '80 x 80 mm', w: 80, h: 80, allowPortrait: true, styles: ['drop'] },
             { id: '70x54', tag: '適中款', label: '70 x 54 mm', w: 70, h: 54, allowPortrait: true, styles: ['both'] }
         ];
-
         const cardSettings = {};
         PRESET_TEMPLATES.forEach(t => {
             cardSettings[t.id] = {
@@ -870,6 +909,77 @@
                 holeType: 'pin'
             };
         });
+
+        // opentype.js 字型檔快取（供 SVG 轉外框使用）
+        const loadedOpentypeFonts = {};
+        const FONT_FILE_URLS = {
+            'Noto Sans TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf',
+            'Noto Sans TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf',
+            'Noto Serif TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf',
+            'Noto Serif TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf',
+            'Huninn|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf',
+            'Huninn|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf'
+        };
+        function loadOpentypeFont(fontKey, weightKey) {
+            const key = `${fontKey || 'Noto Sans TC'}|${weightKey === 'B' ? 'B' : 'R'}`;
+            if (loadedOpentypeFonts[key]) return Promise.resolve(loadedOpentypeFonts[key]);
+            const url = FONT_FILE_URLS[key] || FONT_FILE_URLS['Noto Sans TC|R'];
+            if (typeof opentype === 'undefined' || !url) return Promise.resolve(null);
+            return new Promise((resolve) => {
+                opentype.load(url, (err, font) => {
+                    if (!err && font) loadedOpentypeFonts[key] = font;
+                    resolve(err ? null : font);
+                });
+            });
+        }
+
+        // 使用軌跡追蹤狀態（傳送至 Google 試算表）
+        const analytics = {
+            sessionId: 'MF-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            currentStep: 1,
+            stepStartTime: Date.now(),
+            durations: { step1: 0, step2: 0, step3: 0, step4: 0, step5: 0 },
+            submitted: false
+        };
+        function buildAnalyticsPayload(action = 'track', extra = {}) {
+            const now = Date.now();
+            const elapsed = Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
+            const durations = Object.assign({}, analytics.durations);
+            const curKey = `step${analytics.currentStep}`;
+            if (durations[curKey] !== undefined) durations[curKey] += elapsed;
+            const totalSeconds = durations.step1 + durations.step2 + durations.step3 + durations.step4 + durations.step5;
+            return Object.assign({
+                action: action,
+                sessionId: analytics.sessionId,
+                igAccount: state.userIg || '',
+                lastStep: `Step ${analytics.currentStep}`,
+                durations: durations,
+                totalSeconds: totalSeconds
+            }, extra);
+        }
+
+        // 切換關卡頁面（Step 1 ~ Step 5）
+        function showStep(stepNum) {
+            const now = Date.now();
+            const prevKey = `step${analytics.currentStep}`;
+            if (analytics.durations[prevKey] !== undefined) {
+                analytics.durations[prevKey] += Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
+            }
+            analytics.currentStep = stepNum;
+            analytics.stepStartTime = now;
+
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`step${i}`);
+                if (!el) continue;
+                if (i === stepNum) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
+            }
+        }
 
         const state = {
             userIg: '',
@@ -893,8 +1003,21 @@
             holeGroups: [], // 每一組獨立耳孔：[{ left: {x, y}, right: {x, y} }, ...]
             customItems: [],
             material: 'coated',
-            qtyStep: 0
+            qtyStep: 0,
+            discountCode: ''
         };
+
+        // 取得客製化物件的自動防遮排序：LOGO 永遠排在文字與 IG 圖示下層，避免放入大圖遮住文字
+        function getOrderedCustomItemEntries() {
+            return state.customItems
+                .map((item, idx) => ({ item, idx }))
+                .sort((a, b) => {
+                    const rankA = a.item.type === 'logo' ? 0 : 1;
+                    const rankB = b.item.type === 'logo' ? 0 : 1;
+                    if (rankA !== rankB) return rankA - rankB;
+                    return a.idx - b.idx;
+                });
+        }
 
         // 將 holeGroups 正規化並同步更新 state.holes 與 state.holePairs
         function syncHoleGroupsState() {
@@ -1044,6 +1167,7 @@
                 r.checked = (r.value === 'no');
             });
             updateEarringEyeIcon();
+            addDefaultIgAndAccount(false);
             renderStep3Scene();
         }
 
@@ -1065,7 +1189,7 @@
             {
                 targetId: 'step3-right-toolbar',
                 title: '右側工具列',
-                desc: '1. <span class="text-orange-600 font-black">眼</span>：開關耳環與紅線\n2. <span class="text-orange-600 font-black">放大鏡</span>：雙指縮放，點此還原\n3. <span class="text-orange-600 font-black">上一步</span>：復原動作\n4. <span class="text-orange-600 font-black">重製</span>：全部清空（慎按！）',
+                desc: '1. <span class="text-orange-600 font-black">眼</span>：顯示/隱藏 [耳環模擬圖] and [印刷安全紅線]\n2. <span class="text-orange-600 font-black">放大鏡</span>：雙指縮放，點此還原\n3. <span class="text-orange-600 font-black">上一步</span>：復原動作\n4. <span class="text-orange-600 font-black">重製</span>：全部清空（慎按！）',
                 position: 'left'
             },
             {
@@ -1076,7 +1200,7 @@
             },
             {
                 targetId: 'step3-card',
-                title: '紅色虛線安全框提醒',
+                title: '印刷安全紅線',
                 desc: '重要圖文請放在<span class="text-orange-600 font-black">紅色虛線框內</span>，避免裁切時切到邊緣。\n\n之後隨時可點右上角「<span class="text-orange-600 font-black">?</span>」重播導覽！',
                 position: 'below'
             }
@@ -1410,19 +1534,34 @@
             ];
         }
 
-        // ==================== 頁面切換控制 ====================
-        function showStep(stepNum) {
-            recordAnalyticsStepChange(stepNum);
-            ['step1', 'step2', 'step3', 'step4', 'step5'].forEach((id, idx) => {
-                const el = document.getElementById(id);
-                if (idx + 1 === stepNum) {
-                    el.classList.remove('hidden');
-                    el.classList.add('flex');
-                } else {
-                    el.classList.add('hidden');
-                    el.classList.remove('flex');
-                }
-            });
+        // Step 1 IG 帳號輸入防呆：禁止輸入 @ 並彈出全域輕量 Toast
+        let globalToastTimer = null;
+        function showGlobalToast(msg, duration = 2000) {
+            let toastEl = document.getElementById('global-floating-toast');
+            if (!toastEl) {
+                toastEl = document.createElement('div');
+                toastEl.id = 'global-floating-toast';
+                toastEl.className = 'fixed top-16 left-4 right-4 z-[90] pointer-events-none flex justify-center';
+                toastEl.innerHTML = `<div id="global-floating-toast-text" class="bg-[#111111] text-white text-xs font-extrabold px-3.5 py-2 rounded-xl border-2 border-orange-400 shadow-[3px_3px_0px_#f97316] text-center leading-snug"></div>`;
+                document.body.appendChild(toastEl);
+            }
+            const textEl = document.getElementById('global-floating-toast-text');
+            if (textEl) textEl.innerText = msg;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            if (globalToastTimer) clearTimeout(globalToastTimer);
+            globalToastTimer = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, duration);
+        }
+
+        function handleStep1IgInput(inputEl) {
+            if (!inputEl) return;
+            if (inputEl.value.includes('@')) {
+                inputEl.value = inputEl.value.replace(/@/g, '');
+                showGlobalToast('IG帳號不用輸入@', 2000);
+            }
         }
 
         function selectEarringStyle(style) {
@@ -1625,6 +1764,7 @@
                 r.checked = (r.value === 'no');
             });
             updateEarringEyeIcon();
+            addDefaultIgAndAccount(false);
 
             showStep(3);
             setTimeout(() => {
@@ -1763,8 +1903,8 @@
                 });
             });
 
-            // 客製化文字與 IG 圖示 / LOGO 圖片（單擊藍線、雙擊編輯抽屜中橘線）
-            state.customItems.forEach((item, idx) => {
+            // 客製化文字與 IG 圖示 / LOGO 圖片（自動防遮：LOGO 永遠排在文字與 IG 圖示下層；單擊藍線、雙擊編輯抽屜中橘線）
+            getOrderedCustomItemEntries().forEach(({ item, idx }) => {
                 const leftPx = item.x * PX_PER_MM;
                 const topPx = item.y * PX_PER_MM;
                 const isEditingThis = isBottomSheetActive && editingItemIdx === idx;
@@ -2051,35 +2191,6 @@
                     startPanX = panX;
                     startPanY = panY;
                 } else if (e.touches.length === 1 && userZoom > 1.01) {
-                    if (e.target.closest('.custom-item') || e.target.closest('.hole-item') || e.target.closest('#tag-hole-item')) return;
-                    isSinglePanning = true;
-                    panStartX = e.touches[0].clientX;
-                    panStartY = e.touches[0].clientY;
-                    startPanX = panX;
-                    startPanY = panY;
-                }
-            }, { passive: true });
-
-            canvasArea.addEventListener('touchmove', (e) => {
-                if (isPinching && e.touches.length === 2) {
-                    e.preventDefault();
-                    const t0 = e.touches[0];
-                    const t1 = e.touches[1];
-                    const curDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
-                    const curMidX = (t0.clientX + t1.clientX) / 2;
-                    const curMidY = (t0.clientY + t1.clientY) / 2;
-
-                    userZoom = Math.max(0.75, Math.min(3.0, Number((startZoom * (curDist / startDist)).toFixed(2))));
-                    if (!isBottomSheetActive && Math.abs(userZoom - 1) < 0.03) {
-                        userZoom = 1;
-                        panX = 0;
-                        panY = 0;
-                    } else {
-                        panX = startPanX + (curMidX - startMidX);
-                        panY = startPanY + (curMidY - startMidY);
-                    }
-                    applyStep3WrapperTransform(true);
-                } else if (isSinglePanning && e.touches.length === 1 && userZoom > 1.01) {
                     e.preventDefault();
                     panX = startPanX + (e.touches[0].clientX - panStartX);
                     panY = startPanY + (e.touches[0].clientY - panStartY);
@@ -2091,6 +2202,16 @@
                 if (e.touches.length < 2) isPinching = false;
                 if (e.touches.length === 0) isSinglePanning = false;
             });
+
+            // 防止手機瀏覽器在方格區或工具列連點兩下時觸發「整個網頁放大」
+            const step3El = document.getElementById('step3');
+            if (step3El) {
+                step3El.addEventListener('dblclick', (e) => {
+                    if (!e.target.closest('input, textarea')) {
+                        e.preventDefault();
+                    }
+                }, { passive: false });
+            }
         })();
 
         function bindStep3Interactions() {
@@ -2708,24 +2829,31 @@
             });
         }
 
-        function addIGIcon() {
-            const existingIdx = state.customItems.findIndex(item => item.type === 'ig');
-            if (existingIdx !== -1) {
-                state.selectedCustomIdx = existingIdx;
-                state.selectedHoleIdx = -1;
-                updateCustomSelectionVisuals();
-                openEditItemModal(existingIdx);
-                return;
+        function measureTextWidthMm(text, sizePt, fontKey, weightKey) {
+            try {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                const fontPx = sizePt * (PX_PER_MM * 0.3527);
+                const fontCss = getFontFamilyCSS(fontKey || 'Noto Sans TC');
+                const cssWeight = (fontKey !== 'Huninn' && weightKey === 'B') ? '700' : '400';
+                ctx.font = `${cssWeight} ${fontPx}px ${fontCss}`;
+                return ctx.measureText(String(text || '')).width / PX_PER_MM;
+            } catch (_) {
+                return Math.max(8, String(text || '').length * 1.9);
             }
-            pushStep3History();
+        }
+
+        function addDefaultIgAndAccount(selectAfter = false) {
             const yPos = Number(Math.max(6, state.cardH - 6).toFixed(2));
             const igAccountText = (state.userIg || 'fun').trim();
             const iconSize = 3;
-            const gap = 1.5;
-            const estTextW = Math.min(Math.max(state.cardW - 14, 8), Math.max(8, igAccountText.length * 1.9));
-            const totalW = iconSize + gap + estTextW;
-            const iconX = Number(Math.max(5, (state.cardW - totalW) / 2 + iconSize / 2).toFixed(2));
-            const textX = Number(Math.min(state.cardW - 5, iconX + iconSize / 2 + gap + estTextW / 2).toFixed(2));
+            const gap = 1;
+            const textSizePt = 8;
+            const realTextW = measureTextWidthMm(igAccountText, textSizePt, 'Noto Sans TC', 'R');
+            const totalW = iconSize + gap + realTextW;
+            const startX = (state.templateId === '80x27') ? 6 : (state.cardW - totalW) / 2;
+            const iconX = Number((startX + iconSize / 2).toFixed(2));
+            const textX = Number((startX + iconSize + gap + realTextW / 2).toFixed(2));
 
             state.customItems.push({
                 type: 'ig',
@@ -2742,7 +2870,7 @@
                 text: igAccountText,
                 x: textX,
                 y: yPos,
-                size: 8,
+                size: textSizePt,
                 font: 'Noto Sans TC',
                 weight: 'R',
                 color: '#000000',
@@ -2750,8 +2878,24 @@
                 lightness: 0,
                 rotation: 0
             });
-            state.selectedCustomIdx = state.customItems.length - 2;
-            state.selectedHoleIdx = -1;
+
+            if (selectAfter) {
+                state.selectedCustomIdx = state.customItems.length - 2;
+                state.selectedHoleIdx = -1;
+            }
+        }
+
+        function addIGIcon() {
+            const existingIdx = state.customItems.findIndex(item => item.type === 'ig');
+            if (existingIdx !== -1) {
+                state.selectedCustomIdx = existingIdx;
+                state.selectedHoleIdx = -1;
+                updateCustomSelectionVisuals();
+                openEditItemModal(existingIdx);
+                return;
+            }
+            pushStep3History();
+            addDefaultIgAndAccount(true);
             renderStep3Items();
             showStep3UnitToast('雙擊物件可調整字體、顏色與大小');
         }
@@ -2761,25 +2905,18 @@
             if (!fileInput) return;
             if (!state.hasShownLogoUploadTip) {
                 state.hasShownLogoUploadTip = true;
-                openCustomModal({
-                    title: '上傳圖片提醒',
-                    message: '功能僅模擬，實際印刷需要您額外提供高畫質檔案',
-                    showInput: false,
-                    onConfirm: () => {
-                        fileInput.value = '';
-                        fileInput.click();
-                    }
-                });
-            } else {
-                fileInput.value = '';
-                fileInput.click();
+                showStep3UnitToast('此圖僅供模擬，印刷需另提供高畫質檔案');
             }
+            fileInput.value = '';
+            fileInput.click();
         }
 
         // 內建圖片裁切狀態與互動控制
         const cropState = {
             img: null,
+            origDataUrl: '',
             isPng: false,
+            recropIdx: -1,
             imgLeft: 0,
             imgTop: 0,
             imgDispW: 0,
@@ -2935,6 +3072,27 @@
                 : canvas.toDataURL('image/jpeg', 0.85);
 
             const aspect = targetW / Math.max(1, targetH);
+            const recropIdx = cropState.recropIdx;
+
+            pushStep3History();
+            if (recropIdx >= 0 && state.customItems[recropIdx] && state.customItems[recropIdx].type === 'logo') {
+                const targetItem = state.customItems[recropIdx];
+                const newH = Number(Math.max(2, Math.min(state.cardH * 0.9, targetItem.w / aspect)).toFixed(1));
+                targetItem.imgDataUrl = compressedDataUrl;
+                targetItem.origImgDataUrl = cropState.origDataUrl || targetItem.origImgDataUrl || compressedDataUrl;
+                targetItem.imgMimeType = mimeType;
+                targetItem.imgExt = isPng ? 'png' : 'jpg';
+                targetItem.aspect = aspect;
+                targetItem.h = newH;
+                state.selectedCustomIdx = recropIdx;
+                state.selectedHoleIdx = -1;
+                cropState.img = null;
+                cropState.recropIdx = -1;
+                renderStep3Items();
+                openEditItemModal(recropIdx);
+                return;
+            }
+
             let initW = 15;
             let initH = Number((initW / aspect).toFixed(1));
             if (initH > state.cardH * 0.7) {
@@ -2942,7 +3100,6 @@
                 initW = Number((initH * aspect).toFixed(1));
             }
 
-            pushStep3History();
             state.customItems.push({
                 type: 'logo',
                 x: Number((state.cardW / 2).toFixed(2)),
@@ -2951,6 +3108,7 @@
                 h: Math.max(3, initH),
                 aspect: aspect,
                 imgDataUrl: compressedDataUrl,
+                origImgDataUrl: cropState.origDataUrl || compressedDataUrl,
                 imgMimeType: mimeType,
                 imgExt: isPng ? 'png' : 'jpg',
                 rotation: 0
@@ -2959,6 +3117,7 @@
             state.selectedCustomIdx = newIdx;
             state.selectedHoleIdx = -1;
             cropState.img = null;
+            cropState.recropIdx = -1;
             renderStep3Items();
             showStep3UnitToast('雙擊圖片可重新調整大小與角度');
             openEditItemModal(newIdx);
@@ -2974,7 +3133,9 @@
                 const img = new Image();
                 img.onload = () => {
                     cropState.img = img;
+                    cropState.origDataUrl = e.target.result;
                     cropState.isPng = isPng;
+                    cropState.recropIdx = -1;
 
                     const cropImgEl = document.getElementById('crop-source-img');
                     if (cropImgEl) {
@@ -2998,6 +3159,40 @@
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
+        }
+
+        function openRecropLogoModal() {
+            const idx = editingItemIdx;
+            const item = state.customItems[idx];
+            if (!item || item.type !== 'logo' || !item.imgDataUrl) return;
+            const srcUrl = item.origImgDataUrl || item.imgDataUrl;
+            const isPng = (item.imgMimeType === 'image/png' || item.imgExt === 'png');
+
+            const img = new Image();
+            img.onload = () => {
+                cropState.img = img;
+                cropState.origDataUrl = srcUrl;
+                cropState.isPng = isPng;
+                cropState.recropIdx = idx;
+
+                const cropImgEl = document.getElementById('crop-source-img');
+                if (cropImgEl) cropImgEl.src = srcUrl;
+
+                openCustomModal({
+                    title: '重新裁切圖片',
+                    message: '',
+                    showInput: false,
+                    showCropControls: true,
+                    showCancel: true,
+                    confirmText: '確認裁切',
+                    onConfirm: () => finalizeCroppedLogo()
+                });
+
+                requestAnimationFrame(() => {
+                    setTimeout(resetCropBoxFull, 30);
+                });
+            };
+            img.src = srcUrl;
         }
 
         function addLogoBox() {
@@ -3149,11 +3344,15 @@
             const fontRow = document.getElementById('modal-font-row');
             const colorRow = document.getElementById('modal-color-row');
             const rotateRow = document.getElementById('modal-rotate-row');
+            const recropBtn = document.getElementById('modal-recrop-btn');
             const deleteBtn = document.getElementById('modal-delete-btn');
 
             if (rotateRow) {
                 rotateRow.classList.remove('hidden');
                 rotateRow.classList.add('flex');
+            }
+            if (recropBtn) {
+                recropBtn.classList.add('hidden');
             }
             if (deleteBtn) deleteBtn.classList.remove('hidden');
 
@@ -3222,6 +3421,7 @@
                     fontRow.classList.remove('flex');
                     colorRow.classList.add('hidden');
                     colorRow.classList.remove('flex');
+                    if (recropBtn) recropBtn.classList.remove('hidden');
 
                     openCustomModal({
                         title: '調整圖片大小',
@@ -3651,7 +3851,7 @@
                 });
             });
 
-            state.customItems.forEach(item => {
+            getOrderedCustomItemEntries().forEach(({ item }) => {
                 const leftPx = item.x * PX_PER_MM;
                 const topPx = item.y * PX_PER_MM;
                 if (item.type === 'text') {
@@ -3901,127 +4101,66 @@
         function updatePricing() {
             const { baseQty, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
 
+            let discountAmount = 0;
+            const codeKey = (state.discountCode || '').toUpperCase();
+            const discountInfo = codeKey ? DISCOUNT_CODES[codeKey] : null;
+            const statusEl = document.getElementById('discount-status-msg');
+
+            if (discountInfo) {
+                if (discountInfo.type === 'percent') {
+                    discountAmount = Math.max(0, selfPrice - Math.round(selfPrice * discountInfo.value));
+                } else if (discountInfo.type === 'fixed') {
+                    discountAmount = Math.min(selfPrice, Math.max(0, discountInfo.value));
+                }
+                if (statusEl) {
+                    statusEl.innerText = `已套用 ${codeKey}（${discountInfo.label}）`;
+                    statusEl.className = 'text-[11px] font-extrabold text-orange-600';
+                }
+            } else if (statusEl) {
+                statusEl.classList.add('hidden');
+            }
+
+            const subtotalAmount = Math.max(0, selfPrice - discountAmount);
+            const shippingFee = subtotalAmount >= 1000 ? 0 : 38;
+            const payableTotal = subtotalAmount + shippingFee;
+
             document.getElementById('qty-unit-label').innerText = `數量(基本量${baseQty})`;
             document.getElementById('qty-display').innerText = `${totalQty.toLocaleString()} 張`;
             document.getElementById('price-original').innerText = `$${originalPrice.toLocaleString()}`;
             document.getElementById('price-self').innerText = `$${selfPrice.toLocaleString()}`;
+            const discountEl = document.getElementById('price-discount');
+            if (discountEl) discountEl.innerText = discountAmount > 0 ? `-$${discountAmount.toLocaleString()}` : '$0';
+            const subtotalEl = document.getElementById('price-subtotal');
+            if (subtotalEl) subtotalEl.innerText = `$${subtotalAmount.toLocaleString()}`;
+            const shippingEl = document.getElementById('price-shipping');
+            if (shippingEl) shippingEl.innerText = `$${shippingFee.toLocaleString()}`;
+            const totalEl = document.getElementById('price-total');
+            if (totalEl) totalEl.innerText = `$${payableTotal.toLocaleString()}`;
         }
 
-        window.addEventListener('resize', () => {
-            const step3 = document.getElementById('step3');
-            if (step3 && !step3.classList.contains('hidden')) {
-                renderStep3Scene();
-                const tourOverlay = document.getElementById('step3-tour-overlay');
-                if (tourOverlay && !tourOverlay.classList.contains('hidden')) {
-                    renderStep3TourStep();
-                }
+        function applyDiscountCode() {
+            const inputEl = document.getElementById('input-discount-code');
+            const statusEl = document.getElementById('discount-status-msg');
+            const rawCode = inputEl ? inputEl.value.trim().toUpperCase() : '';
+
+            if (!rawCode) {
+                state.discountCode = '';
+                updatePricing();
+                return;
             }
-        });
 
-        // ==================== 行為追蹤（Google 試算表） ====================
-        const analytics = {
-            sessionId: 'MF-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).substring(2, 6).toUpperCase(),
-            currentStep: 1,
-            maxStep: 1,
-            stepEnteredAt: Date.now(),
-            durations: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-            submitted: false
-        };
-
-        function flushCurrentStepDuration() {
-            const now = Date.now();
-            const elapsedSec = Math.max(0, (now - analytics.stepEnteredAt) / 1000);
-            analytics.durations[analytics.currentStep] = Number((analytics.durations[analytics.currentStep] + elapsedSec).toFixed(1));
-            analytics.stepEnteredAt = now;
-        }
-
-        function getTotalDurationSec() {
-            const d = analytics.durations;
-            return Number((d[1] + d[2] + d[3] + d[4] + d[5]).toFixed(1));
-        }
-
-        function buildAnalyticsPayload(actionType, extra = {}) {
-            flushCurrentStepDuration();
-            return Object.assign({
-                action: actionType,
-                sessionId: analytics.sessionId,
-                igAccount: state.userIg || '(未填寫)',
-                lastStep: analytics.submitted ? '已確認製作' : `Step ${analytics.maxStep}`,
-                durations: {
-                    step1: Math.round(analytics.durations[1]),
-                    step2: Math.round(analytics.durations[2]),
-                    step3: Math.round(analytics.durations[3]),
-                    step4: Math.round(analytics.durations[4]),
-                    step5: Math.round(analytics.durations[5])
-                },
-                totalSeconds: Math.round(getTotalDurationSec())
-            }, extra);
-        }
-
-        function sendAnalyticsPing(useBeacon = false) {
-            if (!GAS_WEB_APP_URL) return;
-            const payload = buildAnalyticsPayload('track');
-            const bodyStr = JSON.stringify(payload);
-            try {
-                if (useBeacon && navigator.sendBeacon) {
-                    const blob = new Blob([bodyStr], { type: 'text/plain;charset=utf-8' });
-                    navigator.sendBeacon(GAS_WEB_APP_URL, blob);
-                } else {
-                    fetch(GAS_WEB_APP_URL, {
-                        method: 'POST',
-                        mode: 'no-cors',
-                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: bodyStr,
-                        keepalive: true
-                    }).catch(() => {});
+            if (DISCOUNT_CODES[rawCode]) {
+                state.discountCode = rawCode;
+                if (inputEl) inputEl.value = rawCode;
+                updatePricing();
+                showGlobalToast(`已套用折扣碼 ${rawCode}`, 2000);
+            } else {
+                state.discountCode = '';
+                updatePricing();
+                if (statusEl) {
+                    statusEl.innerText = '找不到此折扣碼，請確認輸入是否正確';
+                    statusEl.className = 'text-[11px] font-extrabold text-red-600';
                 }
-            } catch (_) {}
-        }
-
-        function recordAnalyticsStepChange(nextStep) {
-            flushCurrentStepDuration();
-            analytics.currentStep = nextStep;
-            if (nextStep > analytics.maxStep) analytics.maxStep = nextStep;
-            analytics.stepEnteredAt = Date.now();
-            sendAnalyticsPing(false);
-        }
-
-        document.addEventListener('visibilitychange', () => {
-            if (document.visibilityState === 'hidden') {
-                sendAnalyticsPing(true);
-            }
-        });
-        window.addEventListener('pagehide', () => {
-            sendAnalyticsPing(true);
-        });
-
-        // ==================== 1:1 mm SVG 產生器（含 opentype.js 文字轉外框 <path>） ====================
-        const FONT_FILE_URLS = {
-            'Noto Sans TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf',
-            'Noto Sans TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf',
-            'Noto Serif TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf',
-            'Noto Serif TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf',
-            'Huninn|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf',
-            'Huninn|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf'
-        };
-        const loadedOpentypeFonts = {};
-
-        async function loadOpentypeFont(fontKey, weightKey) {
-            const normFont = fontKey || 'Noto Sans TC';
-            const normWeight = weightKey === 'B' ? 'B' : 'R';
-            const cacheKey = `${normFont}|${normWeight}`;
-            if (loadedOpentypeFonts[cacheKey]) return loadedOpentypeFonts[cacheKey];
-            const url = FONT_FILE_URLS[cacheKey] || FONT_FILE_URLS['Noto Sans TC|R'];
-            if (!window.opentype || !url) return null;
-            try {
-                const res = await fetch(url);
-                if (!res.ok) return null;
-                const buf = await res.arrayBuffer();
-                const parsed = window.opentype.parse(buf);
-                loadedOpentypeFonts[cacheKey] = parsed;
-                return parsed;
-            } catch (_) {
-                return null;
             }
         }
 
@@ -4063,9 +4202,9 @@
                 });
             });
 
-            // 圖文圖層（文字轉外框 <path>、純填色 IG 圖示、LOGO 圖片／方塊）
+            // 圖文圖層（自動防遮：LOGO 永遠排在文字與 IG 圖示下層；文字轉外框 <path>、純填色 IG 圖示）
             let artworkSvg = '';
-            state.customItems.forEach(item => {
+            getOrderedCustomItemEntries().forEach(({ item }) => {
                 const rot = item.rotation || 0;
                 if (item.type === 'text') {
                     const fontSizeMmNum = item.size * ptToMm;
@@ -4243,6 +4382,22 @@ ${artworkSvg}  </g>
 
             const { moldUnits, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
 
+            let discountAmount = 0;
+            let discountSummary = '無';
+            const codeKey = (state.discountCode || '').toUpperCase();
+            const discountInfo = codeKey ? DISCOUNT_CODES[codeKey] : null;
+            if (discountInfo) {
+                if (discountInfo.type === 'percent') {
+                    discountAmount = Math.max(0, selfPrice - Math.round(selfPrice * discountInfo.value));
+                } else if (discountInfo.type === 'fixed') {
+                    discountAmount = Math.min(selfPrice, Math.max(0, discountInfo.value));
+                }
+                discountSummary = `${codeKey}（${discountInfo.label}）`;
+            }
+            const subtotalAmount = Math.max(0, selfPrice - discountAmount);
+            const shippingFee = subtotalAmount >= 1000 ? 0 : 38;
+            const payableTotal = subtotalAmount + shippingFee;
+
             const matLabel = getMaterialLabel(state.material);
             const pairsCount = state.holeGroups.length;
             const pairsLabel = (state.holeType === 'pin' && pairsCount > 1) ? `・${pairsCount}對` : '';
@@ -4267,6 +4422,11 @@ ${artworkSvg}  </g>
                 textDetails: textDetails.length > 0 ? textDetails : ['無新增文字'],
                 originalPrice: `$${originalPrice.toLocaleString()}`,
                 selfPrice: `$${selfPrice.toLocaleString()}`,
+                discountAmount: discountAmount > 0 ? `-$${discountAmount.toLocaleString()}` : '$0',
+                subtotalPrice: `$${subtotalAmount.toLocaleString()}`,
+                shippingFee: `$${shippingFee.toLocaleString()}`,
+                totalPrice: `$${payableTotal.toLocaleString()}`,
+                discountCode: discountSummary,
                 customerNote: customerNote || '無'
             };
             await prepareFontsForExport();
