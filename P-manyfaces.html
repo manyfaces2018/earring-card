@@ -155,7 +155,7 @@
 <body>
     <!-- ==================== 頂部品牌橫幅 ==================== -->
     <header id="main-brand-header" class="w-full bg-[#4b5156] text-white pr-5 py-3 flex items-center gap-3.5 shrink-0 z-30 shadow-sm" style="padding-left: 15pt;">
-        <a href="index.html" class="flex items-center gap-3.5 cursor-pointer hover:opacity-90 transition-opacity" title="返回首頁">
+        <a href="index.html" onclick="return handleBrandHomeClick(event)" class="flex items-center gap-3.5 cursor-pointer hover:opacity-90 transition-opacity" title="返回首頁">
             <svg class="h-10 w-auto shrink-0" viewBox="274 391 48 60" xmlns="http://www.w3.org/2000/svg" aria-label="百臉 Manyfaces">
                 <g fill="#F18E14">
                     <path d="M286.9,395.4h5.3h0.8c0.1,0,0.2,0,0.3-0.1s0.2-0.2,0.2-0.3s0.1-0.3,0.1-0.5c0-0.2,0-0.5,0-0.8
@@ -1594,6 +1594,47 @@
             }, 30);
         }
         function backToStep4() { showStep(4); }
+
+        // 點擊頂部品牌 Logo 返回首頁：Step 2～5 先跳出防誤觸確認視窗
+        function handleBrandHomeClick(event) {
+            if (event) event.preventDefault();
+            const goHome = () => {
+                // 在預覽環境（blob:）直接重置畫面回 Step 1；在正式網站則導回 index.html
+                if (window.location.protocol === 'blob:') {
+                    state.userIg = '';
+                    state.customItems = [];
+                    state.hasTagHole = false;
+                    state.tagHoleY = 8.5;
+                    state.cardBg = '#ffffff';
+                    state.cardBgBase = '#ffffff';
+                    state.cardBgLightness = 100;
+                    state.selectedCustomIdx = -1;
+                    state.selectedHoleIdx = -1;
+                    state.discountCode = '';
+                    state.qtyStep = 0;
+                    step3History = [];
+                    const igInput = document.getElementById('input-user-ig');
+                    if (igInput) igInput.value = '';
+                    showStep(1);
+                } else {
+                    window.location.href = 'index.html';
+                }
+            };
+
+            if (analytics && analytics.currentStep > 1) {
+                openCustomModal({
+                    title: '返回首頁確認',
+                    message: '確定要返回首頁嗎？目前編輯的耳卡進度不會保留喔！',
+                    showInput: false,
+                    showCancel: true,
+                    confirmText: '返回首頁',
+                    onConfirm: goHome
+                });
+                return false;
+            }
+            goHome();
+            return false;
+        }
 
         function scrollStep2Carousel(dir) {
             const carousel = document.getElementById('step2-carousel');
