@@ -26,10 +26,10 @@
         }
         body {
             font-family: 'MF Noto Sans TC', 'Noto Sans TC', sans-serif;
-            background-color: #f8f9fa;
+            background-color: #edd5ca;
             background-image: 
-                linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+                linear-gradient(to right, #e8ccbf 1px, transparent 1px),
+                linear-gradient(to bottom, #e8ccbf 1px, transparent 1px);
             background-size: 20px 20px;
             color: #111111;
             min-height: 100dvh;
@@ -43,16 +43,13 @@
             border: 2.5px solid #111111;
             border-radius: 16px;
             box-shadow: 4px 4px 0px #111111;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, border-color 0.15s ease;
         }
-        .euro-card-orange {
+        .euro-card:hover, .euro-card:active {
             background: #fffaf5;
-            border: 2.5px solid #f97316;
-            border-radius: 16px;
-            box-shadow: 4px 4px 0px #111111;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            border-color: #f97316;
         }
-        .euro-card:active, .euro-card-orange:active {
+        .euro-card:active {
             transform: translate(2px, 2px);
             box-shadow: 2px 2px 0px #111111;
         }
@@ -61,13 +58,12 @@
             border: 2px solid #111111;
             border-radius: 10px;
             box-shadow: 2px 2px 0px #111111;
+            color: #111111;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .euro-btn-orange {
+        .euro-card:hover .euro-btn, .euro-card:active .euro-btn {
             background: #f97316;
             color: #ffffff;
-            border: 2px solid #111111;
-            border-radius: 10px;
-            box-shadow: 2px 2px 0px #111111;
         }
     </style>
 </head>
@@ -104,24 +100,24 @@
             <!-- 下方左右兩格並列選項 -->
             <div class="w-full grid grid-cols-2 gap-3">
                 <!-- 🅰️ 左邊：雷雕打孔耳卡（連結到同資料夾的 P-manyfaces.html） -->
-                <a href="./P-manyfaces.html" class="euro-card-orange p-3 flex flex-col justify-between items-center text-center gap-2 no-underline hover:brightness-[0.99] min-h-[155px]">
-                    <span class="bg-[#f97316] text-white text-[10px] font-black px-2 py-0.5 rounded border border-black tracking-wider">人氣推薦</span>
+                <a href="./P-manyfaces.html" class="euro-card group p-3 flex flex-col justify-between items-center text-center gap-2 no-underline min-h-[155px]">
+                    <span class="bg-[#111111] group-hover:bg-[#f97316] group-active:bg-[#f97316] text-white text-[10px] font-black px-2 py-0.5 rounded border border-black tracking-wider transition-colors">人氣推薦</span>
                     <div class="flex flex-col gap-1 my-auto">
                         <h2 class="text-[15px] font-black text-black leading-snug">雷雕打孔耳卡</h2>
-                        <div class="text-sm font-extrabold text-orange-600">($1,000起)</div>
+                        <div class="text-sm font-extrabold text-gray-800 group-hover:text-orange-600 group-active:text-orange-600 transition-colors">($1,000起)</div>
                         <div class="text-[10px] font-bold text-gray-600 leading-tight mt-0.5">耳卡有打孔<br>(適用耳針/耳夾)</div>
                     </div>
-                    <div class="euro-btn-orange w-full py-1.5 text-center font-extrabold text-xs tracking-wider">
+                    <div class="euro-btn w-full py-1.5 text-center font-extrabold text-xs tracking-wider">
                         前往製作 →
                     </div>
                 </a>
 
                 <!-- 🅱️ 右邊：標記小卡/香水卡/背卡（連結到同資料夾的 U-manyfaces.html） -->
-                <a href="./U-manyfaces.html" class="euro-card p-3 flex flex-col justify-between items-center text-center gap-2 no-underline hover:bg-orange-50/40 min-h-[155px]">
-                    <span class="bg-[#111111] text-white text-[10px] font-black px-2 py-0.5 rounded tracking-wider">超高CP值</span>
+                <a href="./U-manyfaces.html" class="euro-card group p-3 flex flex-col justify-between items-center text-center gap-2 no-underline min-h-[155px]">
+                    <span class="bg-[#111111] group-hover:bg-[#f97316] group-active:bg-[#f97316] text-white text-[10px] font-black px-2 py-0.5 rounded border border-black tracking-wider transition-colors">超高CP值</span>
                     <div class="flex flex-col gap-1 my-auto">
                         <h2 class="text-[14px] font-black text-black leading-snug">標記小卡/<br>香水卡/背卡</h2>
-                        <div class="text-sm font-extrabold text-gray-800">($179起)</div>
+                        <div class="text-sm font-extrabold text-gray-800 group-hover:text-orange-600 group-active:text-orange-600 transition-colors">($179起)</div>
                         <div class="text-[10px] font-bold text-gray-600 leading-tight mt-0.5">無打孔<br>(需自行打孔)</div>
                     </div>
                     <div class="euro-btn w-full py-1.5 text-center font-extrabold text-xs tracking-wider">
