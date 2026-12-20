@@ -151,7 +151,7 @@
 <body>
     <!-- ==================== 頂部品牌橫幅 ==================== -->
     <header id="main-brand-header" class="w-full bg-[#4b5156] text-white pr-5 py-3 flex items-center gap-3.5 shrink-0 z-30 shadow-sm" style="padding-left: 15pt;">
-        <a href="index.html" class="flex items-center gap-3.5 cursor-pointer hover:opacity-90 active:opacity-75 transition-opacity" title="返回首頁">
+        <a href="index.html" onclick="handleBrandHomeClick(event)" class="flex items-center gap-3.5 cursor-pointer hover:opacity-90 active:opacity-75 transition-opacity" title="返回首頁">
             <svg class="h-10 w-auto shrink-0" viewBox="274 391 48 60" xmlns="http://www.w3.org/2000/svg" aria-label="百臉 Manyfaces">
                 <g fill="#F18E14">
                     <path d="M286.9,395.4h5.3h0.8c0.1,0,0.2,0,0.3-0.1s0.2-0.2,0.2-0.3s0.1-0.3,0.1-0.5c0-0.2,0-0.5,0-0.8c0-0.3,0-0.6,0-0.8c0-0.2-0.1-0.4-0.1-0.5c-0.1-0.1-0.1-0.2-0.2-0.3c-0.1-0.1-0.2-0.1-0.3-0.1h-17.3c-0.1,0-0.2,0-0.3,0.1c-0.1,0.1-0.2,0.2-0.2,0.3c-0.1,0.1-0.1,0.3-0.1,0.5c0,0.2,0,0.5,0,0.8c0,0.3,0,0.6,0,0.8c0,0.2,0.1,0.4,0.1,0.5c0.1,0.1,0.1,0.2,0.2,0.3s0.2,0.1,0.3,0.1h4.1h0.8l-1.2,2.2l-0.3,0.6c0,0.1-0.1,0.2,0,0.3h-3.3c-0.1,0-0.2,0-0.3,0.1c0,0-0.1,0.1-0.1,0.1c-0.1,0-0.2,0.1-0.2,0.1c-0.1,0.1-0.1,0.2-0.1,0.3v18.6c0,0.1,0,0.2,0.1,0.3s0.2,0.1,0.3,0.2c0.1,0.1,0.3,0.1,0.6,0.1c0.2,0,0.5,0,0.9,0c0.4,0,0.6,0,0.9,0c0.2,0,0.4-0.1,0.5-0.1c0.1-0.1,0.2-0.1,0.3-0.2c0.1-0.1,0.1-0.2,0.1-0.3v-1h1.2h2.1h5h3.3v1c0,0.1,0,0.2,0.1,0.3s0.2,0.1,0.3,0.2c0.1,0.1,0.3,0.1,0.5,0.1c0.2,0,0.5,0,0.9,0c0.3,0,0.6,0,0.9,0c0.2,0,0.4-0.1,0.5-0.1c0.1-0.1,0.2-0.1,0.3-0.2s0.1-0.2,0.1-0.3v-18.6c0-0.1,0-0.2-0.1-0.3c0-0.1-0.1-0.1-0.2-0.2c0-0.1-0.1-0.1-0.1-0.1c-0.1-0.1-0.2-0.1-0.3-0.1h-9.1l1.7-3H286.9z M290.1,401.8v3.3h-8.7v3.5h8.7v4.7h-11.6v-11.5h1.2h2.1h5H290.1z"/>
@@ -1128,6 +1128,30 @@
         function backToStep2() { showStep(2); }
         function backToStep3() { showStep(3); setTimeout(() => { renderStep3Scene(); maybeAutoStartStep3Tour(); }, 30); }
         function backToStep4() { showStep(4); }
+
+        function handleBrandHomeClick(event) {
+            const isPreviewEnv = window.location.protocol === 'blob:' || window.location.protocol === 'about:';
+            if (analytics.currentStep >= 2) {
+                if (event) event.preventDefault();
+                openCustomModal({
+                    title: '返回首頁確認',
+                    message: '確定要返回首頁嗎？目前編輯的耳卡進度不會保留喔！',
+                    showCancel: true,
+                    confirmText: '返回首頁',
+                    onConfirm: () => {
+                        if (isPreviewEnv) {
+                            showStep(1);
+                        } else {
+                            window.location.href = 'index.html';
+                        }
+                    }
+                });
+            } else if (isPreviewEnv) {
+                if (event) event.preventDefault();
+                showStep(1);
+            }
+        }
+
         function scrollStep2Carousel(dir) {
             const c = document.getElementById('step2-carousel');
             if (c) c.scrollLeft += dir * 300;
