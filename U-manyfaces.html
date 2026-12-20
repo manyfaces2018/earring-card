@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>百臉 Manyfaces - 無打孔耳卡／香水卡模擬器</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+    <style>
+        /* 直接讀取 GitHub fonts/ 內的 5 支 .ttf 字型檔，並關閉瀏覽器假加粗 */
+        @font-face {
+            font-family: 'MF Noto Sans TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Sans TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Serif TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Noto Serif TC';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'MF Huninn';
+            src: url('https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf') format('truetype');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            font-synthesis: none;
+        }
+        input, textarea {
+            user-select: auto;
+            -webkit-user-select: auto;
+        }
+        html, body {
+            touch-action: manipulation;
+        }
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #f8f9fa;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #111111;
+            overflow: hidden;
+            height: 100dvh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+        }
+        #step3 {
+            touch-action: manipulation;
+        }
+        .euro-card {
+            background: #ffffff;
+            border: 2.5px solid #111111;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px #111111;
+        }
+        .euro-card-orange {
+            background: #fffaf5;
+            border: 2.5px solid #f97316;
+            border-radius: 16px;
+            box-shadow: 4px 4px 0px #111111;
+        }
+        .euro-btn {
+            background: #ffffff;
+            border: 2px solid #111111;
+            border-radius: 12px;
+            box-shadow: 2.5px 2.5px 0px #111111;
+            transition: all 0.1s ease;
+        }
+        .euro-btn:active {
+            transform: translate(1.5px, 1.5px);
+            box-shadow: 1px 1px 0px #111111;
+        }
+        .euro-btn-orange {
+            background: #f97316;
+            color: #ffffff;
+            border: 2px solid #111111;
+            border-radius: 12px;
+            box-shadow: 3px 3px 0px #111111;
+            transition: all 0.1s ease;
+        }
+        .euro-btn-orange:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #111111;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        input[type="radio"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border: 2px solid #9ca3af;
+            border-radius: 50%;
+            outline: none;
+            display: inline-grid;
+            place-content: center;
+            background: #fff;
+            cursor: pointer;
+            margin: 0;
+        }
+        input[type="radio"]:checked {
+            border-color: #f97316;
+            border-width: 5px;
+        }
+        input[type="radio"]:disabled {
+            background: #e5e7eb;
+            border-color: #d1d5db;
+            cursor: not-allowed;
+        }
+        #step3-tour-ring {
+            transition: all 0.25s ease;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.52);
+            border: 3px solid #f97316;
+            border-radius: 14px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== 頂部品牌橫幅 ==================== -->
+    <header id="main-brand-header" class="w-full bg-[#4b5156] text-white pr-5 py-3 flex items-center gap-3.5 shrink-0 z-30 shadow-sm" style="padding-left: 15pt;">
+        <svg class="h-10 w-auto shrink-0" viewBox="274 391 48 60" xmlns="http://www.w3.org/2000/svg" aria-label="百臉 Manyfaces">
+            <g fill="#F18E14">
+                <path d="M286.9,395.4h5.3h0.8c0.1,0,0.2,0,0.3-0.1s0.2-0.2,0.2-0.3s0.1-0.3,0.1-0.5c0-0.2,0-0.5,0-0.8c0-0.3,0-0.6,0-0.8c0-0.2-0.1-0.4-0.1-0.5c-0.1-0.1-0.1-0.2-0.2-0.3c-0.1-0.1-0.2-0.1-0.3-0.1h-17.3c-0.1,0-0.2,0-0.3,0.1c-0.1,0.1-0.2,0.2-0.2,0.3c-0.1,0.1-0.1,0.3-0.1,0.5c0,0.2,0,0.5,0,0.8c0,0.3,0,0.6,0,0.8c0,0.2,0.1,0.4,0.1,0.5c0.1,0.1,0.1,0.2,0.2,0.3s0.2,0.1,0.3,0.1h4.1h0.8l-1.2,2.2l-0.3,0.6c0,0.1-0.1,0.2,0,0.3h-3.3c-0.1,0-0.2,0-0.3,0.1c0,0-0.1,0.1-0.1,0.1c-0.1,0-0.2,0.1-0.2,0.1c-0.1,0.1-0.1,0.2-0.1,0.3v18.6c0,0.1,0,0.2,0.1,0.3s0.2,0.1,0.3,0.2c0.1,0.1,0.3,0.1,0.6,0.1c0.2,0,0.5,0,0.9,0c0.4,0,0.6,0,0.9,0c0.2,0,0.4-0.1,0.5-0.1c0.1-0.1,0.2-0.1,0.3-0.2c0.1-0.1,0.1-0.2,0.1-0.3v-1h1.2h2.1h5h3.3v1c0,0.1,0,0.2,0.1,0.3s0.2,0.1,0.3,0.2c0.1,0.1,0.3,0.1,0.5,0.1c0.2,0,0.5,0,0.9,0c0.3,0,0.6,0,0.9,0c0.2,0,0.4-0.1,0.5-0.1c0.1-0.1,0.2-0.1,0.3-0.2s0.1-0.2,0.1-0.3v-18.6c0-0.1,0-0.2-0.1-0.3c0-0.1-0.1-0.1-0.2-0.2c0-0.1-0.1-0.1-0.1-0.1c-0.1-0.1-0.2-0.1-0.3-0.1h-9.1l1.7-3H286.9z M290.1,401.8v3.3h-8.7v3.5h8.7v4.7h-11.6v-11.5h1.2h2.1h5H290.1z"/>
+                <path d="M293.3,420.5c-0.1-0.1-0.3-0.1-0.5-0.2c-0.2,0-0.5-0.1-0.9-0.1c-0.4,0-0.6,0-0.9,0.1c-0.2,0-0.4,0.1-0.5,0.2c-0.1,0.1-0.2,0.2-0.3,0.3c-0.1,0.1-0.1,0.2-0.1,0.4v2.2h-6.6v-2.2c0-0.1,0-0.3-0.1-0.4c-0.1-0.1-0.2-0.2-0.3-0.3c-0.1-0.1-0.3-0.1-0.5-0.2c-0.2,0-0.5-0.1-0.9-0.1c-0.3,0-0.6,0-0.9,0.1c-0.2,0-0.4,0.1-0.6,0.2c-0.1,0.1-0.2,0.2-0.3,0.3c-0.1,0.1-0.1,0.2-0.1,0.4v24.8c0,0.1,0,0.3,0.1,0.4c0.1,0.1,0.2,0.2,0.3,0.3c0.1,0.1,0.3,0.1,0.6,0.2c0.2,0,0.5,0.1,0.9,0.1c0.4,0,0.6,0,0.9-0.1c0.2,0,0.4-0.1,0.5-0.2c0.1-0.1,0.2-0.2,0.3-0.3c0.1-0.1,0.1-0.2,0.1-0.4v-19.3h1.5h3.7h1.5v3.2h-5.5v3.5h5.5v3.2h-5.5v3.5h5.5v5.8c0,0.1,0,0.3,0.1,0.4c0.1,0.1,0.2,0.2,0.3,0.3c0.1,0.1,0.3,0.1,0.5,0.2c0.2,0,0.5,0.1,0.9,0.1c0.3,0,0.6,0,0.9-0.1c0.2,0,0.4-0.1,0.5-0.2c0.1-0.1,0.2-0.2,0.3-0.3c0.1-0.1,0.1-0.2,0.1-0.4v-24.8c0-0.1,0-0.3-0.1-0.4C293.6,420.6,293.5,420.5,293.3,420.5z"/>
+                <path d="M295.8,440.7c0.4,0.4,1,0.6,1.6,0.6h0.1c0.6,0,1-0.2,1.4-0.5c0.6-0.6,1.2-1.2,1.7-1.8c0.1-0.1,0.1-0.1,0.2,0c0.2,0.2,0.4,0.3,0.6,0.4c0.4,0.3,0.8,0.4,1.4,0.4h0.1c0.6,0,1-0.2,1.4-0.5c0.3-0.3,0.5-0.7,0.5-1.1c0-0.5-0.2-1-0.7-1.3c-0.4-0.3-0.9-0.5-1.4-0.8c-0.1-0.1-0.1-0.1-0.1-0.2c0.1-0.3,0.2-0.5,0.4-0.8c0.1-0.2,0.1-0.3,0.1-0.5c0-0.3-0.1-0.6-0.3-0.9c-0.3-0.4-0.7-0.6-1.2-0.7h1.8c0.6,0,1.2-0.2,1.6-0.5c0.4-0.4,0.7-0.8,0.7-1.3V427c0-0.5-0.2-1-0.7-1.3c-0.4-0.3-1-0.5-1.6-0.5h-4.6c-0.6,0-1.2,0.2-1.6,0.5c-0.4,0.4-0.7,0.8-0.7,1.3v4.2c0,0.5,0.2,0.9,0.7,1.3c0.4,0.4,1,0.5,1.6,0.5h0.5c0,0,0.1,0,0.1,0.1c0,0.1,0,0.2-0.1,0.4c0-0.1-0.1-0.2-0.2-0.2h-1.8c-0.2,0-0.3,0.1-0.3,0.2v2.1c0,0.2,0.1,0.2,0.3,0.2h0.9c-0.8,1.4-1.9,2.6-3.3,3.3c-0.1,0-0.2,0.1-0.2,0.1c-0.1,0.1-0.1,0.3,0,0.4C294.9,440.2,295.4,440.4,295.8,440.7z M300,428c0,0,0-0.1,0.1-0.1h1.8c0.1,0,0.1,0,0.1,0.1v2.1c0,0.1,0,0.1-0.1,0.1h-1.8c-0.1,0-0.1,0-0.1-0.1V428z"/>
+                <path d="M321.4,435.9c0-0.5-0.3-1.7-2.1-2.4c-1.3-0.4-1.6-1-1.5-2.3c0.1-2,0.1-4.1,0-5.9c-0.1-4.1-3.2-6.9-7.8-7c-2.1,0-4.2-0.1-6.4-0.1h-0.3l0,3h0.3c2.1,0,4.2,0,6.3,0.1c2.8,0,4.6,1.6,4.8,3.9c-0.3-0.1-0.6-0.2-1-0.2h-4.8c-0.6,0-1.1,0.2-1.6,0.5c-0.5,0.4-0.7,0.8-0.7,1.3v4.3c0,0.5,0.2,0.9,0.7,1.3c0.4,0.3,0.9,0.5,1.5,0.5c0.1,0,0.1,0,0.1,0l0,0c-0.6,2.3-1.8,4.2-3.6,5.7c-0.4,0.3-0.6,0.7-0.6,1.1c0,0.5,0.2,0.8,0.6,1.1c0.4,0.3,1,0.5,1.5,0.5h0.1c0.5,0,1-0.2,1.4-0.5c0.7-0.6,1.4-1.3,2-2.1c0,0,0.1-0.1,0.1-0.1c0,0,0.1,0,0.1,0c1.1,0.7,2.1,1.4,2.9,2.1c0.3,0.2,0.7,0.4,1.1,0.4l0,0.9l0,1.4c0,1-0.1,1.8-0.4,2.4c-1,0.5-2.3,0.7-3.5,0.8c-2,0.2-4-0.1-5.8-0.8c-2.3-0.9-4.2-1.6-6-2c-1.3-0.3-2.5-0.5-3.8-0.7l-0.6-0.1l0,3.1c0.2,0,2.4,0.4,2.6,0.5c2.2,0.5,4,1,5.5,1.6c0.3,0.1,0.6,0.3,0.9,0.4c0.8,0.3,1.5,0.7,2.3,0.9c1.1,0.3,2.2,0.4,3.4,0.4c3.3,0,6.4-1,7.2-2l0.2-0.2c0.6-1.1,0.9-2.4,0.9-4.2l0-1.4l0-1.2c-0.1-1.3,0.5-2,1.9-2.7C321.2,437.6,321.4,436.4,321.4,435.9z M310.3,430.2c-0.2,0-0.2-0.1-0.2-0.1V428c0,0,0-0.1,0.2-0.1h1.8c0.2,0,0.2,0,0.2,0.1v2.1c0,0,0,0.1-0.2,0.1H310.3z M315.4,437.8c-0.8-0.6-1.8-1.2-3-1.9c-0.1-0.1-0.1-0.2-0.1-0.2c0.1-0.2,0.2-0.4,0.3-0.7c0.1-0.2,0.1-0.3,0.1-0.5c0-0.3-0.1-0.6-0.3-0.9c-0.3-0.3-0.6-0.6-1.1-0.7h2.4c0.4,0,0.7-0.1,1.1-0.2c0.3,1.4,1.2,2.5,2.5,3.2C316.5,436.5,315.8,437.1,315.4,437.8z"/>
+                <path d="M299.6,419.4c0.5,0.1,1,0.1,1.5-0.2c0.4-0.2,0.8-0.5,1.2-0.7l3.5-2.5c0.9-0.8,1.7-1.5,2.3-2.3c0.7,0.8,1.5,1.5,2.5,2.3l3.7,2.5c0.2,0.1,0.4,0.2,0.6,0.3c0.3,0.2,0.6,0.2,1,0.2c0.2,0,0.3,0,0.5-0.1c0.5-0.1,0.9-0.4,1.2-0.8c0,0,0.1-0.1,0.1-0.1c0.2-0.3,0.3-0.5,0.3-0.9c0-0.2,0-0.3-0.1-0.5l0,0c-0.1-0.4-0.5-0.8-0.9-1c-2.2-1-4.2-2.4-6.1-4.1c-0.8-0.8-1.8-1.2-2.9-1.2c-1.1,0-2.1,0.4-2.8,1.3c-0.8,1-1.9,1.9-3.1,2.8c-1.2,0.9-2.2,1.5-3.1,2c-0.1,0-0.2,0.1-0.3,0.1c-0.2,0-0.3,0.1-0.5,0.2c-0.3,0.2-0.3,0.5-0.3,0.7C297.8,418.2,299.2,419.3,299.6,419.4z"/>
+            </g>
+        </svg>
+        <div class="text-[10px] text-gray-200 leading-tight font-medium tracking-wide">
+            <div>I'm Manyfaces.</div>
+            <div>Every face, uniquely packaged.</div>
+        </div>
+    </header>
+
+    <!-- ==================== 第一關：選擇版型用途 ==================== -->
+    <section id="step1" class="w-full flex-1 flex flex-col items-center justify-between py-6 px-5 max-w-md mx-auto">
+        <div class="w-full flex flex-col justify-center flex-1 gap-5">
+            <div class="flex items-stretch gap-3.5 w-full">
+                <div class="euro-card w-[84px] h-[84px] shrink-0 relative flex items-center justify-center bg-white mt-2">
+                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#f97316] text-white text-[11px] font-black px-2.5 py-0.5 rounded-md border-2 border-black whitespace-nowrap tracking-wider shadow-[1.5px_1.5px_0px_#111]">
+                        STEP 1
+                    </span>
+                    <svg width="54" height="54" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="40" cy="42" r="28" fill="#ffffff" stroke="#111111" stroke-width="3"/>
+                        <path d="M24 22C30 16 50 16 56 22" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="31" cy="40" r="3" fill="#111111"/>
+                        <circle cx="49" cy="40" r="3" fill="#111111"/>
+                        <path d="M34 50C36.5 53 43.5 53 46 50" stroke="#111111" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="11" cy="46" r="4" fill="#f97316" stroke="#111111" stroke-width="2"/>
+                        <circle cx="69" cy="46" r="4" fill="#f97316" stroke="#111111" stroke-width="2"/>
+                    </svg>
+                </div>
+
+                <div class="flex-1 bg-white border-[2.5px] border-dashed border-[#111111] rounded-2xl p-4 flex items-center mt-2">
+                    <h2 class="text-[15px] font-black text-gray-900 leading-relaxed tracking-wide">
+                        請問這次想印哪種小卡呢?
+                    </h2>
+                </div>
+            </div>
+
+            <div class="w-full bg-white border-2 border-[#111111] rounded-xl p-3 shadow-[2.5px_2.5px_0px_#111111]">
+                <label for="input-user-ig" class="block text-xs font-extrabold text-gray-800 mb-1.5 leading-snug">
+                    請輸入您的 IG 帳號<br>
+                    <span class="text-orange-600">（會自動帶入背卡內容喔，很方便）</span>
+                </label>
+                <input id="input-user-ig" type="text" placeholder="" oninput="handleStep1IgInput(this)"
+                       class="w-full border-2 border-black rounded-lg px-3 py-2 text-sm font-bold focus:border-orange-500 outline-none bg-gray-50">
+            </div>
+
+            <div class="w-full flex flex-col gap-3.5 mt-1">
+                <button type="button" onclick="selectCardCategory('small')" class="euro-btn w-full py-3.5 px-5 flex items-center justify-between hover:bg-orange-50 cursor-pointer">
+                    <div class="flex items-center gap-3.5 text-left">
+                        <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#111111] flex items-center justify-center text-xs font-black text-gray-900 shrink-0">1</span>
+                        <div>
+                            <div class="font-black text-base tracking-wider text-gray-900">小 卡</div>
+                            <div class="text-[11px] font-bold text-gray-500">適用貼耳耳環/戒指</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 shrink-0">→</span>
+                </button>
+
+                <button type="button" onclick="selectCardCategory('versatile')" class="euro-btn w-full py-3.5 px-5 flex items-center justify-between hover:bg-orange-50 cursor-pointer">
+                    <div class="flex items-center gap-3.5 text-left">
+                        <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#111111] flex items-center justify-center text-xs font-black text-gray-900 shrink-0">2</span>
+                        <div>
+                            <div class="font-black text-base tracking-wider text-gray-900">萬 用 卡</div>
+                            <div class="text-[11px] font-bold text-gray-500">適用垂墜、多對耳針/背卡</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 shrink-0">→</span>
+                </button>
+
+                <button type="button" onclick="selectCardCategory('perfume')" class="euro-btn w-full py-3.5 px-5 flex items-center justify-between hover:bg-orange-50 cursor-pointer">
+                    <div class="flex items-center gap-3.5 text-left">
+                        <span class="w-7 h-7 rounded-full bg-[#fed7aa] border-2 border-[#111111] flex items-center justify-center text-xs font-black text-gray-900 shrink-0">3</span>
+                        <div>
+                            <div class="font-black text-base tracking-wider text-gray-900">長條卡／香水款</div>
+                            <div class="text-[11px] font-bold text-gray-500">90×27、130×27 香水卡</div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-500 shrink-0">→</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="text-[11px] font-bold text-gray-400 tracking-[0.2em] uppercase mt-4">
+            ManyFaces
+        </div>
+    </section>
+
+    <!-- ==================== 第二關：選擇公版版型 ==================== -->
+    <section id="step2" class="hidden w-full flex-1 flex-col justify-between py-4 max-w-md mx-auto overflow-hidden">
+        <div class="flex items-center justify-between w-full px-4 z-20 shrink-0">
+            <div class="w-[82px] flex justify-start">
+                <button type="button" onclick="backToStep1()" class="euro-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5">
+                    <span>←</span> 上一頁
+                </button>
+            </div>
+            <span class="font-extrabold text-sm bg-white px-3 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111]">選擇版型</span>
+            <div class="w-[82px] flex justify-end">
+                <span class="text-xs font-extrabold text-black/70 tracking-wider">STEP 2</span>
+            </div>
+        </div>
+
+        <div class="relative w-full flex-1 flex items-center overflow-hidden my-2">
+            <button type="button" onclick="scrollStep2Carousel(-1)" title="上一個版型" class="flex absolute left-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white border-2 border-[#111111] rounded-xl shadow-[2.5px_2.5px_0px_#111111] hover:bg-orange-50">‹</button>
+            <div id="step2-carousel" class="w-full h-full flex items-center overflow-x-auto no-scrollbar snap-x snap-mandatory px-6 gap-5 cursor-grab"></div>
+            <button type="button" onclick="scrollStep2Carousel(1)" title="下一個版型" class="flex absolute right-1.5 top-1/2 -translate-y-1/2 z-30 w-8 h-8 items-center justify-center font-black text-base bg-white border-2 border-[#111111] rounded-xl shadow-[2.5px_2.5px_0px_#111111] hover:bg-orange-50">›</button>
+        </div>
+    </section>
+
+    <!-- ==================== 第三關：客製化拖曳與文字 ==================== -->
+    <section id="step3" class="hidden w-full flex-1 flex-col justify-between pt-3 max-w-md mx-auto relative overflow-hidden">
+        <div id="step3-top-bar" class="flex items-center justify-between w-full px-4 z-20 shrink-0 gap-2">
+            <div class="w-[74px] flex justify-start shrink-0">
+                <button type="button" onclick="backToStep2()" class="euro-btn px-2.5 py-1.5 text-xs font-extrabold flex items-center gap-1 whitespace-nowrap">
+                    <span>←</span> 上一頁
+                </button>
+            </div>
+            <div id="step3-title-size" class="font-extrabold bg-white px-2.5 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111] flex flex-col items-center justify-center leading-tight text-center min-w-0"></div>
+            <div class="flex items-center justify-end gap-1.5 shrink-0">
+                <button type="button" id="btn-step3-tour-replay" onclick="startStep3Tour(true)" title="重播操作導覽" class="euro-btn w-7 h-7 flex items-center justify-center font-black text-sm text-orange-500 bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">?</button>
+                <span class="text-xs font-extrabold text-black/70 tracking-wider whitespace-nowrap">STEP 3</span>
+            </div>
+        </div>
+
+        <div id="step3-sheet-gesture-hint" class="hidden w-full px-3 pt-1 pb-0.5 z-30 shrink-0 justify-center">
+            <div class="bg-[#111111]/90 text-white text-[11px] font-extrabold px-3 py-1 rounded-full border border-orange-400 shadow-sm flex items-center gap-1.5">
+                <span class="text-orange-400">捏合 / 雙指</span>
+                <span>雙指可縮放與移動上方畫布檢視細節</span>
+            </div>
+        </div>
+
+        <div id="step3-unit-toast" class="hidden absolute top-14 left-4 right-4 z-40 pointer-events-none justify-center">
+            <div id="step3-unit-toast-text" class="bg-[#111111] text-white text-xs font-extrabold px-3.5 py-2 rounded-xl border-2 border-orange-400 shadow-[3px_3px_0px_#f97316] text-center leading-snug"></div>
+        </div>
+
+        <div id="step3-viewport" class="flex-1 w-full relative flex flex-row items-center overflow-hidden my-1 px-3 gap-3">
+            <div id="step3-left-toolbar" class="flex flex-col gap-3 z-30 shrink-0 self-start pt-2">
+                <button type="button" onclick="addCustomText()" title="新增文字" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-lg bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">T</button>
+                <button type="button" onclick="addIGIcon()" title="新增 IG 圖示" class="euro-btn w-10 h-10 flex items-center justify-center bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
+                    <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </button>
+                <button type="button" onclick="handleLogoUploadClick()" title="上傳 LOGO / 圖片 (JPG / PNG)" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-[10px] tracking-tighter bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">LOGO</button>
+                <input id="input-logo-file" type="file" accept="image/*" class="hidden" onchange="handleLogoFileSelected(event)">
+                <button type="button" onclick="openBgColorModal()" title="變更背景顏色" class="euro-btn w-10 h-10 flex flex-col items-center justify-center font-black text-[10px] leading-none gap-0.5 bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
+                    <span>BG</span>
+                    <span id="bg-btn-dot" class="w-4 h-1.5 rounded-full border border-black" style="background-color:#ffffff;"></span>
+                </button>
+            </div>
+
+            <div id="step3-canvas-area" class="flex-1 h-full flex items-center justify-center min-w-0 overflow-hidden touch-none">
+                <div id="step3-scale-wrapper" class="origin-center transition-transform duration-150">
+                    <div id="step3-card" class="relative bg-white shadow-sm overflow-visible" style="border: 0.75pt solid #000000;">
+                        <div id="guides-layer" class="absolute inset-0 pointer-events-none z-0"></div>
+                        <div id="step3-items-layer" class="absolute inset-0 z-10"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="step3-right-toolbar" class="flex flex-col gap-3 z-30 shrink-0 self-start pt-2">
+                <button type="button" id="btn-toggle-earring" onclick="toggleEarringPreview()" title="顯示／隱藏耳環預覽與安全紅線" class="euro-btn w-10 h-10 flex items-center justify-center bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
+                    <svg id="icon-earring-eye" viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                </button>
+                <button type="button" id="btn-reset-zoom" onclick="resetStep3Zoom()" title="雙指縮放畫布，點此還原 100%" class="euro-btn w-10 h-11 flex flex-col items-center justify-center bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111] leading-none gap-0.5">
+                    <svg viewBox="0 0 24 24" class="w-3.5 h-3.5" fill="none" stroke="#111111" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <line x1="11" y1="8" x2="11" y2="14"></line>
+                        <line x1="8" y1="11" x2="14" y2="11"></line>
+                    </svg>
+                    <span id="zoom-level-label" class="text-[9px] font-black text-gray-800">100%</span>
+                </button>
+                <button type="button" id="btn-undo-step3" onclick="undoStep3Action()" title="上一個動作" class="euro-btn w-10 h-10 flex items-center justify-center bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">
+                    <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7v6h6"></path>
+                        <path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"></path>
+                    </svg>
+                </button>
+                <button type="button" onclick="confirmResetStep3()" title="重製（回歸預設值）" class="euro-btn w-10 h-10 flex items-center justify-center font-black text-[11px] bg-white active:bg-orange-100 shadow-[2px_2px_0px_#111]">重製</button>
+            </div>
+        </div>
+
+        <div id="step3-bottom-panel" class="w-full bg-white border-t-2 border-black p-3 shrink-0 rounded-t-2xl shadow-[0_-4px_0_rgba(0,0,0,0.05)] z-20">
+            <div class="flex items-center justify-between gap-1.5 mb-2 pb-2 border-b border-gray-200">
+                <span class="text-[11px] font-bold text-gray-600 shrink-0">微調 0.5mm</span>
+                <div class="flex items-center gap-1">
+                    <button type="button" data-nudge-dx="0" data-nudge-dy="-0.5" title="往上 0.5mm（長按快速移動）" class="nudge-dir-btn euro-btn w-7 h-7 flex items-center justify-center font-black text-xs bg-gray-100 active:bg-orange-200">↑</button>
+                    <button type="button" data-nudge-dx="0" data-nudge-dy="0.5" title="往下 0.5mm（長按快速移動）" class="nudge-dir-btn euro-btn w-7 h-7 flex items-center justify-center font-black text-xs bg-gray-100 active:bg-orange-200">↓</button>
+                    <button type="button" data-nudge-dx="-0.5" data-nudge-dy="0" title="往左 0.5mm（長按快速移動）" class="nudge-dir-btn euro-btn w-7 h-7 flex items-center justify-center font-black text-xs bg-gray-100 active:bg-orange-200">←</button>
+                    <button type="button" data-nudge-dx="0.5" data-nudge-dy="0" title="往右 0.5mm（長按快速移動）" class="nudge-dir-btn euro-btn w-7 h-7 flex items-center justify-center font-black text-xs bg-gray-100 active:bg-orange-200">→</button>
+                    <span class="w-[1px] h-5 bg-gray-300 mx-0.5 shrink-0"></span>
+                    <button type="button" onclick="alignSelectedItem('h')" title="水平居中對齊" class="euro-btn w-7 h-7 flex items-center justify-center bg-gray-100 active:bg-orange-200">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="12" y1="3" x2="12" y2="21" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+                            <rect x="4" y="6" width="16" height="4.5" rx="0.8" fill="#111111"/>
+                            <rect x="7" y="13.5" width="10" height="4.5" rx="0.8" fill="#111111"/>
+                        </svg>
+                    </button>
+                    <button type="button" onclick="alignSelectedItem('v')" title="垂直居中對齊" class="euro-btn w-7 h-7 flex items-center justify-center bg-gray-100 active:bg-orange-200">
+                        <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <line x1="3" y1="12" x2="21" y2="12" stroke="#111111" stroke-width="1.8" stroke-linecap="round"/>
+                            <rect x="6" y="4" width="4.5" height="16" rx="0.8" fill="#111111"/>
+                            <rect x="13.5" y="7" width="4.5" height="10" rx="0.8" fill="#111111"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 mb-2.5">
+                <div class="flex flex-col gap-1 min-w-0">
+                    <span class="text-[11px] font-bold text-gray-600">寬度 (mm)</span>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <button type="button" onclick="adjustCardDim('w', -1)" class="euro-btn w-7 h-8 shrink-0 flex items-center justify-center font-bold bg-gray-100 active:bg-orange-200">-</button>
+                        <input id="input-card-w" type="number" class="min-w-0 w-full flex-1 border-2 border-black rounded-lg text-center font-bold text-sm h-8 focus:border-orange-500 outline-none" onchange="manualCardDimChange()">
+                        <button type="button" onclick="adjustCardDim('w', 1)" class="euro-btn w-7 h-8 shrink-0 flex items-center justify-center font-bold bg-gray-100 active:bg-orange-200">+</button>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                    <span class="text-[11px] font-bold text-gray-600">高度 (mm)</span>
+                    <div class="flex items-center gap-1.5 min-w-0">
+                        <button type="button" onclick="adjustCardDim('h', -1)" class="euro-btn w-7 h-8 shrink-0 flex items-center justify-center font-bold bg-gray-100 active:bg-orange-200">-</button>
+                        <input id="input-card-h" type="number" class="min-w-0 w-full flex-1 border-2 border-black rounded-lg text-center font-bold text-sm h-8 focus:border-orange-500 outline-none" onchange="manualCardDimChange()">
+                        <button type="button" onclick="adjustCardDim('h', 1)" class="euro-btn w-7 h-8 shrink-0 flex items-center justify-center font-bold bg-gray-100 active:bg-orange-200">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-bold text-gray-700">需要吊牌孔標記嗎？</span>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="tag-hole-opt" value="yes" onchange="toggleTagHole(true)">
+                        <span class="font-bold text-xs">是</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 cursor-pointer">
+                        <input type="radio" name="tag-hole-opt" value="no" onchange="toggleTagHole(false)" checked>
+                        <span class="font-bold text-xs">否</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="button" onclick="checkoutDesign()" class="euro-btn-orange w-full py-2 font-extrabold text-sm tracking-wider">
+                我 要 這 款 →
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== 第四關：選擇紙張材質 ==================== -->
+    <section id="step4" class="hidden w-full flex-1 flex-col justify-between py-4 px-4 max-w-md mx-auto overflow-hidden">
+        <div class="flex items-center justify-between w-full shrink-0">
+            <div class="w-[82px] flex justify-start">
+                <button type="button" onclick="backToStep3()" class="euro-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5">
+                    <span>←</span> 上一頁
+                </button>
+            </div>
+            <span class="font-extrabold text-sm bg-white px-3 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111]">選擇紙張材質</span>
+            <div class="w-[82px] flex justify-end">
+                <span class="text-xs font-extrabold text-black/70 tracking-wider">STEP 4</span>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar py-3 flex flex-col gap-3">
+            <div class="euro-card p-3 flex flex-col items-center gap-2">
+                <div id="step4-preview-box" class="w-full min-h-[150px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center p-2"></div>
+                <div id="step4-spec-summary" class="text-[11px] font-bold text-gray-600 text-center"></div>
+            </div>
+
+            <div id="mat-card-ivory" onclick="selectMaterial('ivory')" class="euro-card-orange p-4 cursor-pointer transition-all">
+                <div class="flex items-center justify-between mb-1 gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <input id="radio-mat-ivory" type="radio" name="material-opt" checked>
+                        <span class="font-black text-sm text-gray-900">象牙卡</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded border border-orange-300 shrink-0">基本價 $179 起</span>
+                </div>
+                <p class="text-xs text-gray-600 pl-6 leading-relaxed">紙質純淨好書寫，適合手工定位打孔與簡約排版。</p>
+            </div>
+
+            <div id="mat-card-linen" onclick="selectMaterial('linen')" class="euro-card p-4 cursor-pointer transition-all">
+                <div class="flex items-center justify-between mb-1 gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <input id="radio-mat-linen" type="radio" name="material-opt">
+                        <span class="font-black text-sm text-gray-900">萊尼卡</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
+                </div>
+                <p class="text-xs text-gray-600 pl-6 leading-relaxed">細緻亞麻織紋觸感，呈現手作與品牌辨識度。</p>
+            </div>
+
+            <div id="mat-card-gloss" onclick="selectMaterial('gloss')" class="euro-card p-4 cursor-pointer transition-all">
+                <div class="flex items-center justify-between mb-1 gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <input id="radio-mat-gloss" type="radio" name="material-opt">
+                        <span class="font-black text-sm text-gray-900">雙面亮</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
+                </div>
+                <p class="text-xs text-gray-600 pl-6 leading-relaxed">雙面亮膜光澤鮮明，色彩對比度高。</p>
+            </div>
+
+            <div id="mat-card-matte" onclick="selectMaterial('matte')" class="euro-card p-4 cursor-pointer transition-all">
+                <div class="flex items-center justify-between mb-1 gap-2">
+                    <div class="flex items-center gap-2 min-w-0">
+                        <input id="radio-mat-matte" type="radio" name="material-opt">
+                        <span class="font-black text-sm text-gray-900">雙面霧</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
+                </div>
+                <p class="text-xs text-gray-600 pl-6 leading-relaxed">雙面霧膜低反光質感，拍照不易眩光。</p>
+            </div>
+        </div>
+
+        <button type="button" onclick="goToStep5()" class="euro-btn-orange w-full py-2.5 font-extrabold text-sm tracking-wider shrink-0 mt-2">
+            下一步：查看報價 →
+        </button>
+    </section>
+
+    <!-- ==================== 第五關：設計確認與報價 ==================== -->
+    <section id="step5" class="hidden w-full flex-1 flex-col justify-between py-4 px-4 max-w-md mx-auto overflow-hidden">
+        <div class="flex items-center justify-between w-full shrink-0">
+            <div class="w-[82px] flex justify-start">
+                <button type="button" onclick="backToStep4()" class="euro-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5">
+                    <span>←</span> 上一頁
+                </button>
+            </div>
+            <span class="font-extrabold text-sm bg-white px-3 py-1 border-2 border-black rounded-lg shadow-[2px_2px_0px_#111]">報價與確認</span>
+            <div class="w-[82px] flex justify-end">
+                <span class="text-xs font-extrabold text-black/70 tracking-wider">STEP 5</span>
+            </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto no-scrollbar py-3 flex flex-col gap-3">
+            <div class="euro-card p-3 flex flex-col items-center gap-2">
+                <div id="step5-preview-box" class="w-full min-h-[145px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center p-2"></div>
+                <div id="step5-spec-summary" class="w-full text-xs font-bold text-gray-700 space-y-1 bg-gray-50 p-2.5 rounded-lg border border-gray-200"></div>
+            </div>
+
+            <div class="euro-card-orange p-3.5 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                    <span id="qty-unit-label" class="text-xs font-extrabold text-gray-800">數量(基本量400)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeQtyUnit(-1)" class="euro-btn w-8 h-8 flex items-center justify-center font-black bg-white">-</button>
+                        <span id="qty-display" class="min-w-[72px] text-center font-black text-sm text-gray-900">400 張</span>
+                        <button type="button" onclick="changeQtyUnit(1)" class="euro-btn w-8 h-8 flex items-center justify-center font-black bg-white">+</button>
+                    </div>
+                </div>
+
+                <div class="border-t border-orange-200 pt-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-600">
+                        <span>原價：</span>
+                        <span id="price-original" class="text-sm font-black text-gray-800">$199</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700">
+                        <span>線上排版價：</span>
+                        <span id="price-self" class="text-sm font-black text-gray-900">$179</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-orange-600">
+                        <span>折扣碼優惠：</span>
+                        <span id="price-discount" class="text-sm font-black text-orange-600">$0</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700 pt-1 border-t border-orange-200/70">
+                        <span>商品小計：</span>
+                        <span id="price-subtotal" class="text-sm font-black text-gray-900">$179</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-gray-700">
+                        <span>運費(賣貨便出貨，滿千免運)：</span>
+                        <span id="price-shipping" class="text-sm font-black text-gray-900">$38</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-extrabold text-orange-600 pt-1 border-t border-orange-200/70">
+                        <span>應付總額：</span>
+                        <span id="price-total" class="text-base font-black text-orange-600">$217</span>
+                    </div>
+                    <div class="pt-2 border-t border-orange-200/70 flex flex-col gap-1.5">
+                        <div class="flex items-center gap-1.5">
+                            <input id="input-discount-code" type="text" placeholder="輸入折扣碼"
+                                   class="flex-1 min-w-0 border-2 border-black rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase focus:border-orange-500 outline-none bg-white">
+                            <button type="button" onclick="applyDiscountCode()" class="euro-btn px-3 py-1.5 text-xs font-extrabold bg-white hover:bg-orange-50 shrink-0">套用</button>
+                        </div>
+                        <div id="discount-status-msg" class="hidden text-[11px] font-extrabold text-orange-600"></div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" id="btn-confirm-order" onclick="handleConfirmProduction()" class="euro-btn-orange w-full py-2.5 font-extrabold text-sm tracking-wider">
+                確 認 製 作
+            </button>
+
+            <div class="text-[11px] font-bold text-gray-500 text-center leading-relaxed px-2">
+                下單後歡迎私訊百臉IG (manyfaces2018)
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Step 3 聚光燈互動導覽覆蓋層 ==================== -->
+    <div id="step3-tour-overlay" class="hidden fixed inset-0 z-[60] pointer-events-auto">
+        <div id="step3-tour-ring" class="fixed"></div>
+        <div id="step3-tour-card" class="fixed euro-card w-[calc(100vw-32px)] max-w-[330px] p-3.5 bg-white flex flex-col gap-2.5 z-[61]">
+            <div class="flex items-center justify-between gap-2">
+                <span id="step3-tour-title" class="font-black text-sm text-gray-900">導覽</span>
+                <span id="step3-tour-progress" class="text-[11px] font-extrabold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-300 shrink-0">1 / 5</span>
+            </div>
+            <div id="step3-tour-desc" class="text-xs font-bold text-gray-700 leading-relaxed whitespace-pre-line"></div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+                <button type="button" onclick="endStep3Tour()" class="text-xs font-extrabold text-gray-500 px-2 py-1 hover:text-gray-900">略過</button>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="step3-tour-prev-btn" onclick="moveStep3Tour(-1)" class="hidden euro-btn px-2.5 py-1 text-xs font-extrabold bg-gray-100">上一步</button>
+                    <button type="button" id="step3-tour-next-btn" onclick="moveStep3Tour(1)" class="euro-btn-orange px-3.5 py-1 text-xs font-extrabold">下一步 →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 共用彈跳視窗（支援置中彈窗與底部抽屜面板） ==================== -->
+    <div id="custom-modal" class="hidden fixed inset-0 z-50 bg-black/50 items-center justify-center p-4" onclick="handleModalBackdropClick(event)">
+        <div id="custom-modal-panel" class="euro-card w-full max-w-xs p-3.5 flex flex-col gap-2 bg-white relative pointer-events-auto" onclick="event.stopPropagation()">
+            <div id="modal-sheet-handle" class="hidden w-10 h-1 bg-gray-300 rounded-full mx-auto -mt-1 mb-0.5"></div>
+            <div class="flex items-center justify-between gap-2">
+                <h3 id="modal-title" class="font-black text-base text-gray-900 truncate">提示</h3>
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="modal-sheet-done-btn" onclick="confirmCustomModal()" class="hidden euro-btn-orange px-3 py-1 text-xs font-extrabold">完成</button>
+                    <button type="button" id="modal-close-x" onclick="closeCustomModal()" aria-label="關閉" class="hidden w-7 h-7 rounded-lg border-2 border-black bg-white font-black text-xs items-center justify-center">X</button>
+                </div>
+            </div>
+            <p id="modal-message" class="text-xs font-bold text-gray-600 whitespace-pre-line leading-relaxed"></p>
+            <input id="modal-input" type="text" class="hidden w-full border-2 border-black rounded-lg px-3 py-1.5 text-sm font-bold focus:border-orange-500 outline-none" placeholder="" oninput="handleModalTextLiveInput(this.value)">
+            <div id="modal-text-tabs" class="hidden grid-cols-2 gap-1.5 bg-gray-100 p-1 rounded-xl border border-gray-200">
+                <button type="button" id="tab-btn-text-content" onclick="switchTextEditTab('content')" class="py-1 text-xs font-extrabold rounded-lg bg-orange-100 border-2 border-orange-500 text-orange-700 shadow-[1.5px_1.5px_0px_#111]">大小與字體</button>
+                <button type="button" id="tab-btn-text-style" onclick="switchTextEditTab('style')" class="py-1 text-xs font-extrabold rounded-lg text-gray-600">顏色與角度</button>
+            </div>
+
+            <div id="modal-item-controls" class="hidden flex-col gap-2 bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+                <div id="modal-size-row" class="flex items-center justify-between">
+                    <span id="modal-size-label" class="text-xs font-bold text-gray-600">尺寸</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustModalItemSize(-1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                        <span id="modal-size-val" class="text-xs font-black min-w-[44px] text-center">8 pt</span>
+                        <button type="button" onclick="adjustModalItemSize(1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                    </div>
+                </div>
+                <p id="modal-font-size-warn" class="hidden text-[11px] font-bold text-orange-600 leading-snug">※ 英文字體小於5pt或中文字體小於6pt有可能因為太小無法閱讀。</p>
+
+                <div id="modal-logo-dims" class="hidden flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gray-600 shrink-0">寬度 (mm)</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="adjustModalLogoDim('w', -1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                            <input id="modal-logo-w" type="number" step="0.5" onchange="inputModalLogoDim()" class="w-14 border-2 border-black rounded-lg text-center font-bold text-xs h-7 outline-none">
+                            <button type="button" onclick="adjustModalLogoDim('w', 1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gray-600 shrink-0">高度 (mm)</span>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="adjustModalLogoDim('h', -1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                            <input id="modal-logo-h" type="number" step="0.5" onchange="inputModalLogoDim()" class="w-14 border-2 border-black rounded-lg text-center font-bold text-xs h-7 outline-none">
+                            <button type="button" onclick="adjustModalLogoDim('h', 1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="modal-font-row" class="hidden flex-col gap-1.5 pt-1 border-t border-gray-200">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-gray-600">字體</span>
+                        <div class="flex items-center gap-1">
+                            <button type="button" data-weight="R" onclick="selectModalItemWeight('R')" class="item-weight-btn euro-btn w-7 h-6 text-[11px] font-black flex items-center justify-center bg-orange-100 border-orange-500" title="標準 (Regular)">R</button>
+                            <button type="button" data-weight="B" onclick="selectModalItemWeight('B')" class="item-weight-btn euro-btn w-7 h-6 text-[11px] font-black flex items-center justify-center bg-white" title="粗體 (Bold)">B</button>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <button type="button" data-font="Noto Sans TC" onclick="selectModalItemFont('Noto Sans TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Noto Sans TC', sans-serif;">思源黑體</button>
+                        <button type="button" data-font="Noto Serif TC" onclick="selectModalItemFont('Noto Serif TC')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Noto Serif TC', serif;">思源宋體</button>
+                        <button type="button" data-font="Huninn" onclick="selectModalItemFont('Huninn')" class="item-font-btn euro-btn py-1.5 px-1 text-[11px] font-normal bg-white" style="font-family:'MF Huninn', sans-serif;">粉圓體</button>
+                    </div>
+                </div>
+
+                <div id="modal-color-row" class="hidden flex-col gap-1.5 pt-1 border-t border-gray-200">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="text-xs font-bold text-gray-600">顏色</span>
+                            <span id="modal-item-color-preview" class="w-4 h-4 rounded border border-black inline-block shrink-0" style="background:#000000;"></span>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                            <button type="button" data-color="#ffffff" onclick="selectModalItemBaseColor('#ffffff')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#ffffff;"></button>
+                            <button type="button" data-color="#000000" onclick="selectModalItemBaseColor('#000000')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#000000;"></button>
+                            <button type="button" data-color="#e78f9b" onclick="selectModalItemBaseColor('#e78f9b')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#e78f9b;"></button>
+                            <button type="button" data-color="#dfa977" onclick="selectModalItemBaseColor('#dfa977')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#dfa977;"></button>
+                            <button type="button" data-color="#aecee0" onclick="selectModalItemBaseColor('#aecee0')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#aecee0;"></button>
+                            <button type="button" data-color="#96d074" onclick="selectModalItemBaseColor('#96d074')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#96d074;"></button>
+                            <button type="button" data-color="#b47ea8" onclick="selectModalItemBaseColor('#b47ea8')" class="item-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#b47ea8;"></button>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between gap-1.5">
+                        <span class="text-[11px] font-bold text-gray-600 shrink-0">變深</span>
+                        <button type="button" onclick="adjustModalItemLightness(-1)" class="euro-btn w-6 h-6 shrink-0 flex items-center justify-center font-black text-[10px] bg-white active:bg-orange-200">▼</button>
+                        <input id="modal-item-lightness" type="range" min="0" max="100" value="0" oninput="setModalItemLightness(this.value)" class="flex-1 min-w-0 accent-orange-500 cursor-pointer">
+                        <button type="button" onclick="adjustModalItemLightness(1)" class="euro-btn w-6 h-6 shrink-0 flex items-center justify-center font-black text-[10px] bg-white active:bg-orange-200">▲</button>
+                        <span class="text-[11px] font-bold text-gray-600 shrink-0">變淺</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-orange-600">※ 螢幕色與實際印刷會有些許色差(5-18%)</div>
+                </div>
+                <div id="modal-rotate-row" class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-600">旋轉角度</span>
+                    <button type="button" onclick="rotateModalItem()" class="euro-btn px-2.5 py-1 text-xs font-bold bg-white">↻ 旋轉 90°</button>
+                </div>
+                <button type="button" id="modal-recrop-btn" onclick="openRecropLogoModal()" class="hidden euro-btn w-full py-1.5 text-xs font-extrabold bg-orange-50 text-orange-700 border-orange-400">✂ 重新裁切</button>
+                <button type="button" id="modal-delete-btn" onclick="deleteModalItem()" class="mt-0.5 text-xs font-bold text-red-500 border border-red-300 rounded-lg py-1 bg-red-50">🗑️ 刪除此物件</button>
+            </div>
+
+            <div id="modal-confirm-order-controls" class="hidden flex-col gap-2.5 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                <div class="flex flex-col gap-1">
+                    <label for="modal-contact-input" class="text-xs font-extrabold text-gray-800">IG 帳號或 Email <span class="text-red-500">*</span></label>
+                    <input id="modal-contact-input" type="text" placeholder="請輸入真實 IG 帳號或完整 Email" class="w-full border-2 border-black rounded-lg px-3 py-2 text-xs font-bold focus:border-orange-500 outline-none bg-white">
+                </div>
+                <div class="flex flex-col gap-1">
+                    <label for="modal-note-input" class="text-xs font-extrabold text-gray-800">留言給百臉 <span class="text-gray-400 font-bold">(選填)</span></label>
+                    <textarea id="modal-note-input" rows="3" placeholder="有任何急件需求、特殊疑問或想跟百臉說的話都可以寫在這裡喔～" class="w-full border-2 border-black rounded-lg px-3 py-2 text-xs font-bold focus:border-orange-500 outline-none bg-white resize-none"></textarea>
+                </div>
+            </div>
+
+            <div id="modal-bg-controls" class="hidden flex-col gap-2.5 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="text-xs font-bold text-gray-600">背景顏色</span>
+                        <span id="modal-bg-color-preview" class="w-4 h-4 rounded border border-black inline-block shrink-0" style="background:#ffffff;"></span>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                        <button type="button" data-color="#ffffff" onclick="selectCardBgBaseColor('#ffffff')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#ffffff;"></button>
+                        <button type="button" data-color="#e7bbc1" onclick="selectCardBgBaseColor('#e7bbc1')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#e7bbc1;"></button>
+                        <button type="button" data-color="#dfc4ab" onclick="selectCardBgBaseColor('#dfc4ab')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#dfc4ab;"></button>
+                        <button type="button" data-color="#c7d7e0" onclick="selectCardBgBaseColor('#c7d7e0')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#c7d7e0;"></button>
+                        <button type="button" data-color="#b3d0a2" onclick="selectCardBgBaseColor('#b3d0a2')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#b3d0a2;"></button>
+                        <button type="button" data-color="#b499ae" onclick="selectCardBgBaseColor('#b499ae')" class="bg-color-swatch w-5 h-5 rounded-full border border-gray-400 transition-transform" style="background:#b499ae;"></button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-[11px] font-bold text-gray-600 shrink-0">變深</span>
+                    <button type="button" onclick="adjustCardBgLightness(-1)" class="euro-btn w-6 h-6 shrink-0 flex items-center justify-center font-black text-[10px] bg-white active:bg-orange-200">▼</button>
+                    <input id="modal-bg-lightness" type="range" min="0" max="100" value="100" oninput="setCardBgLightness(this.value)" class="flex-1 min-w-0 accent-orange-500 cursor-pointer">
+                    <button type="button" onclick="adjustCardBgLightness(1)" class="euro-btn w-6 h-6 shrink-0 flex items-center justify-center font-black text-[10px] bg-white active:bg-orange-200">▲</button>
+                    <span class="text-[11px] font-bold text-gray-600 shrink-0">變淺</span>
+                </div>
+                <div class="text-[11px] font-bold text-orange-600">※ 螢幕色與實際印刷會有些許色差(5-18%)</div>
+            </div>
+
+            <div id="modal-hole-controls" class="hidden flex-col gap-2.5 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-600">兩標記間距 (mm)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustHoleSpacing(-1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                        <span id="modal-hole-dist-val" class="text-xs font-black min-w-[48px] text-center">20 mm</span>
+                        <button type="button" onclick="adjustHoleSpacing(1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-1.5 border-t border-gray-200">
+                    <span class="text-xs font-bold text-gray-600">距頂部 (mm)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustHoleTopDist(-0.5)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                        <span id="modal-hole-top-val" class="text-xs font-black min-w-[48px] text-center">15 mm</span>
+                        <button type="button" onclick="adjustHoleTopDist(0.5)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                    </div>
+                </div>
+                <div id="modal-hole-pairs-row" class="hidden items-center justify-between pt-1.5 border-t border-gray-200">
+                    <span class="text-xs font-bold text-gray-600">對數</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustHolePairs(-1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                        <span id="modal-hole-pairs-val" class="text-xs font-black min-w-[48px] text-center">1 對</span>
+                        <button type="button" onclick="adjustHolePairs(1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                    </div>
+                </div>
+                <p id="modal-hole-warn" class="hidden text-[11px] font-bold text-red-600">※ 空間不足或與吊牌孔標記過近（需保留 6mm 安全距離）</p>
+            </div>
+
+            <div id="modal-tag-hole-controls" class="hidden flex-col gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-600">距離上緣 (mm)</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustTagHoleY(-1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">-</button>
+                        <span id="modal-tag-hole-y-val" class="text-xs font-black min-w-[48px] text-center">8.5 mm</span>
+                        <button type="button" onclick="adjustTagHoleY(1)" class="euro-btn w-7 h-7 flex items-center justify-center font-bold bg-white">+</button>
+                    </div>
+                </div>
+                <p class="text-[11px] font-bold text-gray-600">僅標記吊牌孔位置，需自行打孔。與最上方耳針標記需保留至少 6mm 安全距離。</p>
+                <p id="modal-tag-hole-warn" class="hidden text-[11px] font-bold text-red-600">※ 已達與耳針標記的 6mm 最小安全距離上限</p>
+            </div>
+
+            <div id="modal-crop-controls" class="hidden flex-col gap-2 bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+                <div id="crop-stage" class="relative w-full h-[250px] bg-black/90 rounded-lg overflow-hidden flex items-center justify-center touch-none">
+                    <img id="crop-source-img" alt="待裁切圖片" class="max-w-full max-h-full select-none pointer-events-none block">
+                    <div id="crop-box" class="absolute border-2 border-orange-400 shadow-[0_0_0_9999px_rgba(0,0,0,0.52)] cursor-move touch-none" style="left:10px; top:10px; width:120px; height:120px;">
+                        <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 pointer-events-none">
+                            <div class="border-r border-b border-white/35"></div>
+                            <div class="border-r border-b border-white/35"></div>
+                            <div class="border-b border-white/35"></div>
+                            <div class="border-r border-b border-white/35"></div>
+                            <div class="border-r border-b border-white/35"></div>
+                            <div class="border-b border-white/35"></div>
+                            <div class="border-r border-white/35"></div>
+                            <div class="border-r border-white/35"></div>
+                            <div></div>
+                        </div>
+                        <div data-handle="nw" class="crop-handle absolute -left-2.5 -top-2.5 w-5 h-5 bg-white border-2 border-black rounded-full cursor-nwse-resize"></div>
+                        <div data-handle="ne" class="crop-handle absolute -right-2.5 -top-2.5 w-5 h-5 bg-white border-2 border-black rounded-full cursor-nesw-resize"></div>
+                        <div data-handle="sw" class="crop-handle absolute -left-2.5 -bottom-2.5 w-5 h-5 bg-white border-2 border-black rounded-full cursor-nesw-resize"></div>
+                        <div data-handle="se" class="crop-handle absolute -right-2.5 -bottom-2.5 w-5 h-5 bg-white border-2 border-black rounded-full cursor-nwse-resize"></div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-[11px] font-bold text-gray-600">拖曳框線或四角自由裁切</span>
+                    <button type="button" onclick="resetCropBoxFull()" class="euro-btn px-2 py-0.5 text-[11px] font-extrabold bg-white">全圖重設</button>
+                </div>
+            </div>
+
+            <div id="modal-footer-actions" class="flex gap-2 mt-1">
+                <button type="button" id="modal-cancel-btn" onclick="closeCustomModal()" class="hidden euro-btn flex-1 py-2 text-xs font-extrabold bg-gray-100">取消</button>
+                <button type="button" id="modal-confirm-btn" onclick="confirmCustomModal()" class="euro-btn-orange flex-1 py-2 text-xs font-extrabold">確定</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 全域常數與版型定義 ====================
+        const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycby5QwGGqG91vHcaNxftoNIbJbaEXKJ-9QxKIRejCsU75crtYh58UJMFnKw9Vko0pRTZkA/exec";
+        const PX_PER_MM = 3.2;
+        const TAG_HOLE_MIN_SAFE_DIST_MM = 6;
+
+        const DISCOUNT_CODES = {
+            'MF999': { type: 'percent', value: 0.9, label: '再享 9 折優惠' }
+        };
+
+        const PRESET_TEMPLATES = [
+            { id: '45x54', tag: '小卡', label: '45 x 54 mm', w: 54, h: 45, allowPortrait: true, categories: ['small'], hasPinMarks: true },
+            { id: '80x27', tag: '小卡', label: '80 x 27 mm', w: 80, h: 27, allowPortrait: false, categories: ['small'], hasPinMarks: true },
+            { id: '40x30', tag: '小卡', label: '40 x 30 mm', w: 40, h: 30, allowPortrait: false, categories: ['small'], hasPinMarks: true },
+            { id: '90x54', tag: '萬用卡', label: '90 x 54 mm', w: 90, h: 54, allowPortrait: true, categories: ['versatile'], hasPinMarks: true },
+            { id: '54x54', tag: '萬用卡', label: '54 x 54 mm', w: 54, h: 54, allowPortrait: true, categories: ['versatile'], hasPinMarks: true },
+            { id: '80x80', tag: '萬用卡', label: '80 x 80 mm', w: 80, h: 80, allowPortrait: true, categories: ['versatile'], hasPinMarks: true },
+            { id: '70x54', tag: '萬用卡', label: '70 x 54 mm', w: 70, h: 54, allowPortrait: true, categories: ['versatile'], hasPinMarks: true },
+            { id: '90x27', tag: '香水款', label: '90 x 27 mm', w: 90, h: 27, allowPortrait: false, categories: ['perfume'], hasPinMarks: false },
+            { id: '130x27', tag: '香水款', label: '130 x 27 mm', w: 130, h: 27, allowPortrait: false, categories: ['perfume'], hasPinMarks: false }
+        ];
+
+        const cardSettings = {};
+        PRESET_TEMPLATES.forEach(t => {
+            cardSettings[t.id] = { orientation: 'landscape' };
+        });
+
+        const state = {
+            userIg: '',
+            cardCategory: 'small',
+            templateId: '45x54',
+            orientation: 'landscape',
+            hasPinMarks: true,
+            cardW: 54,
+            cardH: 45,
+            cardBg: '#ffffff',
+            cardBgBase: '#ffffff',
+            cardBgLightness: 100,
+            selectedCustomIdx: -1,
+            selectedHoleIdx: -1,
+            hasTagHole: false,
+            tagHoleY: 8.5,
+            holePairs: 1,
+            showEarringPreview: true,
+            hasShownLogoUploadTip: false,
+            holes: [],
+            holeGroups: [],
+            customItems: [],
+            material: 'ivory',
+            qtyStep: 0,
+            discountCode: ''
+        };
+
+        // ==================== 字型與追蹤 ====================
+        const loadedOpentypeFonts = {};
+        const FONT_FILE_URLS = {
+            'Noto Sans TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf',
+            'Noto Sans TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf',
+            'Noto Serif TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf',
+            'Noto Serif TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf',
+            'Huninn|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf',
+            'Huninn|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf'
+        };
+        function loadOpentypeFont(fontKey, weightKey) {
+            const key = `${fontKey || 'Noto Sans TC'}|${weightKey === 'B' ? 'B' : 'R'}`;
+            if (loadedOpentypeFonts[key]) return Promise.resolve(loadedOpentypeFonts[key]);
+            const url = FONT_FILE_URLS[key] || FONT_FILE_URLS['Noto Sans TC|R'];
+            if (typeof opentype === 'undefined' || !url) return Promise.resolve(null);
+            return new Promise((resolve) => {
+                opentype.load(url, (err, font) => {
+                    if (!err && font) loadedOpentypeFonts[key] = font;
+                    resolve(err ? null : font);
+                });
+            });
+        }
+        async function prepareFontsForExport() {
+            const textItems = state.customItems.filter(it => it.type === 'text');
+            const uniquePairs = new Map();
+            textItems.forEach(it => {
+                const fk = it.font || 'Noto Sans TC';
+                const wk = it.weight === 'B' ? 'B' : 'R';
+                uniquePairs.set(`${fk}|${wk}`, { fk, wk });
+            });
+            await Promise.all(Array.from(uniquePairs.values()).map(({ fk, wk }) => loadOpentypeFont(fk, wk)));
+            return loadedOpentypeFonts;
+        }
+
+        const analytics = {
+            sessionId: 'MFU-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            currentStep: 1,
+            maxStep: 1,
+            stepStartTime: Date.now(),
+            durations: { step1: 0, step2: 0, step3: 0, step4: 0, step5: 0 },
+            submitted: false
+        };
+        function buildAnalyticsPayload(action = 'track', extra = {}) {
+            const now = Date.now();
+            const elapsed = Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
+            const durations = Object.assign({}, analytics.durations);
+            const curKey = `step${analytics.currentStep}`;
+            if (durations[curKey] !== undefined) durations[curKey] += elapsed;
+            const totalSeconds = durations.step1 + durations.step2 + durations.step3 + durations.step4 + durations.step5;
+            return Object.assign({
+                action, sessionId: analytics.sessionId, igAccount: state.userIg || '',
+                processType: '無打孔（僅印刷標記）',
+                lastStep: analytics.submitted ? '已確認製作' : `Step ${analytics.maxStep}`,
+                durations, totalSeconds
+            }, extra);
+        }
+
+        function showStep(stepNum) {
+            const now = Date.now();
+            const prevKey = `step${analytics.currentStep}`;
+            if (analytics.durations[prevKey] !== undefined) {
+                analytics.durations[prevKey] += Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
+            }
+            analytics.currentStep = stepNum;
+            analytics.maxStep = Math.max(analytics.maxStep, stepNum);
+            analytics.stepStartTime = now;
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`step${i}`);
+                if (!el) continue;
+                el.classList.toggle('hidden', i !== stepNum);
+                el.classList.toggle('flex', i === stepNum);
+            }
+        }
+
+        // ==================== 標記與座標計算 ====================
+        function getOrderedCustomItemEntries() {
+            return state.customItems
+                .map((item, idx) => ({ item, idx }))
+                .sort((a, b) => {
+                    const rankA = a.item.type === 'logo' ? 0 : 1;
+                    const rankB = b.item.type === 'logo' ? 0 : 1;
+                    return rankA !== rankB ? rankA - rankB : a.idx - b.idx;
+                });
+        }
+
+        function computeDefaultPinGroups(templateId, orientation, w_mm, h_mm, hasPinMarks) {
+            if (!hasPinMarks) return [];
+            const centerX = w_mm / 2;
+            if (templateId === '45x54') {
+                const dist = orientation === 'landscape' ? 23 : 20;
+                return [{ left: { x: Number((centerX - dist / 2).toFixed(2)), y: 15 }, right: { x: Number((centerX + dist / 2).toFixed(2)), y: 15 } }];
+            }
+            if (templateId === '80x27') {
+                return [{ left: { x: 48, y: 13.5 }, right: { x: 64, y: 13.5 } }];
+            }
+            if (templateId === '40x30') {
+                return [{ left: { x: Number((centerX - 8).toFixed(2)), y: 13 }, right: { x: Number((centerX + 8).toFixed(2)), y: 13 } }];
+            }
+            if (templateId === '90x54' || templateId === '70x54') {
+                const isLand = orientation === 'landscape';
+                const dist = isLand ? 25 : 22;
+                const y = isLand ? 20 : 13;
+                return [{ left: { x: Number((centerX - dist / 2).toFixed(2)), y }, right: { x: Number((centerX + dist / 2).toFixed(2)), y } }];
+            }
+            if (templateId === '54x54') {
+                return [{ left: { x: Number((centerX - 12.5).toFixed(2)), y: 20 }, right: { x: Number((centerX + 12.5).toFixed(2)), y: 20 } }];
+            }
+            if (templateId === '80x80') {
+                return [{ left: { x: Number((centerX - 12.5).toFixed(2)), y: 25 }, right: { x: Number((centerX + 12.5).toFixed(2)), y: 25 } }];
+            }
+            return [{ left: { x: Number((centerX - 10).toFixed(2)), y: 15 }, right: { x: Number((centerX + 10).toFixed(2)), y: 15 } }];
+        }
+
+        function syncHoleGroupsState() {
+            if (!state.hasPinMarks) {
+                state.holeGroups = [];
+                state.holePairs = 0;
+                state.holes = [];
+                state.selectedHoleIdx = -1;
+                return;
+            }
+            if (!Array.isArray(state.holeGroups)) {
+                state.holeGroups = [];
+            }
+            state.holePairs = state.holeGroups.length;
+            if (state.holeGroups.length === 0) {
+                state.holes = [];
+                state.selectedHoleIdx = -1;
+                return;
+            }
+            const first = state.holeGroups[0];
+            state.holes = [
+                { id: 1, x: first.left.x, y: first.left.y },
+                { id: 2, x: first.right.x, y: first.right.y }
+            ];
+            if (state.selectedHoleIdx >= state.holeGroups.length) {
+                state.selectedHoleIdx = state.holeGroups.length - 1;
+            }
+        }
+
+        function getTopMostPinY() {
+            if (!state.hasPinMarks || !Array.isArray(state.holeGroups) || state.holeGroups.length === 0) return null;
+            let minY = Infinity;
+            state.holeGroups.forEach(g => { minY = Math.min(minY, g.left.y, g.right.y); });
+            return Number.isFinite(minY) ? minY : null;
+        }
+        function isTagHoleSafeFromTopPin(tagY) {
+            const topPinY = getTopMostPinY();
+            if (topPinY === null) return true;
+            return Math.abs(tagY - topPinY) >= TAG_HOLE_MIN_SAFE_DIST_MM;
+        }
+        function isPinGroupSafeFromTagHole(groupY) {
+            if (!state.hasTagHole) return true;
+            const curTopPinY = getTopMostPinY();
+            if (curTopPinY === null) return true;
+            if (Math.abs(groupY - curTopPinY) < 0.01 || groupY <= curTopPinY) {
+                return Math.abs((state.tagHoleY || 8.5) - groupY) >= TAG_HOLE_MIN_SAFE_DIST_MM;
+            }
+            return true;
+        }
+
+        function createPinCrossSVG() {
+            const len = 0.7 * PX_PER_MM, thick = 0.22 * PX_PER_MM, box = len + 6, c = box / 2;
+            return `<svg width="${box}" height="${box}" class="overflow-visible pointer-events-none absolute" style="left:0; top:0; transform:translate(-50%, -50%);">
+                <rect x="${c - len / 2}" y="${c - thick / 2}" width="${len}" height="${thick}" fill="#000000"/>
+                <rect x="${c - thick / 2}" y="${c - len / 2}" width="${thick}" height="${len}" fill="#000000"/>
+            </svg>`;
+        }
+        function createTagCrossSVG() {
+            const len = 3 * PX_PER_MM, thick = 0.7 * PX_PER_MM, box = len + 8, c = box / 2;
+            return `<svg width="${box}" height="${box}" class="overflow-visible pointer-events-none" style="width:${box}px; height:${box}px;">
+                <rect x="${c - len / 2}" y="${c - thick / 2}" width="${len}" height="${thick}" fill="#000000"/>
+                <rect x="${c - thick / 2}" y="${c - len / 2}" width="${thick}" height="${len}" fill="#000000"/>
+            </svg>`;
+        }
+        function createOrangeEarringHTML() {
+            const d = 12 * PX_PER_MM;
+            return `<div class="absolute pointer-events-none rounded-full bg-orange-400/35 border border-orange-500/55" style="width:${d}px; height:${d}px; left:0; top:0; transform:translate(-50%, -50%);"></div>`;
+        }
+
+        let step3History = [];
+        function pushStep3History() {
+            syncHoleGroupsState();
+            const snap = JSON.stringify({
+                cardW: state.cardW, cardH: state.cardH, cardBg: state.cardBg,
+                cardBgBase: state.cardBgBase, cardBgLightness: state.cardBgLightness,
+                hasPinMarks: state.hasPinMarks, hasTagHole: state.hasTagHole, tagHoleY: state.tagHoleY,
+                holeGroups: state.holeGroups, customItems: state.customItems
+            });
+            if (step3History.length > 0 && step3History[step3History.length - 1] === snap) return;
+            step3History.push(snap);
+            if (step3History.length > 30) step3History.shift();
+        }
+
+        function getFontFamilyCSS(fontKey) {
+            if (fontKey === 'Noto Serif TC') return "'MF Noto Serif TC', serif";
+            if (fontKey === 'Huninn') return "'MF Huninn', sans-serif";
+            return "'MF Noto Sans TC', sans-serif";
+        }
+        const IG_ICON_PATHS_HTML = `
+            <path d="M7 1H17A6 6 0 0 1 23 7V17A6 6 0 0 1 17 23H7A6 6 0 0 1 1 17V7A6 6 0 0 1 7 1ZM7 3A4 4 0 0 0 3 7V17A4 4 0 0 0 7 21H17A4 4 0 0 0 21 17V7A4 4 0 0 0 17 3H7Z"/>
+            <path d="M12 7A5 5 0 1 1 7 12A5 5 0 0 1 12 7ZM12 9A3 3 0 1 0 15 12A3 3 0 0 0 12 9Z"/>
+            <circle cx="17.5" cy="6.5" r="1.2"/>
+        `;
+        function getPreviewTextStyle(item) {
+            const fontKey = item.font || 'Noto Sans TC';
+            const weight = item.weight === 'B' ? 'B' : 'R';
+            const color = item.color || '#000000';
+            const fontCss = getFontFamilyCSS(fontKey);
+            const cssWeight = (fontKey !== 'Huninn' && weight === 'B') ? '700' : '400';
+            const strokePx = (0.1 * (25.4 / 72) * PX_PER_MM).toFixed(3);
+            const strokeCss = (fontKey === 'Huninn' && weight === 'B')
+                ? `-webkit-text-stroke:${strokePx}px ${color}; paint-order:stroke fill; stroke-linejoin:round; stroke-linecap:round;`
+                : '';
+            return `font-family:${fontCss}; font-weight:${cssWeight}; line-height:1; color:${color}; ${strokeCss}`;
+        }
+
+        function hexToHsl(hex) {
+            let hStr = (hex || '#000000').replace('#', '');
+            if (hStr.length === 3) hStr = hStr.split('').map(c => c + c).join('');
+            const r = parseInt(hStr.substring(0, 2), 16) / 255;
+            const g = parseInt(hStr.substring(2, 4), 16) / 255;
+            const b = parseInt(hStr.substring(4, 6), 16) / 255;
+            const max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h = 0, s = 0, l = (max + min) / 2;
+            if (max !== min) {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
+            return { h: h * 360, s: s * 100, l: l * 100 };
+        }
+        function hslToHex(h, s, l) {
+            const sNorm = s / 100, lNorm = l / 100;
+            const c = (1 - Math.abs(2 * lNorm - 1)) * sNorm;
+            const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+            const m = lNorm - c / 2;
+            let r = 0, g = 0, b = 0;
+            if (h >= 0 && h < 60) { r = c; g = x; }
+            else if (h >= 60 && h < 120) { r = x; g = c; }
+            else if (h >= 120 && h < 180) { g = c; b = x; }
+            else if (h >= 180 && h < 240) { g = x; b = c; }
+            else if (h >= 240 && h < 300) { r = x; b = c; }
+            else { r = c; b = x; }
+            const toHex = v => Math.round((v + m) * 255).toString(16).padStart(2, '0');
+            return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
+        }
+
+        // ==================== Step 1 & Step 2 ====================
+        let globalToastTimer = null;
+        function showGlobalToast(msg, duration = 2000) {
+            let toastEl = document.getElementById('global-floating-toast');
+            if (!toastEl) {
+                toastEl = document.createElement('div');
+                toastEl.id = 'global-floating-toast';
+                toastEl.className = 'fixed top-16 left-4 right-4 z-[90] pointer-events-none flex justify-center';
+                toastEl.innerHTML = `<div id="global-floating-toast-text" class="bg-[#111111] text-white text-xs font-extrabold px-3.5 py-2 rounded-xl border-2 border-orange-400 shadow-[3px_3px_0px_#f97316] text-center leading-snug"></div>`;
+                document.body.appendChild(toastEl);
+            }
+            document.getElementById('global-floating-toast-text').innerText = msg;
+            toastEl.classList.remove('hidden');
+            toastEl.classList.add('flex');
+            if (globalToastTimer) clearTimeout(globalToastTimer);
+            globalToastTimer = setTimeout(() => {
+                toastEl.classList.add('hidden');
+                toastEl.classList.remove('flex');
+            }, duration);
+        }
+        function handleStep1IgInput(inputEl) {
+            if (inputEl && inputEl.value.includes('@')) {
+                inputEl.value = inputEl.value.replace(/@/g, '');
+                showGlobalToast('IG帳號不用輸入@', 2000);
+            }
+        }
+        function selectCardCategory(category) {
+            const igInput = document.getElementById('input-user-ig');
+            const igVal = igInput ? igInput.value.trim() : '';
+            if (!igVal) {
+                openCustomModal({ title: '請先輸入 IG 帳號', message: '請輸入您的 IG 帳號，若無請輸入 fun。', onConfirm: () => igInput && igInput.focus() });
+                return;
+            }
+            state.userIg = igVal;
+            state.cardCategory = category;
+            renderStep2Carousel();
+            showStep(2);
+        }
+        function backToStep1() { showStep(1); }
+        function backToStep2() { showStep(2); }
+        function backToStep3() { showStep(3); setTimeout(() => { renderStep3Scene(); maybeAutoStartStep3Tour(); }, 30); }
+        function backToStep4() { showStep(4); }
+        function scrollStep2Carousel(dir) {
+            const c = document.getElementById('step2-carousel');
+            if (c) c.scrollLeft += dir * 300;
+        }
+
+        function renderStep2Carousel() {
+            const container = document.getElementById('step2-carousel');
+            const list = PRESET_TEMPLATES.filter(t => t.categories.includes(state.cardCategory));
+            container.innerHTML = list.map(t => {
+                const cfg = cardSettings[t.id];
+                if (!t.allowPortrait) cfg.orientation = 'landscape';
+                const isLand = cfg.orientation === 'landscape';
+                const w_mm = isLand ? Math.max(t.w, t.h) : Math.min(t.w, t.h);
+                const h_mm = isLand ? Math.min(t.w, t.h) : Math.max(t.w, t.h);
+                const pinGroups = computeDefaultPinGroups(t.id, cfg.orientation, w_mm, h_mm, t.hasPinMarks);
+                const q = getStartingQuoteForSize(w_mm, h_mm, 0);
+                const scale = Math.min(180 / (w_mm * PX_PER_MM), 160 / (h_mm * PX_PER_MM), 1);
+                const holesHTML = pinGroups.flatMap(g => [g.left, g.right]).map(h =>
+                    `<div class="absolute" style="left:${h.x * PX_PER_MM}px; top:${h.y * PX_PER_MM}px;">${createPinCrossSVG()}</div>`
+                ).join('');
+                return `
+                <div class="snap-center shrink-0 w-[280px] flex flex-col gap-3">
+                    <div class="euro-card p-4 flex flex-col">
+                        <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-3">
+                            <span class="bg-black text-white text-[11px] font-extrabold px-2 py-0.5 rounded">${t.tag}</span>
+                            <div class="text-right leading-tight">
+                                <div class="font-black text-sm">${t.label}</div>
+                                <div class="text-[11px] font-extrabold text-orange-600">${q.baseQty} 張 $${q.selfPrice.toLocaleString()} 起</div>
+                            </div>
+                        </div>
+                        <div class="w-full h-[185px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center overflow-hidden mb-3">
+                            <div style="transform: scale(${scale}); transform-origin: center;">
+                                <div class="bg-white relative shadow-sm" style="width:${w_mm * PX_PER_MM}px; height:${h_mm * PX_PER_MM}px; border: 0.75pt solid #000000;">${holesHTML}</div>
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-xs">
+                            <div class="text-gray-500 font-bold">直橫切換</div>
+                            <div class="flex items-center gap-4">
+                                <label class="flex items-center gap-1.5 cursor-pointer">
+                                    <input type="radio" name="ori-${t.id}" ${cfg.orientation === 'landscape' ? 'checked' : ''} onchange="updateStep2Card('${t.id}', 'orientation', 'landscape')">
+                                    <span class="font-bold">橫式</span>
+                                </label>
+                                <label class="flex items-center gap-1.5 ${t.allowPortrait ? 'cursor-pointer' : 'opacity-40 cursor-not-allowed'}">
+                                    <input type="radio" name="ori-${t.id}" ${cfg.orientation === 'portrait' ? 'checked' : ''} ${t.allowPortrait ? '' : 'disabled'} onchange="updateStep2Card('${t.id}', 'orientation', 'portrait')">
+                                    <span class="font-bold">直式</span>
+                                </label>
+                            </div>
+                            <div class="text-[11px] font-bold text-gray-500 pt-1">
+                                ${t.hasPinMarks ? '標記：0.7mm 黑色十字（無打孔）' : '香水款：無耳針孔標記'}
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" onclick="chooseTemplate('${t.id}')" class="euro-btn-orange w-full py-2.5 font-extrabold text-sm">選擇此版型 →</button>
+                </div>`;
+            }).join('');
+        }
+        function updateStep2Card(templateId, key, val) {
+            cardSettings[templateId][key] = val;
+            renderStep2Carousel();
+        }
+        function chooseTemplate(templateId) {
+            const t = PRESET_TEMPLATES.find(item => item.id === templateId);
+            const cfg = cardSettings[templateId];
+            state.templateId = templateId;
+            state.orientation = cfg.orientation;
+            state.hasPinMarks = Boolean(t.hasPinMarks);
+            const isLand = cfg.orientation === 'landscape';
+            state.cardW = isLand ? Math.max(t.w, t.h) : Math.min(t.w, t.h);
+            state.cardH = isLand ? Math.min(t.w, t.h) : Math.max(t.w, t.h);
+            state.holeGroups = computeDefaultPinGroups(templateId, state.orientation, state.cardW, state.cardH, state.hasPinMarks);
+            syncHoleGroupsState();
+            state.customItems = [];
+            state.hasTagHole = false;
+            state.tagHoleY = 8.5;
+            state.showEarringPreview = state.hasPinMarks;
+            state.cardBg = '#ffffff'; state.cardBgBase = '#ffffff'; state.cardBgLightness = 100;
+            state.selectedCustomIdx = -1; state.selectedHoleIdx = -1;
+            userZoom = 1; panX = 0; panY = 0; step3History = [];
+            document.getElementById('input-card-w').value = state.cardW;
+            document.getElementById('input-card-h').value = state.cardH;
+            document.querySelectorAll('input[name="tag-hole-opt"]').forEach(r => { r.checked = (r.value === 'no'); });
+            updateEarringEyeIcon();
+            addDefaultIgAndAccount(false);
+            showStep(3);
+            setTimeout(() => { renderStep3Scene(); maybeAutoStartStep3Tour(); }, 30);
+        }
+
+        // ==================== Step 3 畫布與互動 ====================
+        let currentStep3Scale = 1, userZoom = 1, panX = 0, panY = 0, isBottomSheetActive = false;
+        function getTotalStep3Scale() { return currentStep3Scale * userZoom; }
+        function applyStep3WrapperTransform(instant = false) {
+            const w = document.getElementById('step3-scale-wrapper');
+            if (!w) return;
+            w.style.transitionDuration = instant ? '0ms' : '150ms';
+            w.style.transform = `translate(${panX}px, ${panY}px) scale(${getTotalStep3Scale()})`;
+            document.getElementById('zoom-level-label').innerText = `${Math.round(userZoom * 100)}%`;
+        }
+        function resetStep3Zoom() { userZoom = 1; panX = 0; panY = 0; applyStep3WrapperTransform(false); }
+        function updateEarringEyeIcon() {
+            const svg = document.getElementById('icon-earring-eye');
+            if (!svg) return;
+            svg.innerHTML = state.showEarringPreview
+                ? `<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle>`
+                : `<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><line x1="1" y1="1" x2="23" y2="23"></line>`;
+        }
+        function toggleEarringPreview() { state.showEarringPreview = !state.showEarringPreview; updateEarringEyeIcon(); renderStep3Items(); }
+        function undoStep3Action() {
+            if (!step3History.length) return;
+            Object.assign(state, JSON.parse(step3History.pop()));
+            syncHoleGroupsState();
+            state.selectedCustomIdx = -1; state.selectedHoleIdx = -1;
+            document.querySelectorAll('input[name="tag-hole-opt"]').forEach(r => { r.checked = (r.value === (state.hasTagHole ? 'yes' : 'no')); });
+            renderStep3Scene();
+        }
+        function confirmResetStep3() {
+            openCustomModal({ title: '確定要全部重製嗎？', message: '這會清除目前新增的文字、IG 圖示、LOGO、背景色與標記調整，恢復為此版型預設值。', showCancel: true, confirmText: '確定重製', onConfirm: resetStep3ToDefault });
+        }
+        function resetStep3ToDefault() {
+            pushStep3History();
+            const t = PRESET_TEMPLATES.find(item => item.id === state.templateId);
+            if (t) {
+                const isLand = state.orientation === 'landscape';
+                state.cardW = isLand ? Math.max(t.w, t.h) : Math.min(t.w, t.h);
+                state.cardH = isLand ? Math.min(t.w, t.h) : Math.max(t.w, t.h);
+                state.hasPinMarks = Boolean(t.hasPinMarks);
+            }
+            state.holeGroups = computeDefaultPinGroups(state.templateId, state.orientation, state.cardW, state.cardH, state.hasPinMarks);
+            syncHoleGroupsState();
+            state.customItems = []; state.hasTagHole = false; state.tagHoleY = 8.5;
+            state.showEarringPreview = state.hasPinMarks;
+            state.cardBg = '#ffffff'; state.cardBgBase = '#ffffff'; state.cardBgLightness = 100;
+            state.selectedCustomIdx = -1; state.selectedHoleIdx = -1;
+            userZoom = 1; panX = 0; panY = 0;
+            document.querySelectorAll('input[name="tag-hole-opt"]').forEach(r => { r.checked = (r.value === 'no'); });
+            updateEarringEyeIcon();
+            addDefaultIgAndAccount(false);
+            renderStep3Scene();
+        }
+
+        function renderStep3Scene() {
+            const mods = getFinalMods(state.cardW, state.cardH);
+            const titleEl = document.getElementById('step3-title-size');
+            if (mods === 'ERROR_MIN_SIZE') {
+                titleEl.innerHTML = `<span class="text-[11px] font-black text-gray-900 whitespace-nowrap">${state.cardW} × ${state.cardH} mm</span><span class="text-[10px] font-extrabold text-red-600 whitespace-nowrap">無法裁切</span>`;
+            } else {
+                const q = getStartingQuoteForSize(state.cardW, state.cardH, 0);
+                titleEl.innerHTML = `<span class="text-[11px] font-black text-gray-900 whitespace-nowrap">${state.cardW} × ${state.cardH} mm</span><span class="text-[10px] font-extrabold text-orange-600 whitespace-nowrap">${mods} 單位 · $${q.selfPrice.toLocaleString()} 起</span>`;
+            }
+            document.getElementById('input-card-w').value = state.cardW;
+            document.getElementById('input-card-h').value = state.cardH;
+            const cardEl = document.getElementById('step3-card');
+            cardEl.style.width = `${state.cardW * PX_PER_MM}px`;
+            cardEl.style.height = `${state.cardH * PX_PER_MM}px`;
+            cardEl.style.backgroundColor = state.cardBg || '#ffffff';
+            document.getElementById('bg-btn-dot').style.backgroundColor = state.cardBg || '#ffffff';
+            const canvasArea = document.getElementById('step3-canvas-area');
+            const availW = Math.max(100, canvasArea.clientWidth - 16);
+            const availH = Math.max(110, canvasArea.clientHeight - 24);
+            currentStep3Scale = Math.min(1.35, availW / (state.cardW * PX_PER_MM), availH / (state.cardH * PX_PER_MM));
+            applyStep3WrapperTransform(true);
+            renderStep3Items();
+        }
+
+        function measureTextWidthMm(text, sizePt, fontKey, weightKey) {
+            try {
+                const ctx = document.createElement('canvas').getContext('2d');
+                const fontPx = sizePt * (PX_PER_MM * 0.3527);
+                const fontCss = getFontFamilyCSS(fontKey || 'Noto Sans TC');
+                const cssWeight = (fontKey !== 'Huninn' && weightKey === 'B') ? '700' : '400';
+                ctx.font = `${cssWeight} ${fontPx}px ${fontCss}`;
+                return ctx.measureText(String(text || '')).width / PX_PER_MM;
+            } catch (_) {
+                return Math.max(8, String(text || '').length * 1.9);
+            }
+        }
+        function addDefaultIgAndAccount(selectAfter = false) {
+            const yPos = Number(Math.max(6, state.cardH - 6).toFixed(2));
+            const igAccountText = (state.userIg || 'fun').trim();
+            const iconSize = 3, gap = 1, textSizePt = 8;
+            const realTextW = measureTextWidthMm(igAccountText, textSizePt, 'Noto Sans TC', 'R');
+            const totalW = iconSize + gap + realTextW;
+            const startX = (state.templateId === '80x27') ? 6 : (state.cardW - totalW) / 2;
+            state.customItems.push({ type: 'ig', x: Number((startX + iconSize / 2).toFixed(2)), y: yPos, size: iconSize, color: '#000000', baseColor: '#000000', lightness: 0, rotation: 0 });
+            state.customItems.push({ type: 'text', text: igAccountText, x: Number((startX + iconSize + gap + realTextW / 2).toFixed(2)), y: yPos, size: textSizePt, font: 'Noto Sans TC', weight: 'R', color: '#000000', baseColor: '#000000', lightness: 0, rotation: 0 });
+            if (selectAfter) { state.selectedCustomIdx = state.customItems.length - 2; state.selectedHoleIdx = -1; }
+        }
+
+        function renderStep3Items() {
+            syncHoleGroupsState();
+            const layer = document.getElementById('step3-items-layer');
+            let html = '';
+            const safeInsetPx = 3 * PX_PER_MM;
+            if (state.showEarringPreview && state.cardW > 6 && state.cardH > 6) {
+                html += `<div class="absolute pointer-events-none" style="left:${safeInsetPx}px; right:${safeInsetPx}px; top:${safeInsetPx}px; bottom:${safeInsetPx}px; border: 1px dashed #ef4444;"></div>`;
+            }
+            if (state.hasTagHole) {
+                html += `<div id="tag-hole-item" class="absolute cursor-pointer flex items-center justify-center" title="僅標記吊牌孔位置，需自行打孔" style="width:30px; height:30px; left:${(state.cardW / 2) * PX_PER_MM}px; top:${(state.tagHoleY || 8.5) * PX_PER_MM}px; transform:translate(-50%, -50%);">${createTagCrossSVG()}</div>`;
+            }
+            const isHoleEditing = isBottomSheetActive && !document.getElementById('modal-hole-controls')?.classList.contains('hidden');
+            state.holeGroups.forEach((grp, gIdx) => {
+                const isSel = state.selectedHoleIdx === gIdx;
+                const outline = isSel ? `outline: 1.5pt dashed ${isHoleEditing ? '#f97316' : '#00a0e9'}; outline-offset: 2px; cursor: move;` : '';
+                [grp.left, grp.right].forEach((h, sideIdx) => {
+                    html += `<div class="hole-item absolute cursor-pointer" data-group="${gIdx}" data-side="${sideIdx}" style="left:${h.x * PX_PER_MM}px; top:${h.y * PX_PER_MM}px; width:34px; height:34px; ${outline} transform:translate(-50%, -50%);"><div class="relative w-full h-full pointer-events-none"><div class="absolute" style="left:50%; top:50%;">${state.showEarringPreview ? createOrangeEarringHTML() : ''}${createPinCrossSVG()}</div></div></div>`;
+                });
+            });
+            getOrderedCustomItemEntries().forEach(({ item, idx }) => {
+                const leftPx = item.x * PX_PER_MM, topPx = item.y * PX_PER_MM;
+                const isEditingThis = isBottomSheetActive && editingItemIdx === idx;
+                const selOutline = state.selectedCustomIdx === idx ? `outline: 1.5pt dashed ${isEditingThis ? '#f97316' : '#00a0e9'}; outline-offset: 2px;` : '';
+                if (item.type === 'text') {
+                    const fontPx = item.size * (PX_PER_MM * 0.3527);
+                    html += `<div class="custom-item absolute cursor-pointer whitespace-nowrap" data-idx="${idx}" style="left:${leftPx}px; top:${topPx}px; font-size:${fontPx}px; ${getPreviewTextStyle(item)} ${selOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">${escapeHTML(item.text)}</div>`;
+                } else if (item.type === 'ig') {
+                    const sizePx = item.size * PX_PER_MM;
+                    html += `<div class="custom-item absolute cursor-pointer flex items-center justify-center" data-idx="${idx}" style="left:${leftPx}px; top:${topPx}px; width:${sizePx}px; height:${sizePx}px; ${selOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);"><svg viewBox="0 0 24 24" class="w-full h-full pointer-events-none" fill="${item.color || '#000000'}">${IG_ICON_PATHS_HTML}</svg></div>`;
+                } else if (item.type === 'logo') {
+                    const wPx = item.w * PX_PER_MM, hPx = item.h * PX_PER_MM;
+                    const body = item.imgDataUrl
+                        ? `<img src="${item.imgDataUrl}" alt="LOGO" class="w-full h-full object-contain pointer-events-none">`
+                        : `<div class="w-full h-full flex items-center justify-center font-black text-gray-700" style="background-color:rgba(0,0,0,0.25); border-radius:5px; font-size:11px;">LOGO</div>`;
+                    html += `<div class="custom-item absolute cursor-pointer flex items-center justify-center" data-idx="${idx}" style="left:${leftPx}px; top:${topPx}px; width:${wPx}px; height:${hPx}px; ${selOutline} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">${body}</div>`;
+                }
+            });
+            layer.innerHTML = html;
+            bindStep3Interactions();
+        }
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function updateCustomSelectionVisuals() {
+            const isHoleEditing = isBottomSheetActive && !document.getElementById('modal-hole-controls')?.classList.contains('hidden');
+            document.querySelectorAll('.custom-item').forEach(el => {
+                const idx = Number(el.dataset.idx);
+                const isEditingThis = isBottomSheetActive && editingItemIdx === idx;
+                el.style.outline = idx === state.selectedCustomIdx ? `1.5pt dashed ${isEditingThis ? '#f97316' : '#00a0e9'}` : 'none';
+                el.style.outlineOffset = idx === state.selectedCustomIdx ? '2px' : '0px';
+            });
+            document.querySelectorAll('.hole-item').forEach(el => {
+                const gIdx = Number(el.dataset.group);
+                const active = state.selectedHoleIdx !== -1 && gIdx === state.selectedHoleIdx;
+                el.style.outline = active ? `1.5pt dashed ${isHoleEditing ? '#f97316' : '#00a0e9'}` : 'none';
+                el.style.outlineOffset = active ? '2px' : '0px';
+            });
+        }
+
+        function bindStep3Interactions() {
+            const tagHoleEl = document.getElementById('tag-hole-item');
+            if (tagHoleEl) {
+                tagHoleEl.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    state.selectedCustomIdx = -1; state.selectedHoleIdx = -1;
+                    updateCustomSelectionVisuals();
+                    openTagHoleModal();
+                });
+            }
+            const viewportEl = document.getElementById('step3-viewport');
+            if (viewportEl && !viewportEl.dataset.deselectBound) {
+                viewportEl.dataset.deselectBound = '1';
+                viewportEl.addEventListener('pointerdown', (e) => {
+                    if (e.target.closest('.custom-item, .hole-item, #tag-hole-item, button')) return;
+                    state.selectedCustomIdx = -1; state.selectedHoleIdx = -1;
+                    updateCustomSelectionVisuals();
+                });
+            }
+            document.querySelectorAll('.hole-item').forEach(el => {
+                const gIdx = Number(el.dataset.group);
+                let isDragging = false, hasMoved = false, wasSelected = false, startX = 0, startY = 0, origPair = null, lastTap = 0;
+                el.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    wasSelected = state.selectedHoleIdx === gIdx;
+                    if (!wasSelected) {
+                        state.selectedHoleIdx = gIdx; state.selectedCustomIdx = -1;
+                        updateCustomSelectionVisuals(); lastTap = Date.now(); return;
+                    }
+                    const grp = state.holeGroups[gIdx];
+                    if (!grp) return;
+                    el.setPointerCapture(e.pointerId);
+                    isDragging = true; hasMoved = false; startX = e.clientX; startY = e.clientY;
+                    origPair = { left: { ...grp.left }, right: { ...grp.right } };
+                });
+                el.addEventListener('pointermove', (e) => {
+                    if (!isDragging || !origPair) return;
+                    if (!hasMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 4) { hasMoved = true; pushStep3History(); }
+                    if (!hasMoved) return;
+                    const scale = getTotalStep3Scale();
+                    const dx = (e.clientX - startX) / (PX_PER_MM * scale);
+                    const dy = (e.clientY - startY) / (PX_PER_MM * scale);
+                    const minX = Math.min(origPair.left.x, origPair.right.x), maxX = Math.max(origPair.left.x, origPair.right.x);
+                    const minY = Math.min(origPair.left.y, origPair.right.y), maxY = Math.max(origPair.left.y, origPair.right.y);
+                    const cDx = Math.max(6 - minX, Math.min((state.cardW - 6) - maxX, dx));
+                    const cDy = Math.max(6 - minY, Math.min((state.cardH - 6) - maxY, dy));
+                    const nextY = origPair.left.y + cDy;
+                    if (!isPinGroupSafeFromTagHole(nextY)) { showStep3UnitToast('需與吊牌孔標記保留至少 6mm 安全距離'); return; }
+                    const grp = state.holeGroups[gIdx];
+                    grp.left.x = Number((origPair.left.x + cDx).toFixed(2));
+                    grp.right.x = Number((origPair.right.x + cDx).toFixed(2));
+                    grp.left.y = Number(nextY.toFixed(2));
+                    grp.right.y = Number(nextY.toFixed(2));
+                    syncHoleGroupsState(); renderStep3Items();
+                });
+                const endDrag = (e) => {
+                    if (!wasSelected || !isDragging) return;
+                    isDragging = false;
+                    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+                    if (!hasMoved) {
+                        const now = Date.now();
+                        if (now - lastTap < 350) { lastTap = 0; openHoleSpacingModal(gIdx); }
+                        else { lastTap = now; }
+                    }
+                };
+                el.addEventListener('pointerup', endDrag);
+                el.addEventListener('pointercancel', endDrag);
+            });
+            document.querySelectorAll('.custom-item').forEach(el => {
+                const idx = Number(el.dataset.idx);
+                let isDragging = false, hasMoved = false, wasSelected = false, startX = 0, startY = 0, origX = 0, origY = 0, lastTap = 0;
+                el.addEventListener('pointerdown', (e) => {
+                    e.stopPropagation();
+                    wasSelected = state.selectedCustomIdx === idx;
+                    if (!wasSelected) {
+                        state.selectedCustomIdx = idx; state.selectedHoleIdx = -1;
+                        updateCustomSelectionVisuals(); lastTap = Date.now(); return;
+                    }
+                    el.setPointerCapture(e.pointerId);
+                    isDragging = true; hasMoved = false; startX = e.clientX; startY = e.clientY;
+                    origX = state.customItems[idx].x; origY = state.customItems[idx].y;
+                });
+                el.addEventListener('pointermove', (e) => {
+                    if (!isDragging) return;
+                    if (!hasMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 4) { hasMoved = true; pushStep3History(); }
+                    if (!hasMoved) return;
+                    const scale = getTotalStep3Scale();
+                    const item = state.customItems[idx];
+                    item.x = Number(Math.max(0, Math.min(state.cardW, origX + (e.clientX - startX) / (PX_PER_MM * scale))).toFixed(2));
+                    item.y = Number(Math.max(0, Math.min(state.cardH, origY + (e.clientY - startY) / (PX_PER_MM * scale))).toFixed(2));
+                    el.style.left = `${item.x * PX_PER_MM}px`; el.style.top = `${item.y * PX_PER_MM}px`;
+                });
+                const endDrag = (e) => {
+                    if (!wasSelected || !isDragging) return;
+                    isDragging = false;
+                    try { el.releasePointerCapture(e.pointerId); } catch (_) {}
+                    if (!hasMoved) {
+                        const item = state.customItems[idx];
+                        if (item.type === 'ig') { openEditItemModal(idx); return; }
+                        const now = Date.now();
+                        if (now - lastTap < 350) { lastTap = 0; openEditItemModal(idx); }
+                        else { lastTap = now; }
+                    }
+                };
+                el.addEventListener('pointerup', endDrag);
+                el.addEventListener('pointercancel', endDrag);
+            });
+        }
+
+        let step3UnitToastTimer = null;
+        function showStep3UnitToast(msg) {
+            const toast = document.getElementById('step3-unit-toast');
+            document.getElementById('step3-unit-toast-text').innerText = msg;
+            toast.classList.remove('hidden'); toast.classList.add('flex');
+            if (step3UnitToastTimer) clearTimeout(step3UnitToastTimer);
+            step3UnitToastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2400);
+        }
+        function adjustCardDim(axis, delta) {
+            pushStep3History();
+            if (axis === 'w') state.cardW = Math.max(10, Math.min(200, state.cardW + delta));
+            else state.cardH = Math.max(10, Math.min(200, state.cardH + delta));
+            resetStep3Zoom(); renderStep3Scene();
+        }
+        function manualCardDimChange() {
+            pushStep3History();
+            const wVal = parseInt(document.getElementById('input-card-w').value, 10);
+            const hVal = parseInt(document.getElementById('input-card-h').value, 10);
+            if (!isNaN(wVal)) state.cardW = Math.max(10, Math.min(200, wVal));
+            if (!isNaN(hVal)) state.cardH = Math.max(10, Math.min(200, hVal));
+            resetStep3Zoom(); renderStep3Scene();
+        }
+        function toggleTagHole(enable) {
+            pushStep3History();
+            state.hasTagHole = enable;
+            if (enable) {
+                const topPinY = getTopMostPinY();
+                let targetY = state.tagHoleY || 8.5;
+                if (topPinY !== null && Math.abs(targetY - topPinY) < TAG_HOLE_MIN_SAFE_DIST_MM) {
+                    targetY = topPinY - TAG_HOLE_MIN_SAFE_DIST_MM;
+                    if (targetY < 3) targetY = topPinY + TAG_HOLE_MIN_SAFE_DIST_MM;
+                }
+                state.tagHoleY = Number(Math.max(3, Math.min(state.cardH - 3, targetY)).toFixed(1));
+                showStep3UnitToast('僅標記吊牌孔位置，需自行打孔');
+            }
+            renderStep3Items();
+        }
+        function openTagHoleModal() {
+            if (!state.hasTagHole) return;
+            pushStep3History();
+            document.getElementById('modal-tag-hole-y-val').innerText = `${Number((state.tagHoleY || 8.5).toFixed(1))} mm`;
+            document.getElementById('modal-tag-hole-warn').classList.add('hidden');
+            openCustomModal({ title: '設定吊牌孔標記位置', showTagHoleControls: true, bottomSheet: true });
+        }
+        function adjustTagHoleY(delta) {
+            const nextY = Number(Math.max(3, Math.min(state.cardH - 3, (state.tagHoleY || 8.5) + delta)).toFixed(1));
+            const warnEl = document.getElementById('modal-tag-hole-warn');
+            if (!isTagHoleSafeFromTopPin(nextY)) { warnEl.classList.remove('hidden'); return; }
+            warnEl.classList.add('hidden');
+            state.tagHoleY = nextY;
+            document.getElementById('modal-tag-hole-y-val').innerText = `${state.tagHoleY} mm`;
+            renderStep3Items();
+        }
+        function alignSelectedItem(axis) {
+            if (state.selectedHoleIdx !== -1 && state.holeGroups[state.selectedHoleIdx]) {
+                pushStep3History();
+                const grp = state.holeGroups[state.selectedHoleIdx];
+                if (axis === 'h') {
+                    const halfDist = Math.abs(grp.right.x - grp.left.x) / 2;
+                    grp.left.x = Number((state.cardW / 2 - halfDist).toFixed(2));
+                    grp.right.x = Number((state.cardW / 2 + halfDist).toFixed(2));
+                } else {
+                    const targetY = Number((state.cardH / 2).toFixed(2));
+                    if (!isPinGroupSafeFromTagHole(targetY)) { showStep3UnitToast('需與吊牌孔標記保留至少 6mm 安全距離'); return; }
+                    grp.left.y = targetY; grp.right.y = targetY;
+                }
+                syncHoleGroupsState(); renderStep3Items(); return;
+            }
+            if (state.selectedCustomIdx !== -1 && state.customItems[state.selectedCustomIdx]) {
+                pushStep3History();
+                const item = state.customItems[state.selectedCustomIdx];
+                if (axis === 'h') item.x = Number((state.cardW / 2).toFixed(2));
+                else item.y = Number((state.cardH / 2).toFixed(2));
+                renderStep3Items();
+            }
+        }
+        function nudgeSelectedItem(dx, dy) {
+            if (state.selectedHoleIdx !== -1 && state.holeGroups[state.selectedHoleIdx]) {
+                pushStep3History();
+                const grp = state.holeGroups[state.selectedHoleIdx];
+                const nextY = Number((grp.left.y + dy).toFixed(2));
+                if (!isPinGroupSafeFromTagHole(nextY)) { showStep3UnitToast('需與吊牌孔標記保留至少 6mm 安全距離'); return; }
+                grp.left.x = Number(Math.max(6, Math.min(state.cardW - 6, grp.left.x + dx)).toFixed(2));
+                grp.right.x = Number(Math.max(6, Math.min(state.cardW - 6, grp.right.x + dx)).toFixed(2));
+                grp.left.y = Number(Math.max(6, Math.min(state.cardH - 6, nextY)).toFixed(2));
+                grp.right.y = grp.left.y;
+                syncHoleGroupsState(); renderStep3Items(); return;
+            }
+            if (state.selectedCustomIdx !== -1 && state.customItems[state.selectedCustomIdx]) {
+                pushStep3History();
+                const item = state.customItems[state.selectedCustomIdx];
+                item.x = Number(Math.max(0, Math.min(state.cardW, item.x + dx)).toFixed(2));
+                item.y = Number(Math.max(0, Math.min(state.cardH, item.y + dy)).toFixed(2));
+                renderStep3Items();
+            }
+        }
+        (function initNudgeHoldButtons() {
+            document.querySelectorAll('.nudge-dir-btn').forEach(btn => {
+                const dx = parseFloat(btn.dataset.nudgeDx || '0'), dy = parseFloat(btn.dataset.nudgeDy || '0');
+                let holdDelay = null, holdRepeat = null;
+                const stop = () => { clearTimeout(holdDelay); clearInterval(holdRepeat); };
+                btn.addEventListener('pointerdown', (e) => {
+                    e.preventDefault(); stop(); nudgeSelectedItem(dx, dy);
+                    holdDelay = setTimeout(() => { holdRepeat = setInterval(() => nudgeSelectedItem(dx, dy), 65); }, 300);
+                });
+                ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => btn.addEventListener(ev, stop));
+            });
+        })();
+
+        function openHoleSpacingModal(targetGroupIdx) {
+            if (!state.hasPinMarks) return;
+            syncHoleGroupsState();
+            if (typeof targetGroupIdx === 'number') state.selectedHoleIdx = targetGroupIdx;
+            pushStep3History();
+            const pairsRow = document.getElementById('modal-hole-pairs-row');
+            pairsRow.classList.remove('hidden'); pairsRow.classList.add('flex');
+            document.getElementById('modal-hole-warn').classList.add('hidden');
+            openCustomModal({ title: '標記間距設定', showHoleControls: true, bottomSheet: true });
+            refreshHoleModalLabels();
+        }
+        function refreshHoleModalLabels() {
+            const distEl = document.getElementById('modal-hole-dist-val');
+            const topEl = document.getElementById('modal-hole-top-val');
+            const pairsEl = document.getElementById('modal-hole-pairs-val');
+            if (!state.holeGroups.length) {
+                distEl.innerText = '--'; topEl.innerText = '--'; pairsEl.innerText = '0 對'; return;
+            }
+            const gIdx = Math.max(0, Math.min(state.holeGroups.length - 1, state.selectedHoleIdx));
+            const grp = state.holeGroups[gIdx];
+            distEl.innerText = `${Math.round(Math.abs(grp.right.x - grp.left.x))} mm`;
+            topEl.innerText = `${Number(grp.left.y.toFixed(1))} mm`;
+            pairsEl.innerText = `${state.holeGroups.length} 對`;
+        }
+        function adjustHoleSpacing(delta) {
+            if (!state.holeGroups.length) return;
+            const gIdx = Math.max(0, Math.min(state.holeGroups.length - 1, state.selectedHoleIdx));
+            const grp = state.holeGroups[gIdx];
+            const curDist = Math.abs(grp.right.x - grp.left.x);
+            const newDist = Math.max(4, Math.min(Math.max(4, Math.floor(state.cardW - 12)), Math.round(curDist) + delta));
+            const midX = Math.max(6 + newDist / 2, Math.min(state.cardW - 6 - newDist / 2, (grp.left.x + grp.right.x) / 2));
+            grp.left.x = Number((midX - newDist / 2).toFixed(2));
+            grp.right.x = Number((midX + newDist / 2).toFixed(2));
+            syncHoleGroupsState(); refreshHoleModalLabels(); renderStep3Items();
+        }
+        function adjustHoleTopDist(delta) {
+            if (!state.holeGroups.length) return;
+            const gIdx = Math.max(0, Math.min(state.holeGroups.length - 1, state.selectedHoleIdx));
+            const grp = state.holeGroups[gIdx];
+            const nextTop = Number(Math.max(6, Math.min(state.cardH - 6, grp.left.y + delta)).toFixed(1));
+            const warnEl = document.getElementById('modal-hole-warn');
+            if (!isPinGroupSafeFromTagHole(nextTop)) { warnEl.classList.remove('hidden'); return; }
+            warnEl.classList.add('hidden');
+            grp.left.y = nextTop; grp.right.y = nextTop;
+            syncHoleGroupsState(); refreshHoleModalLabels(); renderStep3Items();
+        }
+        function adjustHolePairs(delta) {
+            const warnEl = document.getElementById('modal-hole-warn');
+            if (delta < 0) {
+                if (!state.holeGroups.length) return;
+                state.holeGroups.pop();
+                state.selectedHoleIdx = state.holeGroups.length - 1;
+                warnEl.classList.add('hidden');
+            } else if (delta > 0) {
+                if (!state.holeGroups.length) {
+                    const defGroups = computeDefaultPinGroups(state.templateId, state.orientation, state.cardW, state.cardH, true);
+                    if (defGroups.length) {
+                        state.holeGroups.push(defGroups[0]);
+                        state.selectedHoleIdx = 0;
+                    }
+                    warnEl.classList.add('hidden');
+                } else {
+                    const ref = state.holeGroups[state.holeGroups.length - 1];
+                    const newY = Number((ref.left.y + 15).toFixed(2));
+                    if (newY > state.cardH - 6) { warnEl.classList.remove('hidden'); return; }
+                    warnEl.classList.add('hidden');
+                    state.holeGroups.push({ left: { x: ref.left.x, y: newY }, right: { x: ref.right.x, y: newY } });
+                    state.selectedHoleIdx = state.holeGroups.length - 1;
+                }
+            }
+            syncHoleGroupsState(); refreshHoleModalLabels(); renderStep3Items();
+        }
+
+        // ==================== 新增文字 / IG / LOGO / 背景色 ====================
+        function addCustomText() {
+            openCustomModal({
+                title: '新增文字', message: '請輸入要顯示在卡片上的文字內容：', showInput: true, placeholder: '例如：@manyfaces2018', showCancel: true,
+                onConfirm: (val) => {
+                    const text = (val || '').trim();
+                    if (!text) return;
+                    pushStep3History();
+                    state.customItems.push({ type: 'text', text, x: Number((state.cardW / 2).toFixed(2)), y: Number((state.cardH / 2).toFixed(2)), size: 8, font: 'Noto Sans TC', weight: 'R', color: '#000000', baseColor: '#000000', lightness: 0, rotation: 0 });
+                    state.selectedCustomIdx = state.customItems.length - 1; state.selectedHoleIdx = -1;
+                    renderStep3Items();
+                }
+            });
+        }
+        function addIGIcon() {
+            const existingIdx = state.customItems.findIndex(item => item.type === 'ig');
+            if (existingIdx !== -1) { state.selectedCustomIdx = existingIdx; openEditItemModal(existingIdx); return; }
+            pushStep3History(); addDefaultIgAndAccount(true); renderStep3Items();
+        }
+        function handleLogoUploadClick() {
+            if (!state.hasShownLogoUploadTip) { state.hasShownLogoUploadTip = true; showStep3UnitToast('此圖僅供模擬，印刷需另提供高畫質檔案'); }
+            const f = document.getElementById('input-logo-file'); f.value = ''; f.click();
+        }
+
+        const cropState = { img: null, origDataUrl: '', isPng: false, recropIdx: -1, imgLeft: 0, imgTop: 0, imgDispW: 0, imgDispH: 0, boxX: 0, boxY: 0, boxW: 0, boxH: 0 };
+        function updateCropBoxDOM() {
+            const b = document.getElementById('crop-box');
+            b.style.left = `${cropState.boxX}px`; b.style.top = `${cropState.boxY}px`;
+            b.style.width = `${cropState.boxW}px`; b.style.height = `${cropState.boxH}px`;
+        }
+        function resetCropBoxFull() {
+            const sr = document.getElementById('crop-stage').getBoundingClientRect();
+            const ir = document.getElementById('crop-source-img').getBoundingClientRect();
+            if (!ir.width || !ir.height) return;
+            cropState.imgLeft = ir.left - sr.left; cropState.imgTop = ir.top - sr.top;
+            cropState.imgDispW = ir.width; cropState.imgDispH = ir.height;
+            cropState.boxX = cropState.imgLeft; cropState.boxY = cropState.imgTop;
+            cropState.boxW = cropState.imgDispW; cropState.boxH = cropState.imgDispH;
+            updateCropBoxDOM();
+        }
+        function handleLogoFileSelected(event) {
+            const file = event?.target?.files?.[0];
+            if (!file) return;
+            const isPng = file.type === 'image/png' || /\.png$/i.test(file.name);
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    cropState.img = img; cropState.origDataUrl = e.target.result; cropState.isPng = isPng; cropState.recropIdx = -1;
+                    document.getElementById('crop-source-img').src = e.target.result;
+                    openCustomModal({ title: '裁切上傳圖片', showCropControls: true, showCancel: true, confirmText: '確認裁切', onConfirm: finalizeCroppedLogo });
+                    requestAnimationFrame(() => setTimeout(resetCropBoxFull, 30));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        function openRecropLogoModal() {
+            const idx = editingItemIdx, item = state.customItems[idx];
+            if (!item || item.type !== 'logo' || !item.imgDataUrl) return;
+            const srcUrl = item.origImgDataUrl || item.imgDataUrl;
+            const img = new Image();
+            img.onload = () => {
+                cropState.img = img; cropState.origDataUrl = srcUrl; cropState.isPng = (item.imgExt === 'png'); cropState.recropIdx = idx;
+                document.getElementById('crop-source-img').src = srcUrl;
+                openCustomModal({ title: '重新裁切圖片', showCropControls: true, showCancel: true, confirmText: '確認裁切', onConfirm: finalizeCroppedLogo });
+                requestAnimationFrame(() => setTimeout(resetCropBoxFull, 30));
+            };
+            img.src = srcUrl;
+        }
+        function finalizeCroppedLogo() {
+            const img = cropState.img;
+            if (!img || !cropState.imgDispW) return;
+            const sx = img.width / cropState.imgDispW, sy = img.height / cropState.imgDispH;
+            const srcX = Math.max(0, Math.round((cropState.boxX - cropState.imgLeft) * sx));
+            const srcY = Math.max(0, Math.round((cropState.boxY - cropState.imgTop) * sy));
+            const srcW = Math.max(1, Math.min(img.width - srcX, Math.round(cropState.boxW * sx)));
+            const srcH = Math.max(1, Math.min(img.height - srcY, Math.round(cropState.boxH * sy)));
+            const canvas = document.createElement('canvas');
+            canvas.width = srcW; canvas.height = srcH;
+            canvas.getContext('2d').drawImage(img, srcX, srcY, srcW, srcH, 0, 0, srcW, srcH);
+            const dataUrl = canvas.toDataURL(cropState.isPng ? 'image/png' : 'image/jpeg', 0.85);
+            const aspect = srcW / Math.max(1, srcH);
+            pushStep3History();
+            if (cropState.recropIdx >= 0 && state.customItems[cropState.recropIdx]) {
+                const it = state.customItems[cropState.recropIdx];
+                it.imgDataUrl = dataUrl; it.aspect = aspect; it.h = Number(Math.max(2, it.w / aspect).toFixed(1));
+                cropState.recropIdx = -1; renderStep3Items(); return;
+            }
+            const initW = Math.min(18, state.cardW * 0.6);
+            state.customItems.push({ type: 'logo', x: Number((state.cardW / 2).toFixed(2)), y: Number((state.cardH / 2).toFixed(2)), w: initW, h: Number((initW / aspect).toFixed(1)), aspect, imgDataUrl: dataUrl, origImgDataUrl: cropState.origDataUrl || dataUrl, imgMimeType: cropState.isPng ? 'image/png' : 'image/jpeg', imgExt: cropState.isPng ? 'png' : 'jpg', rotation: 0 });
+            state.selectedCustomIdx = state.customItems.length - 1; renderStep3Items();
+        }
+
+        function openBgColorModal() { pushStep3History(); openCustomModal({ title: '設定背景顏色', showBgControls: true, bottomSheet: true }); updateBgColorUI(); }
+        function applyCardBgColor(hex) { state.cardBg = hex; document.getElementById('step3-card').style.backgroundColor = hex; document.getElementById('bg-btn-dot').style.backgroundColor = hex; }
+        function updateBgColorUI() { document.getElementById('modal-bg-color-preview').style.backgroundColor = state.cardBg || '#ffffff'; document.getElementById('modal-bg-lightness').value = state.cardBgLightness; }
+        function selectCardBgBaseColor(hex) { state.cardBgBase = hex; state.cardBgLightness = Math.round(hexToHsl(hex).l); applyCardBgColor(hex); updateBgColorUI(); }
+        function setCardBgLightness(val) { state.cardBgLightness = Number(val); const h = hexToHsl(state.cardBgBase || '#ffffff'); applyCardBgColor(hslToHex(h.h, h.s, state.cardBgLightness)); updateBgColorUI(); }
+        function adjustCardBgLightness(d) { setCardBgLightness(Math.max(0, Math.min(100, (state.cardBgLightness || 0) + d))); }
+
+        let editingItemIdx = -1, currentTextEditTab = 'content';
+        function handleModalTextLiveInput(val) {
+            const item = state.customItems[editingItemIdx];
+            if (!item || item.type !== 'text' || !val.trim()) return;
+            item.text = val.trim(); renderStep3Items();
+        }
+        function switchTextEditTab(tab) {
+            currentTextEditTab = tab === 'style' ? 'style' : 'content';
+            const isContent = currentTextEditTab === 'content';
+            document.getElementById('modal-input').classList.toggle('hidden', !isContent);
+            document.getElementById('modal-size-row').classList.toggle('hidden', !isContent);
+            document.getElementById('modal-font-row').classList.toggle('hidden', !isContent);
+            document.getElementById('modal-color-row').classList.toggle('hidden', isContent);
+            document.getElementById('modal-rotate-row').classList.toggle('hidden', isContent);
+            document.getElementById('modal-delete-btn').classList.toggle('hidden', isContent);
+        }
+        function openEditItemModal(idx) {
+            const item = state.customItems[idx];
+            if (!item) return;
+            pushStep3History(); editingItemIdx = idx;
+            const isText = item.type === 'text';
+            document.getElementById('modal-size-row').classList.remove('hidden');
+            document.getElementById('modal-size-val').innerText = isText ? `${item.size} pt` : `${item.w || item.size} mm`;
+            document.getElementById('modal-font-row').classList.toggle('hidden', !isText);
+            document.getElementById('modal-color-row').classList.toggle('hidden', item.type === 'logo');
+            document.getElementById('modal-recrop-btn').classList.toggle('hidden', !(item.type === 'logo' && item.imgDataUrl));
+            openCustomModal({
+                title: isText ? '編輯文字' : (item.type === 'ig' ? '編輯 IG 圖示' : '調整圖片大小'),
+                showInput: isText, defaultVal: isText ? item.text : '',
+                showItemControls: true, showTextTabs: isText, bottomSheet: true,
+                onConfirm: () => { editingItemIdx = -1; }
+            });
+            if (isText) switchTextEditTab('content');
+        }
+        function adjustModalItemSize(d) {
+            const item = state.customItems[editingItemIdx];
+            if (!item) return;
+            if (item.type === 'text') { item.size = Math.max(4, Math.min(48, item.size + d)); document.getElementById('modal-size-val').innerText = `${item.size} pt`; }
+            else if (item.type === 'ig') { item.size = Number(Math.max(1.5, Math.min(20, item.size + d * 0.5)).toFixed(1)); document.getElementById('modal-size-val').innerText = `${item.size} mm`; }
+            else if (item.type === 'logo') {
+                const aspect = item.aspect || (item.w / Math.max(0.1, item.h));
+                item.w = Number(Math.max(3, Math.min(state.cardW, item.w + d)).toFixed(1));
+                item.h = Number(Math.max(2, item.w / aspect).toFixed(1));
+                document.getElementById('modal-size-val').innerText = `${item.w} mm`;
+            }
+            renderStep3Items();
+        }
+        function selectModalItemFont(fontKey) { const it = state.customItems[editingItemIdx]; if (it) { it.font = fontKey; it.weight = 'R'; renderStep3Items(); } }
+        function selectModalItemWeight(wKey) { const it = state.customItems[editingItemIdx]; if (it) { it.weight = wKey === 'B' ? 'B' : 'R'; renderStep3Items(); } }
+        function selectModalItemBaseColor(hex) { const it = state.customItems[editingItemIdx]; if (it) { it.baseColor = hex; it.color = hex; it.lightness = Math.round(hexToHsl(hex).l); renderStep3Items(); } }
+        function setModalItemLightness(val) { const it = state.customItems[editingItemIdx]; if (it) { it.lightness = Number(val); const h = hexToHsl(it.baseColor || '#000000'); it.color = hslToHex(h.h, h.s, it.lightness); renderStep3Items(); } }
+        function adjustModalItemLightness(d) { const it = state.customItems[editingItemIdx]; if (it) setModalItemLightness(Math.max(0, Math.min(100, (it.lightness || 0) + d))); }
+        function rotateModalItem() { const it = state.customItems[editingItemIdx]; if (it) { it.rotation = ((it.rotation || 0) + 90) % 360; renderStep3Items(); } }
+        function deleteModalItem() { if (editingItemIdx !== -1) { state.customItems.splice(editingItemIdx, 1); state.selectedCustomIdx = -1; editingItemIdx = -1; closeCustomModal(); renderStep3Items(); } }
+
+        // ==================== Modal 與聚光燈導覽 ====================
+        let modalConfirmCallback = null;
+        function setStep3BottomSheetLayout(active) {
+            isBottomSheetActive = Boolean(active);
+            document.getElementById('main-brand-header').classList.toggle('hidden', isBottomSheetActive);
+            document.getElementById('step3-top-bar').classList.toggle('hidden', isBottomSheetActive);
+            document.getElementById('step3-sheet-gesture-hint').classList.toggle('hidden', !isBottomSheetActive);
+            document.getElementById('step3-bottom-panel').classList.toggle('hidden', isBottomSheetActive);
+        }
+        function handleModalBackdropClick(e) { if (e.target?.id === 'custom-modal' && isBottomSheetActive) confirmCustomModal(); }
+        function openCustomModal(opts = {}) {
+            const modal = document.getElementById('custom-modal');
+            const panel = document.getElementById('custom-modal-panel');
+            const useSheet = Boolean(opts.bottomSheet);
+            modal.className = useSheet
+                ? 'fixed inset-0 z-50 bg-transparent pointer-events-none items-end justify-center p-0 flex'
+                : 'fixed inset-0 z-50 bg-black/50 pointer-events-auto items-center justify-center p-4 flex';
+            panel.className = useSheet
+                ? 'w-full max-w-md bg-white border-t-[2.5px] border-x-[2.5px] border-[#111111] rounded-t-2xl p-3 pb-3 flex flex-col gap-1.5 relative shadow-[0_-4px_16px_rgba(0,0,0,0.12)] max-h-[45dvh] overflow-y-auto pointer-events-auto'
+                : 'euro-card w-full max-w-xs p-3.5 flex flex-col gap-2.5 bg-white relative pointer-events-auto';
+            document.getElementById('modal-sheet-handle').classList.toggle('hidden', !useSheet);
+            document.getElementById('modal-sheet-done-btn').classList.toggle('hidden', !useSheet);
+            document.getElementById('modal-footer-actions').classList.toggle('hidden', useSheet);
+            document.getElementById('modal-close-x').classList.toggle('hidden', !useSheet);
+            document.getElementById('modal-title').innerText = opts.title || '提示';
+            const msgEl = document.getElementById('modal-message');
+            msgEl.innerText = opts.message || ''; msgEl.classList.toggle('hidden', !opts.message);
+            const inputEl = document.getElementById('modal-input');
+            inputEl.classList.toggle('hidden', !opts.showInput);
+            inputEl.value = opts.defaultVal || ''; inputEl.placeholder = opts.placeholder || '';
+            document.getElementById('modal-text-tabs').classList.toggle('hidden', !opts.showTextTabs);
+            document.getElementById('modal-item-controls').classList.toggle('hidden', !opts.showItemControls);
+            document.getElementById('modal-confirm-order-controls').classList.toggle('hidden', !opts.showConfirmOrderControls);
+            document.getElementById('modal-bg-controls').classList.toggle('hidden', !opts.showBgControls);
+            document.getElementById('modal-hole-controls').classList.toggle('hidden', !opts.showHoleControls);
+            document.getElementById('modal-tag-hole-controls').classList.toggle('hidden', !opts.showTagHoleControls);
+            document.getElementById('modal-crop-controls').classList.toggle('hidden', !opts.showCropControls);
+            document.getElementById('modal-cancel-btn').classList.toggle('hidden', !opts.showCancel);
+            document.getElementById('modal-confirm-btn').innerText = opts.confirmText || '確定';
+            modalConfirmCallback = opts.onConfirm || null;
+            setStep3BottomSheetLayout(useSheet);
+        }
+        function closeCustomModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+            setStep3BottomSheetLayout(false); editingItemIdx = -1; modalConfirmCallback = null;
+        }
+        function confirmCustomModal() {
+            const val = document.getElementById('modal-input').value;
+            const cb = modalConfirmCallback; closeCustomModal();
+            if (typeof cb === 'function') cb(val);
+        }
+
+        const STEP3_TOUR_STORAGE_KEY = 'mf_step3_tour_last_date';
+        const STEP3_TOUR_STEPS = [
+            { targetId: 'step3-bottom-panel', title: '下方工具列', desc: '• <span class="text-orange-600 font-black">方向鍵</span>：微調 0.5mm（長按加速）\n• <span class="text-orange-600 font-black">寬高欄</span>：隨時改卡片尺寸\n• <span class="text-orange-600 font-black">吊牌位置標記</span>：新增吊牌打孔位置', position: 'above' },
+            { targetId: 'step3-left-toolbar', title: '左側工具列', desc: '照這順序排最快 (笑)\n1. <span class="text-orange-600 font-black">T</span>：新增文字\n2. <span class="text-orange-600 font-black">IG</span>：產出 IG 圖與帳號\n3. <span class="text-orange-600 font-black">LOGO</span>：上傳圖（印刷需另給高畫質）\n4. <span class="text-orange-600 font-black">BG</span>：換耳卡底色', position: 'right' },
+            { targetId: 'step3-right-toolbar', title: '右側工具列', desc: '1. <span class="text-orange-600 font-black">眼</span>：顯示/隱藏 [耳環模擬圖] and [印刷安全紅線]\n2. <span class="text-orange-600 font-black">放大鏡</span>：雙指縮放，點此還原\n3. <span class="text-orange-600 font-black">上一步</span>：復原動作\n4. <span class="text-orange-600 font-black">重製</span>：全部清空（慎按！）', position: 'left' },
+            { targetId: 'step3-card', title: '耳卡操作小技巧', desc: '• <span class="text-orange-600 font-black">點 1 下</span>：出現藍框可拖曳（點空白取消）\n• <span class="text-orange-600 font-black">點 2 下</span>：改文字、顏色、孔距與<span class="text-orange-600 font-black">多對耳針標記</span>\n• <span class="text-orange-600 font-black">點吊牌標記</span>：調距離上緣高度\n• <span class="text-orange-600 font-black">雙指捏合</span>：放大／縮小畫布', position: 'below' },
+            { targetId: 'step3-card', title: '印刷安全紅線', desc: '重要圖文請放在<span class="text-orange-600 font-black">紅色虛線框內</span>，避免裁切時切到邊緣。\n\n之後隨時可點右上角「<span class="text-orange-600 font-black">?</span>」重播導覽！', position: 'below' }
+        ];
+        let step3TourIndex = 0;
+        function maybeAutoStartStep3Tour() {
+            try {
+                const today = new Date().toISOString().slice(0, 10);
+                if (localStorage.getItem(STEP3_TOUR_STORAGE_KEY) === today) return;
+                setTimeout(() => { if (!document.getElementById('step3').classList.contains('hidden')) startStep3Tour(false); }, 260);
+            } catch (_) {}
+        }
+        function startStep3Tour(isManual = false) {
+            step3TourIndex = 0;
+            try { if (!isManual) localStorage.setItem(STEP3_TOUR_STORAGE_KEY, new Date().toISOString().slice(0, 10)); } catch (_) {}
+            document.getElementById('step3-tour-overlay').classList.remove('hidden');
+            renderStep3TourStep();
+        }
+        function moveStep3Tour(d) {
+            const next = step3TourIndex + d;
+            if (next >= STEP3_TOUR_STEPS.length) { endStep3Tour(); return; }
+            if (next < 0) return;
+            step3TourIndex = next; renderStep3TourStep();
+        }
+        function endStep3Tour() { document.getElementById('step3-tour-overlay').classList.add('hidden'); }
+        function renderStep3TourStep() {
+            const step = STEP3_TOUR_STEPS[step3TourIndex];
+            const targetEl = document.getElementById(step.targetId);
+            const ringEl = document.getElementById('step3-tour-ring');
+            const cardEl = document.getElementById('step3-tour-card');
+            document.getElementById('step3-tour-title').innerText = step.title;
+            document.getElementById('step3-tour-desc').innerHTML = step.desc;
+            document.getElementById('step3-tour-progress').innerText = `${step3TourIndex + 1} / ${STEP3_TOUR_STEPS.length}`;
+            document.getElementById('step3-tour-prev-btn').classList.toggle('hidden', step3TourIndex === 0);
+            document.getElementById('step3-tour-next-btn').innerText = step3TourIndex === STEP3_TOUR_STEPS.length - 1 ? '開始設計' : '下一步 →';
+            if (!targetEl || !ringEl || !cardEl) return;
+            const rect = targetEl.getBoundingClientRect();
+            const pad = 6;
+            const ringTop = Math.max(4, rect.top - pad), ringLeft = Math.max(4, rect.left - pad);
+            const ringWidth = Math.min(window.innerWidth - 8, rect.width + pad * 2);
+            const ringHeight = Math.min(window.innerHeight - 8, rect.height + pad * 2);
+            ringEl.style.top = `${ringTop}px`; ringEl.style.left = `${ringLeft}px`;
+            ringEl.style.width = `${ringWidth}px`; ringEl.style.height = `${ringHeight}px`;
+            cardEl.style.left = 'auto'; cardEl.style.right = 'auto'; cardEl.style.transform = 'none';
+            cardEl.style.width = 'calc(100vw - 32px)';
+            if (step.position === 'right') {
+                const leftPos = Math.round(ringLeft + ringWidth + 10);
+                cardEl.style.left = `${leftPos}px`; cardEl.style.width = `${Math.min(280, Math.max(180, window.innerWidth - leftPos - 12))}px`;
+                cardEl.style.top = `${Math.max(16, Math.min(window.innerHeight - 216, ringTop + ringHeight / 2 - 100))}px`;
+            } else if (step.position === 'left') {
+                cardEl.style.right = `${Math.round(window.innerWidth - ringLeft + 10)}px`;
+                cardEl.style.width = `${Math.min(280, Math.max(180, ringLeft - 22))}px`;
+                cardEl.style.top = `${Math.max(16, Math.min(window.innerHeight - 216, ringTop + ringHeight / 2 - 100))}px`;
+            } else {
+                cardEl.style.left = '50%'; cardEl.style.transform = 'translateX(-50%)';
+                cardEl.style.top = step.position === 'above'
+                    ? `${Math.max(12, ringTop - 175)}px`
+                    : `${Math.min(window.innerHeight - 180, ringTop + ringHeight + 12)}px`;
+            }
+        }
+
+        // ==================== Step 4 & Step 5 材質、報價與 SVG 匯出 ====================
+        const MATERIAL_LABELS = { ivory: '象牙卡', linen: '萊尼卡', gloss: '雙面亮', matte: '雙面霧' };
+        function getMaterialLabel(matKey) { return MATERIAL_LABELS[matKey] || '象牙卡'; }
+        function getFinalMods(w, h) {
+            if ((w === 130 && h === 27) || (w === 27 && h === 130)) return 2;
+            const maxSide = Math.max(w, h), minSide = Math.min(w, h);
+            if ((minSide === 27 && maxSide >= 40 && maxSide <= 90) || (minSide >= 30 && minSide <= 45 && maxSide >= 30 && maxSide <= 54)) return 0.5;
+            if (minSide < 30) return 'ERROR_MIN_SIZE';
+            const bleedW = w + 2, bleedH = h + 2;
+            return Math.min(Math.ceil(bleedW / 92) * Math.ceil(bleedH / 56), Math.ceil(bleedW / 56) * Math.ceil(bleedH / 92));
+        }
+        function getStartingQuoteForSize(w, h, qtyStep = 0) {
+            const mods = getFinalMods(w, h);
+            const moldUnits = typeof mods === 'number' ? mods : 1;
+            const baseQty = moldUnits === 0.5 ? 400 : 200;
+            const qtyMultiplier = Math.pow(2, qtyStep);
+            const totalQty = baseQty * qtyMultiplier;
+            const unitFactor = moldUnits <= 1 ? 1 : moldUnits * 2 * 0.9;
+            const scaleFactor = unitFactor * qtyMultiplier;
+            const originalPrice = scaleFactor === 1 ? 199 : Math.round(199 * scaleFactor);
+            const selfPrice = scaleFactor === 1 ? 179 : Math.round(179 * scaleFactor);
+            return { baseQty, moldUnits, totalQty, originalPrice, selfPrice };
+        }
+        function calculateQuotePrices() { return getStartingQuoteForSize(state.cardW, state.cardH, state.qtyStep); }
+
+        function buildStaticCardPreviewHTML(maxW, maxH) {
+            syncHoleGroupsState();
+            const cardPxW = state.cardW * PX_PER_MM, cardPxH = state.cardH * PX_PER_MM;
+            const scale = Math.min(maxW / cardPxW, maxH / cardPxH, 1.15);
+            let inner = '';
+            if (state.hasTagHole) {
+                inner += `<div class="absolute flex items-center justify-center" style="width:30px; height:30px; left:${(state.cardW / 2) * PX_PER_MM}px; top:${(state.tagHoleY || 8.5) * PX_PER_MM}px; transform:translate(-50%, -50%);">${createTagCrossSVG()}</div>`;
+            }
+            state.holeGroups.flatMap(g => [g.left, g.right]).forEach(h => {
+                inner += `<div class="absolute" style="left:${h.x * PX_PER_MM}px; top:${h.y * PX_PER_MM}px;">${createPinCrossSVG()}</div>`;
+            });
+            getOrderedCustomItemEntries().forEach(({ item }) => {
+                const leftPx = item.x * PX_PER_MM, topPx = item.y * PX_PER_MM;
+                if (item.type === 'text') {
+                    inner += `<div class="absolute whitespace-nowrap" style="left:${leftPx}px; top:${topPx}px; font-size:${item.size * (PX_PER_MM * 0.3527)}px; ${getPreviewTextStyle(item)} transform:translate(-50%, -50%) rotate(${item.rotation}deg);">${escapeHTML(item.text)}</div>`;
+                } else if (item.type === 'ig') {
+                    const sizePx = item.size * PX_PER_MM;
+                    inner += `<div class="absolute flex items-center justify-center" style="left:${leftPx}px; top:${topPx}px; width:${sizePx}px; height:${sizePx}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);"><svg viewBox="0 0 24 24" class="w-full h-full" fill="${item.color || '#000000'}">${IG_ICON_PATHS_HTML}</svg></div>`;
+                } else if (item.type === 'logo' && item.imgDataUrl) {
+                    inner += `<div class="absolute flex items-center justify-center" style="left:${leftPx}px; top:${topPx}px; width:${item.w * PX_PER_MM}px; height:${item.h * PX_PER_MM}px; transform:translate(-50%, -50%) rotate(${item.rotation}deg);"><img src="${item.imgDataUrl}" alt="LOGO" class="w-full h-full object-contain"></div>`;
+                }
+            });
+            return `<div style="width:${cardPxW * scale}px; height:${cardPxH * scale}px; display:flex; align-items:center; justify-content:center;"><div style="transform:scale(${scale}); transform-origin:center;"><div class="relative shadow-sm overflow-hidden" style="width:${cardPxW}px; height:${cardPxH}px; background-color:${state.cardBg || '#ffffff'}; border:0.75pt solid #000000;">${inner}</div></div></div>`;
+        }
+
+        function checkoutDesign() {
+            const mods = getFinalMods(state.cardW, state.cardH);
+            if (mods === 'ERROR_MIN_SIZE') {
+                openCustomModal({ title: '尺寸無法裁切', message: '此尺寸低於 30mm 裁刀限制，請調整卡片尺寸後再試。' });
+                return;
+            }
+            document.getElementById('step4-preview-box').innerHTML = buildStaticCardPreviewHTML(240, 130);
+            document.getElementById('step4-spec-summary').innerText = `尺寸：${state.cardW} x ${state.cardH} mm ｜ ${mods} 單位`;
+            selectMaterial(state.material || 'ivory');
+            showStep(4);
+        }
+        function selectMaterial(mat) {
+            state.material = mat;
+            ['ivory', 'linen', 'gloss', 'matte'].forEach(key => {
+                document.getElementById(`mat-card-${key}`).className = key === mat ? 'euro-card-orange p-4 cursor-pointer transition-all' : 'euro-card p-4 cursor-pointer transition-all';
+                document.getElementById(`radio-mat-${key}`).checked = key === mat;
+            });
+        }
+        function goToStep5() {
+            state.qtyStep = 0; analytics.submitted = false;
+            document.getElementById('step5-preview-box').innerHTML = buildStaticCardPreviewHTML(240, 125);
+            document.getElementById('step5-spec-summary').innerHTML = `
+                <div>• 成品尺寸：${state.cardW} × ${state.cardH} mm</div>
+                <div>• 紙張材質：${getMaterialLabel(state.material)}</div>
+                <div>• 加工方式：無打孔（僅印刷標記）</div>
+                <div class="text-orange-600 leading-snug pt-0.5"><span class="font-black">印前注意：</span>本款為無打孔產品，若需要打孔可以改雷雕打孔卡，或者額外購買打孔器。</div>
+            `;
+            updatePricing(); showStep(5);
+        }
+        function changeQtyUnit(delta) { state.qtyStep = Math.max(0, state.qtyStep + delta); updatePricing(); }
+        function updatePricing() {
+            const { baseQty, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
+            let discountAmount = 0;
+            const codeKey = (state.discountCode || '').toUpperCase();
+            const discountInfo = codeKey ? DISCOUNT_CODES[codeKey] : null;
+            const statusEl = document.getElementById('discount-status-msg');
+            if (discountInfo) {
+                discountAmount = discountInfo.type === 'percent'
+                    ? Math.max(0, selfPrice - Math.round(selfPrice * discountInfo.value))
+                    : Math.min(selfPrice, Math.max(0, discountInfo.value));
+                statusEl.innerText = `已套用 ${codeKey}（${discountInfo.label}）`;
+                statusEl.className = 'text-[11px] font-extrabold text-orange-600';
+            } else {
+                statusEl.classList.add('hidden');
+            }
+            const subtotal = Math.max(0, selfPrice - discountAmount);
+            const shipping = subtotal >= 1000 ? 0 : 38;
+            const total = subtotal + shipping;
+            document.getElementById('qty-unit-label').innerText = `數量(基本量${baseQty})`;
+            document.getElementById('qty-display').innerText = `${totalQty.toLocaleString()} 張`;
+            document.getElementById('price-original').innerText = `$${originalPrice.toLocaleString()}`;
+            document.getElementById('price-self').innerText = `$${selfPrice.toLocaleString()}`;
+            document.getElementById('price-discount').innerText = discountAmount > 0 ? `-$${discountAmount.toLocaleString()}` : '$0';
+            document.getElementById('price-subtotal').innerText = `$${subtotal.toLocaleString()}`;
+            document.getElementById('price-shipping').innerText = `$${shipping.toLocaleString()}`;
+            document.getElementById('price-total').innerText = `$${total.toLocaleString()}`;
+        }
+        function applyDiscountCode() {
+            const inputEl = document.getElementById('input-discount-code');
+            const statusEl = document.getElementById('discount-status-msg');
+            const rawCode = inputEl ? inputEl.value.trim().toUpperCase() : '';
+            if (!rawCode) { state.discountCode = ''; updatePricing(); return; }
+            if (DISCOUNT_CODES[rawCode]) {
+                state.discountCode = rawCode; inputEl.value = rawCode; updatePricing();
+                showGlobalToast(`已套用折扣碼 ${rawCode}`, 2000);
+            } else {
+                state.discountCode = ''; updatePricing();
+                statusEl.innerText = '找不到此折扣碼，請確認輸入是否正確';
+                statusEl.className = 'text-[11px] font-extrabold text-red-600';
+            }
+        }
+
+        function generateDesignSVG() {
+            syncHoleGroupsState();
+            const w = state.cardW, h = state.cardH, ptToMm = 25.4 / 72;
+            const borderStrokeMm = (0.75 * ptToMm).toFixed(4);
+            let marksSvg = '';
+            if (state.hasTagHole) {
+                const tx = (w / 2).toFixed(2), ty = (state.tagHoleY || 8.5).toFixed(2);
+                marksSvg += `    <rect x="${(Number(tx) - 1.5).toFixed(2)}" y="${(Number(ty) - 0.35).toFixed(2)}" width="3" height="0.7" fill="#000000"/>\n`;
+                marksSvg += `    <rect x="${(Number(tx) - 0.35).toFixed(2)}" y="${(Number(ty) - 1.5).toFixed(2)}" width="0.7" height="3" fill="#000000"/>\n`;
+            }
+            state.holeGroups.forEach(grp => {
+                [grp.left, grp.right].forEach(hole => {
+                    const hx = Number(hole.x.toFixed(2)), hy = Number(hole.y.toFixed(2));
+                    marksSvg += `    <rect x="${(hx - 0.35).toFixed(2)}" y="${(hy - 0.11).toFixed(2)}" width="0.7" height="0.22" fill="#000000"/>\n`;
+                    marksSvg += `    <rect x="${(hx - 0.11).toFixed(2)}" y="${(hy - 0.35).toFixed(2)}" width="0.22" height="0.7" fill="#000000"/>\n`;
+                });
+            });
+            let artworkSvg = '';
+            getOrderedCustomItemEntries().forEach(({ item }) => {
+                const rot = item.rotation || 0;
+                if (item.type === 'text') {
+                    artworkSvg += `    <text x="0" y="0" transform="translate(${item.x}, ${item.y}) rotate(${rot})" font-family="${item.font || 'Noto Sans TC'}, sans-serif" font-size="${(item.size * ptToMm).toFixed(3)}" fill="${item.color || '#000000'}" text-anchor="middle" dominant-baseline="central">${escapeHTML(item.text)}</text>\n`;
+                } else if (item.type === 'ig') {
+                    const s = item.size, half = (s / 2).toFixed(3), scale = (s / 24).toFixed(6);
+                    artworkSvg += `    <g transform="translate(${item.x}, ${item.y}) rotate(${rot}) translate(-${half}, -${half}) scale(${scale})" fill="${item.color || '#000000'}">${IG_ICON_PATHS_HTML}</g>\n`;
+                } else if (item.type === 'logo' && item.imgDataUrl) {
+                    artworkSvg += `    <image href="${item.imgDataUrl}" x="${(-item.w / 2).toFixed(3)}" y="${(-item.h / 2).toFixed(3)}" width="${item.w}" height="${item.h}" transform="translate(${item.x}, ${item.y}) rotate(${rot})" preserveAspectRatio="xMidYMid meet"/>\n`;
+                }
+            });
+            return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">\n  <g id="card-background">\n    <rect x="0" y="0" width="${w}" height="${h}" fill="${state.cardBg || '#ffffff'}" stroke="#000000" stroke-width="${borderStrokeMm}" />\n  </g>\n  <g id="punch-marks">\n${marksSvg}  </g>\n  <g id="artwork">\n${artworkSvg}  </g>\n</svg>`;
+        }
+
+        function handleConfirmProduction() {
+            openCustomModal({
+                title: '無打孔製作前提醒',
+                message: '1. 百臉還會再跟您對稿一次。\n2. 若有上傳圖片，請之後提供高畫質圖（模擬圖會自動壓縮）。\n3. 印刷成品與螢幕顏色有 5–18% 誤差值。\n4. 裁切可能會有 1–2mm 誤差值。\n5. 本款為無打孔產品，若需要打孔可以改雷雕打孔卡，或者額外購買打孔器。',
+                showCancel: true, confirmText: '我已了解，下一步', onConfirm: openConfirmContactModal
+            });
+        }
+        function openConfirmContactModal() {
+            const curIg = (state.userIg || '').trim();
+            openCustomModal({
+                title: '確認製作與最終對稿聯絡',
+                message: '請輸入您的 IG 帳號或信箱，方便百臉與您做最終對稿。',
+                showConfirmOrderControls: true,
+                showCancel: true, confirmText: '確認送出',
+                onConfirm: () => {
+                    const contact = document.getElementById('modal-contact-input').value.trim();
+                    const note = document.getElementById('modal-note-input').value.trim();
+                    if (!contact || contact.toLowerCase() === 'fun') {
+                        openCustomModal({ title: '聯絡方式未完成', message: '請填寫真實 IG 帳號或完整 Email。', onConfirm: openConfirmContactModal });
+                        return;
+                    }
+                    state.userIg = contact; submitOrderToGAS(note);
+                }
+            });
+            setTimeout(() => {
+                const cInput = document.getElementById('modal-contact-input');
+                if (cInput && curIg && curIg.toLowerCase() !== 'fun') cInput.value = curIg;
+            }, 30);
+        }
+        async function submitOrderToGAS(customerNote = '') {
+            syncHoleGroupsState();
+            const { moldUnits, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
+            const tagText = state.hasTagHole ? `是（3mm 十字標記，僅標記吊牌孔位置，需自行打孔，距上緣 ${state.tagHoleY}mm）` : '否';
+            const specs = {
+                processType: '無打孔（僅印刷標記）',
+                category: state.cardCategory,
+                material: getMaterialLabel(state.material),
+                quantity: `${totalQty.toLocaleString()} 張`,
+                size: `${state.cardW} x ${state.cardH} mm (${moldUnits} 單位)`,
+                holeStyle: `無打孔（僅印刷標記；耳針標記 ${state.holeGroups.length} 對／吊牌孔：${tagText}）`,
+                bgColor: state.cardBg || '#ffffff',
+                originalPrice: `$${originalPrice.toLocaleString()}`,
+                selfPrice: `$${selfPrice.toLocaleString()}`,
+                customerNote: customerNote || '無'
+            };
+            await prepareFontsForExport();
+            const payload = buildAnalyticsPayload('submit_order', { specs, svgContent: generateDesignSVG() });
+            if (!GAS_WEB_APP_URL) return;
+            try {
+                await fetch(GAS_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+                analytics.submitted = true;
+                openCustomModal({ title: '送出成功！', message: `已收到您的無打孔設計與規格（${state.userIg}），歡迎私訊 @manyfaces2018 加快對稿。` });
+            } catch (_) {
+                openCustomModal({ title: '傳送失敗', message: '網路連線異常，請截圖私訊 @manyfaces2018。' });
+            }
+        }
+    </script>
+</body>
+</html>
