@@ -472,90 +472,186 @@
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto no-scrollbar py-3 flex flex-col gap-3">
+        <div class="flex-1 min-h-0 overflow-y-auto no-scrollbar py-3 flex flex-col gap-3">
             <!-- 設計預覽區 -->
             <div class="euro-card p-3 flex flex-col items-center gap-2">
                 <div id="step4-preview-box" class="w-full min-h-[150px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center p-2"></div>
                 <div id="step4-spec-summary" class="text-[11px] font-bold text-gray-600 text-center"></div>
             </div>
 
-            <!-- 材質選項 1：銅西卡 + 正面霧膜 -->
-            <div id="mat-card-coated" onclick="selectMaterial('coated')" class="euro-card-orange p-4 cursor-pointer transition-all">
-                <div class="flex flex-col gap-2.5">
-                    <div>
-                        <div class="flex items-center justify-between mb-1 gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <input id="radio-mat-coated" type="radio" name="material-opt" checked>
-                                <span class="font-black text-sm text-gray-900">銅西卡 + 正面霧膜</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-[10px] font-extrabold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-300">基本價</span>
-                                <span class="text-[10px] font-extrabold bg-orange-100 text-orange-700 px-2 py-0.5 rounded border border-orange-300">熱銷推薦</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">紙質挺拔滑順，正面覆霧膜具防潑水與細緻絲絨觸感，色彩飽和度佳。</p>
-                        <div class="pl-6 mt-2">
-                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('coated')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
-                                觀看材質影片
-                            </button>
+            <!-- 2 欄商品牆：第 1 排（銅西卡｜頂級象牙） -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- 材質選項 1：銅西卡 + 正面霧膜 (約0.39mm厚) -->
+                <div id="mat-card-coated" onclick="selectMaterial('coated')" class="euro-card-orange p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p01_coated-matt-330g.jpg" alt="銅西卡 + 正面霧膜 (約0.39mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p01_coated-matt-330g.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-orange-100 text-orange-700 px-1.5 py-0.5 rounded border border-orange-300 shadow-sm z-10">擺攤首選(厚卡)</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('coated')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-coated" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 紙質挺拔滑順<br>2. 正面輕微防水防塵</span>
                         </div>
                     </div>
-                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
-                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/coated.jpg" alt="銅西卡 + 正面霧膜" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-coated" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;" checked>
+                            <span class="font-black text-xs text-gray-900 truncate">銅西卡 + 正面霧膜 (約0.39mm厚)</span>
+                        </div>
+                        <span data-price-tier="base" class="text-[11px] font-extrabold text-orange-600 pl-5">$1,000 起</span>
+                    </div>
+                </div>
+
+                <!-- 材質選項 2：頂級象牙 (約0.39mm厚) -->
+                <div id="mat-card-ivory" onclick="selectMaterial('ivory')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p02_top-ivory-none-330g.jpg" alt="頂級象牙 (約0.39mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p02_top-ivory-none-330g.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-300 shadow-sm z-10">文青首選(厚卡)</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('ivory')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-ivory" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 紙質具3-8%淺黃色，若印彩色圖，容易色偏。</span>
+                            <span id="ivory-dark-bg-warning" class="hidden text-[10px] font-extrabold text-amber-300 mt-1">※ 底色偏深建議改選銅西卡</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-ivory" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">頂級象牙 (約0.39mm厚)</span>
+                        </div>
+                        <span data-price-tier="base" class="text-[11px] font-extrabold text-gray-700 pl-5">$1,000 起</span>
+                    </div>
                 </div>
             </div>
 
-            <!-- 材質選項 2：頂級象牙 -->
-            <div id="mat-card-ivory" onclick="selectMaterial('ivory')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex flex-col gap-2.5">
-                    <div>
-                        <div class="flex items-center justify-between mb-1 gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <input id="radio-mat-ivory" type="radio" name="material-opt">
-                                <span class="font-black text-sm text-gray-900">頂級象牙</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span class="text-[10px] font-extrabold text-gray-600 bg-gray-100 px-1.5 py-0.5 rounded border border-gray-300">基本價</span>
-                                <span class="text-[10px] font-extrabold bg-gray-100 text-gray-700 px-2 py-0.5 rounded border border-gray-300">文青質感</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">天生具備3-8%淺黃色，表面無上膜，不建議印深色底色。</p>
-                        <p id="ivory-dark-bg-warning" class="hidden text-[11px] font-extrabold text-orange-600 pl-6 mt-1.5 leading-snug">※ 偵測到您的底色偏深，建議改選銅西卡＋霧膜效果較佳</p>
-                        <div class="pl-6 mt-2">
-                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('ivory')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
-                                觀看材質影片
-                            </button>
-                        </div>
+            <!-- 比較影片：銅西霧與頂級象牙比較（灰色背景） -->
+            <div class="euro-card p-3" style="background-color:#e5e7eb;">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <div class="font-black text-xs text-gray-900">銅西霧與頂級象牙比較</div>
+                        <p class="text-[11px] text-gray-600 mt-0.5 leading-snug">不知道選哪款？直接看影片</p>
                     </div>
-                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
-                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/P_ivo_n330.jpg" alt="頂級象牙" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
+                    <button type="button" onclick="openMaterialVideoModal('com01_top2')" class="euro-btn px-2.5 py-1.5 text-[11px] font-extrabold bg-white hover:bg-orange-50 shrink-0 inline-flex items-center gap-1">
+                        <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                        <span>比較影片</span>
+                    </button>
                 </div>
             </div>
 
-            <!-- 材質選項 3：285g星幻紙 -->
-            <div id="mat-card-stardream" onclick="selectMaterial('stardream')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex flex-col gap-2.5">
-                    <div>
-                        <div class="flex items-center justify-between mb-1 gap-2">
-                            <div class="flex items-center gap-2 min-w-0">
-                                <input id="radio-mat-stardream" type="radio" name="material-opt">
-                                <span class="font-black text-sm text-gray-900">285g星幻紙</span>
-                            </div>
-                            <div class="flex items-center gap-1.5 shrink-0">
-                                <span id="stardream-diff-badge" class="text-[10px] font-extrabold text-orange-700 bg-orange-50 px-1.5 py-0.5 rounded border border-orange-300">+$150 起</span>
-                                <span class="text-[10px] font-extrabold bg-amber-100 text-amber-800 px-2 py-0.5 rounded border border-amber-300">珠光質感</span>
-                            </div>
-                        </div>
-                        <p class="text-xs text-gray-600 pl-6 leading-relaxed">天生鵝黃色具備金屬光澤感。</p>
-                        <p id="stardream-dark-bg-warning" class="hidden text-[11px] font-extrabold text-orange-600 pl-6 mt-1.5 leading-snug">※ 偵測到您的底色偏深，建議改選銅西卡＋霧膜效果較佳</p>
-                        <div class="pl-6 mt-2">
-                            <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('stardream')" class="euro-btn px-2.5 py-1 text-[11px] font-extrabold bg-white hover:bg-orange-50 inline-flex items-center gap-1">
-                                觀看材質影片
-                            </button>
+            <!-- 2 欄商品牆：其餘材質 -->
+            <div class="grid grid-cols-2 gap-2.5">
+                <!-- 材質選項 3：頂級卡 (約0.28mm厚) -->
+                <div id="mat-card-top" onclick="selectMaterial('top')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p03_top-none-320um.jpg" alt="頂級卡 (約0.28mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p03_top-none-320um.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-gray-100 text-gray-700 px-1.5 py-0.5 rounded border border-gray-300 shadow-sm z-10">印刷顯色</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('top')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-top" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 無上膜，輕微反光<br>2. 印刷顏色鮮豔</span>
                         </div>
                     </div>
-                    <!-- 材質實拍照片：撐滿卡片寬度並依原圖比例完整顯示 -->
-                    <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/stardream.jpg" alt="285g星幻紙" class="w-full h-auto block rounded-xl border-2 border-black" onerror="this.style.display='none'">
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-top" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">頂級卡 (約0.28mm厚)</span>
+                        </div>
+                        <span data-price-tier="base" class="text-[11px] font-extrabold text-gray-700 pl-5">$1,000 起</span>
+                    </div>
+                </div>
+
+                <!-- 材質選項 4：環保卡 (約0.39mm厚) -->
+                <div id="mat-card-eco" onclick="selectMaterial('eco')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p04_eco-360g.jpg" alt="環保卡 (約0.39mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p04_eco-360g.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-green-100 text-green-800 px-1.5 py-0.5 rounded border border-green-300 shadow-sm z-10">牛皮紙</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('eco')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-eco" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 厚卡牛皮紙<br>2. 印彩色容易色偏<br>3. 適合單純印黑色</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-eco" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">環保卡 (約0.39mm厚)</span>
+                        </div>
+                        <span data-price-tier="base" class="text-[11px] font-extrabold text-gray-700 pl-5">$1,000 起</span>
+                    </div>
+                </div>
+
+                <!-- 材質選項 5：星幻紙 (約0.33mm厚) -->
+                <div id="mat-card-stardream" onclick="selectMaterial('stardream')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p05_starwhitenone-285g.jpg" alt="星幻紙 (約0.33mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p05_starwhitenone-285g.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-300 shadow-sm z-10">珍珠金屬色</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('stardream')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-stardream" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 紙質具3-8%淺黃色<br>2. 紙張表面具備珠光色</span>
+                            <span id="stardream-dark-bg-warning" class="hidden text-[10px] font-extrabold text-amber-300 mt-1">※ 底色偏深建議改選銅西卡</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-stardream" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">星幻紙 (約0.33mm厚)</span>
+                        </div>
+                        <span data-price-tier="premium" class="text-[11px] font-extrabold text-orange-600 pl-5">$1,200 起</span>
+                    </div>
+                </div>
+
+                <!-- 材質選項 6：炫光紙 (約0.27mm厚) -->
+                <div id="mat-card-glitter" onclick="selectMaterial('glitter')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p06_strtLyellow-none-250g.jpg" alt="炫光紙 (約0.27mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p06_strtLyellow-none-250g.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded border border-amber-300 shadow-sm z-10">白卡閃黃光</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('glitter')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-glitter" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 紙質為白色<br>2. 在燈光反射會有金黃色光芒</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-glitter" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">炫光紙 (約0.27mm厚)</span>
+                        </div>
+                        <span data-price-tier="premium" class="text-[11px] font-extrabold text-orange-600 pl-5">$1,200 起</span>
+                    </div>
+                </div>
+
+                <!-- 材質選項 7：黑卡 (約0.33mm厚) -->
+                <div id="mat-card-black" onclick="selectMaterial('black')" class="euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5">
+                    <div class="relative aspect-square w-full rounded-xl overflow-hidden border-2 border-black bg-gray-100">
+                        <img src="https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/p07_black-none.jpg" alt="黑卡 (約0.33mm厚)" class="w-full h-full object-cover block" onerror="this.alt='圖片載入失敗：p07_black-none.jpg'; this.classList.add('p-2','text-[10px]','text-red-500','bg-red-50');">
+                        <span class="absolute top-1.5 left-1.5 text-[10px] font-extrabold bg-gray-900 text-white px-1.5 py-0.5 rounded border border-black shadow-sm z-10">個性沉穩</span>
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('black')" title="觀看材質影片" class="absolute bottom-1.5 right-1.5 bg-black/75 hover:bg-black text-white rounded-md px-1.5 py-0.5 text-[10px] font-bold inline-flex items-center gap-0.5 border border-white/60 z-20">
+                            <svg viewBox="0 0 24 24" class="w-3 h-3 fill-current"><path d="M8 5v14l11-7z"/></svg>
+                            <span>video</span>
+                        </button>
+                        <div id="mat-overlay-black" class="hidden absolute inset-0 bg-black/70 text-white p-2 flex-col items-start justify-center text-left text-[11px] font-bold leading-snug z-10">
+                            <span>1. 經典全黑紙質<br>2. 僅支援純白色印製</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-0.5 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-black" type="radio" name="material-opt" class="shrink-0" style="width:14px; height:14px;">
+                            <span class="font-black text-xs text-gray-900 truncate">黑卡 (約0.33mm厚)</span>
+                        </div>
+                        <span data-price-tier="premium" class="text-[11px] font-extrabold text-orange-600 pl-5">$1,200 起</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -603,7 +699,7 @@
                         <span id="price-original" class="text-sm font-black text-gray-800">$1,200</span>
                     </div>
                     <div class="flex items-center justify-between text-xs font-bold text-gray-700">
-                        <span>線上排版價：</span>
+                        <span>官網價：</span>
                         <span id="price-self" class="text-sm font-black text-gray-900">$1,000</span>
                     </div>
                     <div class="flex items-center justify-between text-xs font-bold text-orange-600">
@@ -3947,69 +4043,74 @@
             document.getElementById('step4-preview-box').innerHTML = buildStaticCardPreviewHTML(240, 130);
             document.getElementById('step4-spec-summary').innerText = `尺寸：${state.cardW} x ${state.cardH} mm ｜ ${mods} 單位`;
             const baseQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'coated', 0);
-            const starQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'stardream', 0);
-            const starDiffBadge = document.getElementById('stardream-diff-badge');
-            if (starDiffBadge) {
-                starDiffBadge.innerText = `+$${(starQuote.selfPrice - baseQuote.selfPrice).toLocaleString()} 起`;
-            }
+            const premiumQuote = getStartingQuoteForSize(state.cardW, state.cardH, 'stardream', 0);
+            document.querySelectorAll('[data-price-tier="base"]').forEach(el => {
+                el.innerText = `$${baseQuote.selfPrice.toLocaleString()} 起`;
+            });
+            document.querySelectorAll('[data-price-tier="premium"]').forEach(el => {
+                el.innerText = `$${premiumQuote.selfPrice.toLocaleString()} 起`;
+            });
             selectMaterial(state.material || 'coated');
             showStep(4);
         }
 
         function selectMaterial(mat) {
             state.material = mat;
-            const coatedCard = document.getElementById('mat-card-coated');
-            const ivoryCard = document.getElementById('mat-card-ivory');
-            const stardreamCard = document.getElementById('mat-card-stardream');
-            const coatedRadio = document.getElementById('radio-mat-coated');
-            const ivoryRadio = document.getElementById('radio-mat-ivory');
-            const stardreamRadio = document.getElementById('radio-mat-stardream');
+            const matKeys = ['coated', 'ivory', 'top', 'eco', 'stardream', 'glitter', 'black'];
+            matKeys.forEach(key => {
+                const cardEl = document.getElementById(`mat-card-${key}`);
+                const radioEl = document.getElementById(`radio-mat-${key}`);
+                const overlayEl = document.getElementById(`mat-overlay-${key}`);
+                const isSelected = (key === mat);
+                if (cardEl) {
+                    cardEl.className = isSelected
+                        ? 'euro-card-orange p-2 cursor-pointer transition-all flex flex-col gap-1.5'
+                        : 'euro-card p-2 cursor-pointer transition-all flex flex-col gap-1.5';
+                }
+                if (radioEl) {
+                    radioEl.checked = isSelected;
+                }
+                if (overlayEl) {
+                    overlayEl.classList.toggle('hidden', !isSelected);
+                    overlayEl.classList.toggle('flex', isSelected);
+                }
+            });
+
             const darkWarn = document.getElementById('ivory-dark-bg-warning');
             const stardreamDarkWarn = document.getElementById('stardream-dark-bg-warning');
-
-            coatedCard.className = 'euro-card p-4 cursor-pointer transition-all';
-            ivoryCard.className = 'euro-card p-4 cursor-pointer transition-all';
-            if (stardreamCard) stardreamCard.className = 'euro-card p-4 cursor-pointer transition-all';
-
-            if (mat === 'coated') {
-                coatedCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
-                coatedRadio.checked = true;
-            } else if (mat === 'ivory') {
-                ivoryCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
-                ivoryRadio.checked = true;
-            } else if (mat === 'stardream' && stardreamCard && stardreamRadio) {
-                stardreamCard.className = 'euro-card-orange p-4 cursor-pointer transition-all';
-                stardreamRadio.checked = true;
-            }
-
             const bgLightness = hexToHsl(state.cardBg || '#ffffff').l;
             if (darkWarn) {
-                if (mat === 'ivory' && bgLightness < 60) {
-                    darkWarn.classList.remove('hidden');
-                } else {
-                    darkWarn.classList.add('hidden');
-                }
+                darkWarn.classList.toggle('hidden', !(mat === 'ivory' && bgLightness < 60));
             }
             if (stardreamDarkWarn) {
-                if (mat === 'stardream' && bgLightness < 60) {
-                    stardreamDarkWarn.classList.remove('hidden');
-                } else {
-                    stardreamDarkWarn.classList.add('hidden');
-                }
+                stardreamDarkWarn.classList.toggle('hidden', !(mat === 'stardream' && bgLightness < 60));
             }
         }
 
         function getMaterialLabel(matKey) {
-            if (matKey === 'ivory') return '頂級象牙';
-            if (matKey === 'stardream') return '285g星幻紙';
-            return '銅西卡 + 正面霧膜';
+            const labelMap = {
+                coated: '銅西卡 + 正面霧膜 (約0.39mm厚)',
+                ivory: '頂級象牙 (約0.39mm厚)',
+                top: '頂級卡 (約0.28mm厚)',
+                eco: '環保卡 (約0.39mm厚)',
+                stardream: '星幻紙 (約0.33mm厚)',
+                glitter: '炫光紙 (約0.27mm厚)',
+                black: '黑卡 (約0.33mm厚)'
+            };
+            return labelMap[matKey] || labelMap.coated;
         }
 
         function openMaterialVideoModal(matKey) {
+            const baseVideoUrl = 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/';
             const videoMap = {
-                coated: { title: '銅西卡 + 正面霧膜 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/coated.mp4' },
-                ivory: { title: '頂級象牙 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/P_ivo_n330.mp4' },
-                stardream: { title: '285g星幻紙 實拍影片', src: 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/stardream.mp4' }
+                coated: { title: '銅西卡 + 正面霧膜 (約0.39mm厚) 實拍影片', src: `${baseVideoUrl}p01_coated-matt-330g.mp4` },
+                ivory: { title: '頂級象牙 (約0.39mm厚) 實拍影片', src: `${baseVideoUrl}p02_top-ivory-none-330g.mp4` },
+                com01_top2: { title: '銅西霧與頂級象牙比較 實拍影片', src: `${baseVideoUrl}com01_top2.mp4` },
+                top: { title: '頂級卡 (約0.28mm厚) 實拍影片', src: `${baseVideoUrl}p03_top-none-320um.mp4` },
+                eco: { title: '環保卡 (約0.39mm厚) 實拍影片', src: `${baseVideoUrl}p04_eco-360g.mp4` },
+                stardream: { title: '星幻紙 (約0.33mm厚) 實拍影片', src: `${baseVideoUrl}p05_starwhitenone-285g.mp4` },
+                glitter: { title: '炫光紙 (約0.27mm厚) 實拍影片', src: `${baseVideoUrl}p06_strtLyellow-none-250g.mp4` },
+                black: { title: '黑卡 (約0.33mm厚) 實拍影片', src: `${baseVideoUrl}p07_black-none.mp4` }
             };
             const info = videoMap[matKey] || videoMap.coated;
             openCustomModal({
@@ -4083,9 +4184,9 @@
             const unitFactor = (moldUnits <= 1) ? 1 : moldUnits;
             const totalFactor = unitFactor * qtyMultiplier;
 
-            const isStardream = (material === 'stardream');
-            const baseSelf = isStardream ? 1150 : 1000;
-            const baseOriginal = isStardream ? 1300 : 1200;
+            const isPremium = ['stardream', 'glitter', 'black'].includes(material);
+            const baseSelf = isPremium ? 1200 : 1000;
+            const baseOriginal = isPremium ? 1400 : 1200;
 
             let selfPrice = baseSelf;
             let originalPrice = baseOriginal;
