@@ -1918,6 +1918,7 @@
         let panX = 0;
         let panY = 0;
         let isBottomSheetActive = false;
+        let isStep3Pinching = false;
 
         function getTotalStep3Scale() {
             return currentStep3Scale * userZoom;
@@ -2305,7 +2306,6 @@
             const canvasArea = document.getElementById('step3-canvas-area');
             if (!canvasArea) return;
 
-            let isPinching = false;
             let startDist = 0;
             let startZoom = 1;
             let startMidX = 0;
@@ -2319,7 +2319,7 @@
 
             canvasArea.addEventListener('touchstart', (e) => {
                 if (e.touches.length === 2) {
-                    isPinching = true;
+                    isStep3Pinching = true;
                     isSinglePanning = false;
                     const t0 = e.touches[0];
                     const t1 = e.touches[1];
@@ -2329,7 +2329,28 @@
                     startMidY = (t0.clientY + t1.clientY) / 2;
                     startPanX = panX;
                     startPanY = panY;
-                } else if (e.touches.length === 1 && userZoom > 1.01) {
+                } else if (e.touches.length === 1 && userZoom > 1.01 && !e.target.closest('.custom-item, .hole-item, #tag-hole-item')) {
+                    isSinglePanning = true;
+                    panStartX = e.touches[0].clientX;
+                    panStartY = e.touches[0].clientY;
+                    startPanX = panX;
+                    startPanY = panY;
+                }
+            }, { passive: false });
+
+            canvasArea.addEventListener('touchmove', (e) => {
+                if (isStep3Pinching && e.touches.length === 2) {
+                    e.preventDefault();
+                    const t0 = e.touches[0];
+                    const t1 = e.touches[1];
+                    const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+                    const midX = (t0.clientX + t1.clientX) / 2;
+                    const midY = (t0.clientY + t1.clientY) / 2;
+                    userZoom = Math.max(1, Math.min(4, startZoom * (dist / startDist)));
+                    panX = startPanX + (midX - startMidX);
+                    panY = startPanY + (midY - startMidY);
+                    applyStep3WrapperTransform(true);
+                } else if (isSinglePanning && e.touches.length === 1 && userZoom > 1.01) {
                     e.preventDefault();
                     panX = startPanX + (e.touches[0].clientX - panStartX);
                     panY = startPanY + (e.touches[0].clientY - panStartY);
@@ -2337,10 +2358,12 @@
                 }
             }, { passive: false });
 
-            canvasArea.addEventListener('touchend', (e) => {
-                if (e.touches.length < 2) isPinching = false;
+            const endTouch = (e) => {
+                if (e.touches.length < 2) isStep3Pinching = false;
                 if (e.touches.length === 0) isSinglePanning = false;
-            });
+            };
+            canvasArea.addEventListener('touchend', endTouch);
+            canvasArea.addEventListener('touchcancel', endTouch);
 
             // 防止手機瀏覽器在方格區或工具列連點兩下時觸發「整個網頁放大」
             const step3El = document.getElementById('step3');
@@ -2476,7 +2499,7 @@
                 });
 
                 el.addEventListener('pointermove', (e) => {
-                    if (!isDragging || !origPair) return;
+                    if (!isDragging || !origPair || isStep3Pinching) return;
                     if (!hasMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 4) {
                         hasMoved = true;
                         pushStep3History();
@@ -2551,7 +2574,7 @@
                 });
 
                 el.addEventListener('pointermove', (e) => {
-                    if (!isDragging) return;
+                    if (!isDragging || isStep3Pinching) return;
                     if (!hasMoved && Math.hypot(e.clientX - startX, e.clientY - startY) > 4) {
                         hasMoved = true;
                         pushStep3History();
