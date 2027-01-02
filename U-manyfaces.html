@@ -409,7 +409,7 @@
     </section>
 
     <!-- ==================== 第四關：選擇紙張材質 ==================== -->
-    <section id="step4" class="hidden w-full flex-1 flex-col justify-between py-4 px-4 max-w-md mx-auto overflow-hidden">
+    <section id="step4" class="hidden w-full flex-1 min-h-0 flex-col justify-between py-4 px-4 max-w-md mx-auto overflow-hidden" style="height: calc(100dvh - 64px); max-height: calc(100dvh - 64px);">
         <div class="flex items-center justify-between w-full shrink-0">
             <div class="w-[82px] flex justify-start">
                 <button type="button" onclick="backToStep3()" class="euro-btn px-3 py-1.5 text-xs font-extrabold flex items-center gap-1.5">
@@ -422,55 +422,14 @@
             </div>
         </div>
 
-        <div class="flex-1 overflow-y-auto no-scrollbar py-3 flex flex-col gap-3">
-            <div class="euro-card p-3 flex flex-col items-center gap-2">
+        <div id="step4-scroll-area" class="flex-1 min-h-0 overflow-y-scroll overscroll-contain touch-pan-y py-3 pr-1 flex flex-col gap-3" style="-webkit-overflow-scrolling: touch; max-height: 100%;">
+            <div class="euro-card p-3 flex flex-col items-center gap-2 shrink-0">
                 <div id="step4-preview-box" class="w-full min-h-[150px] bg-gray-50 border border-dashed border-gray-300 rounded-xl flex items-center justify-center p-2"></div>
                 <div id="step4-spec-summary" class="text-[11px] font-bold text-gray-600 text-center"></div>
             </div>
 
-            <div id="mat-card-ivory" onclick="selectMaterial('ivory')" class="euro-card-orange p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1 gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <input id="radio-mat-ivory" type="radio" name="material-opt" checked>
-                        <span class="font-black text-sm text-gray-900">象牙卡</span>
-                    </div>
-                    <span class="text-[10px] font-extrabold text-orange-700 bg-orange-100 px-2 py-0.5 rounded border border-orange-300 shrink-0">基本價 $179 起</span>
-                </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">紙質純淨好書寫，適合手工定位打孔與簡約排版。</p>
-            </div>
-
-            <div id="mat-card-linen" onclick="selectMaterial('linen')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1 gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <input id="radio-mat-linen" type="radio" name="material-opt">
-                        <span class="font-black text-sm text-gray-900">萊尼卡</span>
-                    </div>
-                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
-                </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">細緻亞麻織紋觸感，呈現手作與品牌辨識度。</p>
-            </div>
-
-            <div id="mat-card-gloss" onclick="selectMaterial('gloss')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1 gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <input id="radio-mat-gloss" type="radio" name="material-opt">
-                        <span class="font-black text-sm text-gray-900">雙面亮</span>
-                    </div>
-                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
-                </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">雙面亮膜光澤鮮明，色彩對比度高。</p>
-            </div>
-
-            <div id="mat-card-matte" onclick="selectMaterial('matte')" class="euro-card p-4 cursor-pointer transition-all">
-                <div class="flex items-center justify-between mb-1 gap-2">
-                    <div class="flex items-center gap-2 min-w-0">
-                        <input id="radio-mat-matte" type="radio" name="material-opt">
-                        <span class="font-black text-sm text-gray-900">雙面霧</span>
-                    </div>
-                    <span class="text-[10px] font-extrabold text-gray-700 bg-gray-100 px-2 py-0.5 rounded border border-gray-300 shrink-0">基本價 $179 起</span>
-                </div>
-                <p class="text-xs text-gray-600 pl-6 leading-relaxed">雙面霧膜低反光質感，拍照不易眩光。</p>
-            </div>
+            <!-- 由 JS 動態渲染 2 欄材質卡片與跨欄比較影片橫幅 -->
+            <div id="step4-material-list" class="grid grid-cols-2 gap-3 shrink-0"></div>
         </div>
 
         <button type="button" onclick="goToStep5()" class="euro-btn-orange w-full py-2.5 font-extrabold text-sm tracking-wider shrink-0 mt-2">
@@ -746,6 +705,11 @@
                 <p id="modal-tag-hole-warn" class="hidden text-[11px] font-bold text-red-600">※ 已達與耳針標記的 6mm 最小安全距離上限</p>
             </div>
 
+            <div id="modal-video-controls" class="hidden flex-col gap-2 bg-gray-50 p-2.5 rounded-xl border border-gray-200">
+                <video id="modal-material-video" class="w-full max-h-[280px] rounded-lg bg-black object-contain" controls playsinline muted loop preload="metadata"></video>
+                <p id="modal-video-fallback" class="hidden text-[11px] font-bold text-orange-600 text-center py-2">尚未偵測到影片檔，請確認已上傳對應 .mp4 至 GitHub 的 video 資料夾中。</p>
+            </div>
+
             <div id="modal-crop-controls" class="hidden flex-col gap-2 bg-gray-50 p-2.5 rounded-xl border border-gray-200">
                 <div id="crop-stage" class="relative w-full h-[250px] bg-black/90 rounded-lg overflow-hidden flex items-center justify-center touch-none">
                     <img id="crop-source-img" alt="待裁切圖片" class="max-w-full max-h-full select-none pointer-events-none block">
@@ -818,93 +782,61 @@
             cardBg: '#ffffff',
             cardBgBase: '#ffffff',
             cardBgLightness: 100,
-            selectedCustomIdx: -1,
-            selectedHoleIdx: -1,
             hasTagHole: false,
             tagHoleY: 8.5,
-            holePairs: 1,
             showEarringPreview: true,
-            hasShownLogoUploadTip: false,
-            holes: [],
             holeGroups: [],
+            holePairs: 0,
+            holes: [],
             customItems: [],
-            material: 'ivory',
+            selectedCustomIdx: -1,
+            selectedHoleIdx: -1,
+            material: 'u01-ivory',
             qtyStep: 0,
-            discountCode: ''
+            discountCode: '',
+            hasShownLogoUploadTip: false
         };
-
-        // ==================== 字型與追蹤 ====================
-        const loadedOpentypeFonts = {};
-        const FONT_FILE_URLS = {
-            'Noto Sans TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-regular.ttf',
-            'Noto Sans TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-sans-tc-semibold.ttf',
-            'Noto Serif TC|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-regular.ttf',
-            'Noto Serif TC|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/noto-serif-tc-medium.ttf',
-            'Huninn|R': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf',
-            'Huninn|B': 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/fonts/huninn-regular.ttf'
-        };
-        function loadOpentypeFont(fontKey, weightKey) {
-            const key = `${fontKey || 'Noto Sans TC'}|${weightKey === 'B' ? 'B' : 'R'}`;
-            if (loadedOpentypeFonts[key]) return Promise.resolve(loadedOpentypeFonts[key]);
-            const url = FONT_FILE_URLS[key] || FONT_FILE_URLS['Noto Sans TC|R'];
-            if (typeof opentype === 'undefined' || !url) return Promise.resolve(null);
-            return new Promise((resolve) => {
-                opentype.load(url, (err, font) => {
-                    if (!err && font) loadedOpentypeFonts[key] = font;
-                    resolve(err ? null : font);
-                });
-            });
-        }
-        async function prepareFontsForExport() {
-            const textItems = state.customItems.filter(it => it.type === 'text');
-            const uniquePairs = new Map();
-            textItems.forEach(it => {
-                const fk = it.font || 'Noto Sans TC';
-                const wk = it.weight === 'B' ? 'B' : 'R';
-                uniquePairs.set(`${fk}|${wk}`, { fk, wk });
-            });
-            await Promise.all(Array.from(uniquePairs.values()).map(({ fk, wk }) => loadOpentypeFont(fk, wk)));
-            return loadedOpentypeFonts;
-        }
 
         const analytics = {
-            sessionId: 'MFU-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            sessionId: 'mf_' + Date.now() + '_' + Math.random().toString(36).slice(2, 8),
             currentStep: 1,
-            maxStep: 1,
-            stepStartTime: Date.now(),
-            durations: { step1: 0, step2: 0, step3: 0, step4: 0, step5: 0 },
+            startTime: Date.now(),
             submitted: false
         };
-        function buildAnalyticsPayload(action = 'track', extra = {}) {
-            const now = Date.now();
-            const elapsed = Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
-            const durations = Object.assign({}, analytics.durations);
-            const curKey = `step${analytics.currentStep}`;
-            if (durations[curKey] !== undefined) durations[curKey] += elapsed;
-            const totalSeconds = durations.step1 + durations.step2 + durations.step3 + durations.step4 + durations.step5;
-            return Object.assign({
-                action, sessionId: analytics.sessionId, igAccount: state.userIg || '',
-                processType: '無打孔（僅印刷標記）',
-                lastStep: analytics.submitted ? '已確認製作' : `Step ${analytics.maxStep}`,
-                durations, totalSeconds
-            }, extra);
-        }
 
         function showStep(stepNum) {
-            const now = Date.now();
-            const prevKey = `step${analytics.currentStep}`;
-            if (analytics.durations[prevKey] !== undefined) {
-                analytics.durations[prevKey] += Math.max(0, Math.round((now - analytics.stepStartTime) / 1000));
-            }
             analytics.currentStep = stepNum;
-            analytics.maxStep = Math.max(analytics.maxStep, stepNum);
-            analytics.stepStartTime = now;
             for (let i = 1; i <= 5; i++) {
                 const el = document.getElementById(`step${i}`);
                 if (!el) continue;
-                el.classList.toggle('hidden', i !== stepNum);
-                el.classList.toggle('flex', i === stepNum);
+                if (i === stepNum) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                }
             }
+        }
+
+        function buildAnalyticsPayload(eventType, extra = {}) {
+            return {
+                eventType,
+                sessionId: analytics.sessionId,
+                userIg: state.userIg || '',
+                step: analytics.currentStep,
+                elapsedSec: Math.round((Date.now() - analytics.startTime) / 1000),
+                timestamp: new Date().toISOString(),
+                ...extra
+            };
+        }
+
+        async function prepareFontsForExport() {
+            try {
+                if (document.fonts && document.fonts.ready) {
+                    await document.fonts.ready;
+                }
+            } catch (_) {}
         }
 
         // ==================== 標記與座標計算 ====================
@@ -1881,6 +1813,15 @@
             document.getElementById('modal-bg-controls').classList.toggle('hidden', !opts.showBgControls);
             document.getElementById('modal-hole-controls').classList.toggle('hidden', !opts.showHoleControls);
             document.getElementById('modal-tag-hole-controls').classList.toggle('hidden', !opts.showTagHoleControls);
+            const videoCtrl = document.getElementById('modal-video-controls');
+            if (videoCtrl) {
+                videoCtrl.classList.toggle('hidden', !opts.showVideoControls);
+                videoCtrl.classList.toggle('flex', Boolean(opts.showVideoControls));
+                if (!opts.showVideoControls) {
+                    const vidEl = document.getElementById('modal-material-video');
+                    if (vidEl) { vidEl.pause(); vidEl.removeAttribute('src'); }
+                }
+            }
             document.getElementById('modal-crop-controls').classList.toggle('hidden', !opts.showCropControls);
             document.getElementById('modal-cancel-btn').classList.toggle('hidden', !opts.showCancel);
             document.getElementById('modal-confirm-btn').innerText = opts.confirmText || '確定';
@@ -1888,6 +1829,8 @@
             setStep3BottomSheetLayout(useSheet);
         }
         function closeCustomModal() {
+            const vidEl = document.getElementById('modal-material-video');
+            if (vidEl) { vidEl.pause(); vidEl.removeAttribute('src'); }
             document.getElementById('custom-modal').classList.add('hidden');
             setStep3BottomSheetLayout(false); editingItemIdx = -1; modalConfirmCallback = null;
         }
@@ -1906,16 +1849,14 @@
             { targetId: 'step3-card', title: '印刷安全紅線', desc: '重要圖文請放在<span class="text-orange-600 font-black">紅色虛線框內</span>，避免裁切時切到邊緣。\n\n之後隨時可點右上角「<span class="text-orange-600 font-black">?</span>」重播導覽！', position: 'below' }
         ];
         let step3TourIndex = 0;
+        let hasAutoShownStep3TourThisLoad = false;
         function maybeAutoStartStep3Tour() {
-            try {
-                const today = new Date().toISOString().slice(0, 10);
-                if (localStorage.getItem(STEP3_TOUR_STORAGE_KEY) === today) return;
-                setTimeout(() => { if (!document.getElementById('step3').classList.contains('hidden')) startStep3Tour(false); }, 260);
-            } catch (_) {}
+            if (hasAutoShownStep3TourThisLoad) return;
+            hasAutoShownStep3TourThisLoad = true;
+            setTimeout(() => { if (!document.getElementById('step3').classList.contains('hidden')) startStep3Tour(false); }, 260);
         }
         function startStep3Tour(isManual = false) {
             step3TourIndex = 0;
-            try { if (!isManual) localStorage.setItem(STEP3_TOUR_STORAGE_KEY, new Date().toISOString().slice(0, 10)); } catch (_) {}
             document.getElementById('step3-tour-overlay').classList.remove('hidden');
             renderStep3TourStep();
         }
@@ -1963,8 +1904,33 @@
         }
 
         // ==================== Step 4 & Step 5 材質、報價與 SVG 匯出 ====================
-        const MATERIAL_LABELS = { ivory: '象牙卡', linen: '萊尼卡', gloss: '雙面亮', matte: '雙面霧' };
-        function getMaterialLabel(matKey) { return MATERIAL_LABELS[matKey] || '象牙卡'; }
+        const MEDIA_BASE_IMG = 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/images/';
+        const MEDIA_BASE_VIDEO = 'https://raw.githubusercontent.com/manyfaces2018/earring-card/main/video/';
+
+        const MATERIAL_CATALOG = [
+            { id: 'u01-ivory', name: '象牙卡', badge: '高CP', overlayDesc: '1. 無上膜。觸感像是<span class="text-orange-400 font-black">加厚版</span>的A4<span class="text-orange-400 font-black">影印紙</span>\n2. 厚度：★★★☆☆\n3. 推薦度：★★★★☆', baseQty: 200, file: 'u01-ivory_none-300um', origPrice: 199, webPrice: 179 },
+            { id: 'u02-ivoryTop', name: '頂級象牙', badge: '文青首選(厚卡)', overlayDesc: '1. 無上膜。<span class="text-orange-400 font-black">紙質約3-8%淺黃色，若印彩圖，易偏黃</span>\n2. 厚度：★★★★★\n3. 推薦度：★★★★★', baseQty: 250, file: 'u02-ivoryTop_none-420um', origPrice: 490, webPrice: 450 },
+            { type: 'compare', name: '象牙vs頂級象牙比較', file: 'com01-ivory' },
+            { id: 'u03-linen', name: '萊尼卡', badge: '十字織紋', overlayDesc: '1. 無上膜。表面具<span class="text-orange-400 font-black">十字壓紋</span>質感。\n2. 厚度：★★★☆☆\n3. 推薦度：★★★★☆', baseQty: 200, file: 'u03-linen_none-300um', origPrice: 199, webPrice: 179 },
+            { id: 'u08-top', name: '頂級卡', badge: '印刷顯色', overlayDesc: '1. 無上膜。<span class="text-orange-400 font-black">表面光滑，微反光。印彩圖，顏色鮮豔</span>\n2. 厚度：★★★★☆\n3. 推薦度：★★★★☆', baseQty: 250, file: 'u09-top-none-320um', origPrice: 350, webPrice: 300 },
+            { id: 'u04-original', name: '原麗卡', badge: '硬挺材質', overlayDesc: '1. 無上膜。最硬挺的材質。\n2. 厚度：★★★★★\n3. 推薦度：★★★★☆', baseQty: 200, file: 'u04-original_none-49um', origPrice: 500, webPrice: 450 },
+            { id: 'u06-mattTop', name: '頂級雙面霧-340um', badge: '加厚霧面', overlayDesc: '1. 上膜卡。不反光，表面輕微<span class="text-orange-400 font-black">防塵防水</span>。\n2. 厚度：★★★★☆\n3. 推薦度：★★★★☆', baseQty: 250, file: 'u06-mattTop-coated-340um', origPrice: 450, webPrice: 400 },
+            { id: 'u05-matt', name: '雙面霧', badge: '消光霧面', overlayDesc: '1. 上膜卡。不反光，表面輕微<span class="text-orange-400 font-black">防塵防水</span>。\n2. 厚度：★★★☆☆\n3. 推薦度：★★★★☆', baseQty: 200, file: 'u05-matt-coated', origPrice: 250, webPrice: 230 },
+            { id: 'u07-glossy', name: '雙面亮', badge: '顯色亮面', overlayDesc: '1. 上膜卡。會反光，表面輕微<span class="text-orange-400 font-black">防塵防水</span>，印刷色彩鮮豔。\n2. 厚度：★★★☆☆\n3. 推薦度：★★★★☆', baseQty: 200, file: 'u07-glossy-coated', origPrice: 250, webPrice: 230 },
+            { type: 'compare', name: '雙面亮vs雙面霧', file: 'com02-coat' },
+            { id: 'u10-starwhite', name: '星幻紙-380um', badge: '閃閃發光', overlayDesc: '1. 無上膜。淺黃卡，燈光反射有金屬光芒。\n2. 厚度：★★★★☆\n3. 推薦度：★★★★★', baseQty: 200, file: 'u10-starwhitenone-380um', origPrice: 400, webPrice: 380 },
+            { id: 'u11-strtPurple', name: '奇幻卡', badge: '紫色珠光', overlayDesc: '1. 無上膜。紫卡。燈光反射會有紫光芒。印彩圖容易色偏\n2. 厚度：★★☆☆☆\n3. 推薦度：★★★☆☆', baseQty: 200, file: 'u11-strtPurple-none-250g', origPrice: 900, webPrice: 810 },
+            { id: 'u12-strtLyellow', name: '炫光紙', badge: '淺黃珠光', overlayDesc: '1. 無上膜。白卡，燈光反射會有金黃光芒\n2. 厚度：★★★☆☆\n3. 推薦度：★★★★★', baseQty: 250, file: 'u12-strtLyellow-none-250g', origPrice: 500, webPrice: 450 },
+            { id: 'u13-strtYellow', name: '彩幻卡', badge: '金色珠光', overlayDesc: '1. 無上膜。黃卡，燈光反射會有金黃光芒\n2. 厚度：★★☆☆☆\n3. 推薦度：★★★☆☆', baseQty: 200, file: 'u13-strtYellow-none-220g', origPrice: 750, webPrice: 650 },
+            { type: 'compare', name: '幻卡系列比較', file: 'com03-stars' }
+        ];
+
+        function getMaterialInfo(matKey) {
+            return MATERIAL_CATALOG.find(m => m.type !== 'compare' && m.id === matKey) || MATERIAL_CATALOG[0];
+        }
+        function getMaterialLabel(matKey) {
+            return getMaterialInfo(matKey).name;
+        }
         function getFinalMods(w, h) {
             if ((w === 130 && h === 27) || (w === 27 && h === 130)) return 2;
             const maxSide = Math.max(w, h), minSide = Math.min(w, h);
@@ -1973,19 +1939,89 @@
             const bleedW = w + 2, bleedH = h + 2;
             return Math.min(Math.ceil(bleedW / 92) * Math.ceil(bleedH / 56), Math.ceil(bleedW / 56) * Math.ceil(bleedH / 92));
         }
-        function getStartingQuoteForSize(w, h, qtyStep = 0) {
+        function getStartingQuoteForSize(w, h, qtyStep = 0, matKey = state.material) {
+            const mat = getMaterialInfo(matKey);
             const mods = getFinalMods(w, h);
             const moldUnits = typeof mods === 'number' ? mods : 1;
-            const baseQty = moldUnits === 0.5 ? 400 : 200;
+            const baseQty = moldUnits === 0.5 ? mat.baseQty * 2 : mat.baseQty;
             const qtyMultiplier = Math.pow(2, qtyStep);
             const totalQty = baseQty * qtyMultiplier;
             const unitFactor = moldUnits <= 1 ? 1 : moldUnits * 2 * 0.9;
             const scaleFactor = unitFactor * qtyMultiplier;
-            const originalPrice = scaleFactor === 1 ? 199 : Math.round(199 * scaleFactor);
-            const selfPrice = scaleFactor === 1 ? 179 : Math.round(179 * scaleFactor);
+            const originalPrice = scaleFactor === 1 ? mat.origPrice : Math.round(mat.origPrice * scaleFactor);
+            const selfPrice = scaleFactor === 1 ? mat.webPrice : Math.round(mat.webPrice * scaleFactor);
             return { baseQty, moldUnits, totalQty, originalPrice, selfPrice };
         }
-        function calculateQuotePrices() { return getStartingQuoteForSize(state.cardW, state.cardH, state.qtyStep); }
+        function calculateQuotePrices() { return getStartingQuoteForSize(state.cardW, state.cardH, state.qtyStep, state.material); }
+
+        function openMaterialVideoModal(fileBase, titleText) {
+            openCustomModal({
+                title: titleText,
+                message: '',
+                showVideoControls: true,
+                confirmText: '關閉'
+            });
+            const vidEl = document.getElementById('modal-material-video');
+            const fallbackEl = document.getElementById('modal-video-fallback');
+            if (fallbackEl) fallbackEl.classList.add('hidden');
+            if (vidEl) {
+                vidEl.classList.remove('hidden');
+                vidEl.onerror = () => {
+                    vidEl.classList.add('hidden');
+                    if (fallbackEl) fallbackEl.classList.remove('hidden');
+                };
+                vidEl.src = `${MEDIA_BASE_VIDEO}${fileBase}.mp4`;
+                vidEl.load();
+                vidEl.play().catch(() => {});
+            }
+        }
+
+        function renderStep4Materials() {
+            const listEl = document.getElementById('step4-material-list');
+            if (!listEl) return;
+            const activeId = getMaterialInfo(state.material).id;
+            state.material = activeId;
+
+            listEl.innerHTML = MATERIAL_CATALOG.map(item => {
+                if (item.type === 'compare') {
+                    return `
+                    <div class="col-span-2 euro-card px-3.5 py-2.5 flex items-center justify-between gap-2 bg-gray-50">
+                        <div class="min-w-0">
+                            <div class="text-xs font-black text-gray-900 truncate">${item.name}</div>
+                            <div class="text-[11px] font-bold text-gray-500">不知道選哪款？直接看影片</div>
+                        </div>
+                        <button type="button" onclick="openMaterialVideoModal('${item.file}', '${item.name}')" class="euro-btn px-3 py-1.5 text-[11px] font-extrabold bg-white hover:bg-orange-50 shrink-0 flex items-center gap-1">
+                            <span>▶</span> 比較影片
+                        </button>
+                    </div>`;
+                }
+                const isSelected = item.id === activeId;
+                const q = getStartingQuoteForSize(state.cardW, state.cardH, 0, item.id);
+                return `
+                <div id="mat-card-${item.id}" onclick="selectMaterial('${item.id}')" class="${isSelected ? 'euro-card-orange' : 'euro-card'} p-2.5 cursor-pointer transition-all flex flex-col gap-2 min-w-0">
+                    <div class="relative w-full aspect-square rounded-xl border-2 border-black overflow-hidden bg-gray-100">
+                        <img src="${MEDIA_BASE_IMG}${item.file}.jpg" alt="${item.name}" class="w-full h-full object-cover block" onerror="this.style.opacity='0'">
+                        <span class="absolute top-1.5 left-1.5 bg-[#fed7aa]/95 text-gray-900 text-[10px] font-black px-1.5 py-0.5 rounded-md border border-black leading-tight max-w-[90%] truncate">
+                            ${item.badge || ''}
+                        </span>
+                        ${isSelected ? `
+                        <div class="absolute inset-0 bg-black/65 flex items-center justify-center p-2.5 pointer-events-none">
+                            <p class="text-[11px] font-bold text-white leading-snug whitespace-pre-line">${item.overlayDesc || ''}</p>
+                        </div>` : ''}
+                        <button type="button" onclick="event.stopPropagation(); openMaterialVideoModal('${item.file}', '${item.name} 實拍影片')" class="absolute bottom-1.5 right-1.5 bg-black/80 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md flex items-center gap-1 hover:bg-black active:scale-95 transition-transform">
+                            <span>▶</span> video
+                        </button>
+                    </div>
+                    <div class="flex flex-col gap-0.5 min-w-0 px-0.5">
+                        <div class="flex items-center gap-1.5 min-w-0">
+                            <input id="radio-mat-${item.id}" type="radio" name="material-opt" ${isSelected ? 'checked' : ''} class="shrink-0">
+                            <span class="font-black text-xs text-gray-900 truncate">${item.name}</span>
+                        </div>
+                        <div class="pl-6 text-xs font-extrabold text-orange-600">$${q.selfPrice.toLocaleString()} 起</div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
 
         function buildStaticCardPreviewHTML(maxW, maxH) {
             syncHoleGroupsState();
@@ -2020,15 +2056,12 @@
             }
             document.getElementById('step4-preview-box').innerHTML = buildStaticCardPreviewHTML(240, 130);
             document.getElementById('step4-spec-summary').innerText = `尺寸：${state.cardW} x ${state.cardH} mm ｜ ${mods} 單位`;
-            selectMaterial(state.material || 'ivory');
+            renderStep4Materials();
             showStep(4);
         }
         function selectMaterial(mat) {
             state.material = mat;
-            ['ivory', 'linen', 'gloss', 'matte'].forEach(key => {
-                document.getElementById(`mat-card-${key}`).className = key === mat ? 'euro-card-orange p-4 cursor-pointer transition-all' : 'euro-card p-4 cursor-pointer transition-all';
-                document.getElementById(`radio-mat-${key}`).checked = key === mat;
-            });
+            renderStep4Materials();
         }
         function goToStep5() {
             state.qtyStep = 0; analytics.submitted = false;
@@ -2116,6 +2149,33 @@
             return `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" width="${w}mm" height="${h}mm" viewBox="0 0 ${w} ${h}">\n  <g id="card-background">\n    <rect x="0" y="0" width="${w}" height="${h}" fill="${state.cardBg || '#ffffff'}" stroke="#000000" stroke-width="${borderStrokeMm}" />\n  </g>\n  <g id="punch-marks">\n${marksSvg}  </g>\n  <g id="artwork">\n${artworkSvg}  </g>\n</svg>`;
         }
 
+        async function generatePreviewJPG() {
+            try {
+                const svgStr = generateDesignSVG();
+                const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+                const url = URL.createObjectURL(svgBlob);
+                return await new Promise((resolve) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const scale = 12;
+                        const canvas = document.createElement('canvas');
+                        canvas.width = Math.max(100, Math.round(state.cardW * scale));
+                        canvas.height = Math.max(100, Math.round(state.cardH * scale));
+                        const ctx = canvas.getContext('2d');
+                        ctx.fillStyle = state.cardBg || '#ffffff';
+                        ctx.fillRect(0, 0, canvas.width, canvas.height);
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        URL.revokeObjectURL(url);
+                        resolve(canvas.toDataURL('image/jpeg', 0.9));
+                    };
+                    img.onerror = () => { URL.revokeObjectURL(url); resolve(''); };
+                    img.src = url;
+                });
+            } catch (_) {
+                return '';
+            }
+        }
+
         function handleConfirmProduction() {
             openCustomModal({
                 title: '無打孔製作前提醒',
@@ -2145,9 +2205,36 @@
                 if (cInput && curIg && curIg.toLowerCase() !== 'fun') cInput.value = curIg;
             }, 30);
         }
+
+        let isSubmittingOrder = false;
         async function submitOrderToGAS(customerNote = '') {
+            if (isSubmittingOrder) return;
+            isSubmittingOrder = true;
+            const confirmBtn = document.getElementById('btn-confirm-order');
+            const origBtnText = confirmBtn ? confirmBtn.innerText : '確 認 製 作';
+            if (confirmBtn) {
+                confirmBtn.disabled = true;
+                confirmBtn.innerText = '傳送設計中...';
+                confirmBtn.classList.add('opacity-60', 'cursor-not-allowed');
+            }
             syncHoleGroupsState();
             const { moldUnits, totalQty, originalPrice, selfPrice } = calculateQuotePrices();
+            const codeKey = (state.discountCode || '').toUpperCase();
+            const discountInfo = codeKey ? DISCOUNT_CODES[codeKey] : null;
+            const discountAmount = discountInfo
+                ? (discountInfo.type === 'percent' ? Math.max(0, selfPrice - Math.round(selfPrice * discountInfo.value)) : Math.min(selfPrice, Math.max(0, discountInfo.value)))
+                : 0;
+            const subtotalPrice = Math.max(0, selfPrice - discountAmount);
+            const shippingFee = subtotalPrice >= 1000 ? 0 : 38;
+            const totalPrice = subtotalPrice + shippingFee;
+            const igItem = state.customItems.find(it => it.type === 'ig');
+            const textDetails = state.customItems
+                .filter(it => it.type === 'text')
+                .map((it, i) => `${i + 1}. 「${it.text}」 (${it.font || 'Noto Sans TC'}/${it.weight || 'R'}, ${it.size}pt, ${it.color || '#000000'})`)
+                .join('\n') || '無';
+            const uploadedLogos = state.customItems
+                .filter(it => it.type === 'logo' && it.imgDataUrl)
+                .map((it, i) => ({ name: `logo_${i + 1}.${it.imgExt || 'png'}`, dataUrl: it.imgDataUrl, mimeType: it.imgMimeType || 'image/png' }));
             const tagText = state.hasTagHole ? `是（3mm 十字標記，僅標記吊牌孔位置，需自行打孔，距上緣 ${state.tagHoleY}mm）` : '否';
             const specs = {
                 processType: '無打孔（僅印刷標記）',
@@ -2157,19 +2244,45 @@
                 size: `${state.cardW} x ${state.cardH} mm (${moldUnits} 單位)`,
                 holeStyle: `無打孔（僅印刷標記；耳針標記 ${state.holeGroups.length} 對／吊牌孔：${tagText}）`,
                 bgColor: state.cardBg || '#ffffff',
+                igColor: igItem ? (igItem.color || '#000000') : '無',
+                textDetails,
                 originalPrice: `$${originalPrice.toLocaleString()}`,
                 selfPrice: `$${selfPrice.toLocaleString()}`,
+                discountCode: codeKey || '無',
+                discountAmount: discountAmount > 0 ? `-$${discountAmount.toLocaleString()}` : '$0',
+                subtotalPrice: `$${subtotalPrice.toLocaleString()}`,
+                shippingFee: `$${shippingFee.toLocaleString()}`,
+                totalPrice: `$${totalPrice.toLocaleString()}`,
                 customerNote: customerNote || '無'
             };
             await prepareFontsForExport();
-            const payload = buildAnalyticsPayload('submit_order', { specs, svgContent: generateDesignSVG() });
-            if (!GAS_WEB_APP_URL) return;
+            const svgContent = generateDesignSVG();
+            const jpgBase64 = await generatePreviewJPG();
+            const payload = buildAnalyticsPayload('submit_order', {
+                emailSubject: `【百臉無打孔耳卡／香水卡】新訂單 - ${state.userIg || '未填寫'}`,
+                specs,
+                svgContent,
+                jpgBase64,
+                uploadedLogos
+            });
+            if (!GAS_WEB_APP_URL) {
+                isSubmittingOrder = false;
+                if (confirmBtn) { confirmBtn.disabled = false; confirmBtn.innerText = origBtnText; confirmBtn.classList.remove('opacity-60', 'cursor-not-allowed'); }
+                return;
+            }
             try {
                 await fetch(GAS_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
                 analytics.submitted = true;
                 openCustomModal({ title: '送出成功！', message: `已收到您的無打孔設計與規格（${state.userIg}），歡迎私訊 @manyfaces2018 加快對稿。` });
             } catch (_) {
                 openCustomModal({ title: '傳送失敗', message: '網路連線異常，請截圖私訊 @manyfaces2018。' });
+            } finally {
+                isSubmittingOrder = false;
+                if (confirmBtn) {
+                    confirmBtn.disabled = false;
+                    confirmBtn.innerText = origBtnText;
+                    confirmBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+                }
             }
         }
     </script>
