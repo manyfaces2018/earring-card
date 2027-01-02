@@ -71,6 +71,14 @@
             display: flex;
             flex-direction: column;
         }
+        /* Step 3 進入編輯狀態（底部抽屜開啟）時，網格背景變成淺橘色 #f7b52c（透明度 35%） */
+        body.step3-editing-bg {
+            background-color: rgba(247, 181, 44, 0.35);
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
         #step3 {
             touch-action: manipulation;
         }
@@ -1840,6 +1848,7 @@
         let modalConfirmCallback = null;
         function setStep3BottomSheetLayout(active) {
             isBottomSheetActive = Boolean(active);
+            document.body.classList.toggle('step3-editing-bg', isBottomSheetActive);
             document.getElementById('main-brand-header').classList.toggle('hidden', isBottomSheetActive);
             document.getElementById('step3-top-bar').classList.toggle('hidden', isBottomSheetActive);
             document.getElementById('step3-sheet-gesture-hint').classList.toggle('hidden', !isBottomSheetActive);
