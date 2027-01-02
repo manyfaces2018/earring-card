@@ -71,6 +71,15 @@
             display: flex;
             flex-direction: column;
         }
+        /* Step 3 編輯狀態（底部抽屜開啟時）：保留原本十字網格線，並疊加一層淺橘色 #f7b52c（35% 透明度） */
+        body.step3-editing-bg {
+            background-color: #f8f9fa;
+            background-image: 
+                linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px),
+                linear-gradient(rgba(247, 181, 44, 0.35), rgba(247, 181, 44, 0.35));
+            background-size: 20px 20px, 20px 20px, 100% 100%;
+        }
         /* 歐美粗框立體卡片與按鈕風格 */
         #step3 {
             touch-action: manipulation;
@@ -2020,11 +2029,11 @@
 
             // 每一組耳孔獨立渲染，僅「當前選取的那一組（左右兩孔）」顯示虛線外框（單擊藍線、雙擊編輯抽屜中橘線）
             const isHoleEditing = isBottomSheetActive && !document.getElementById('modal-hole-controls')?.classList.contains('hidden');
+            // 每一組耳孔獨立渲染，僅「當前選取的那一組（左右兩孔）」顯示藍色虛線外框
             state.holeGroups.forEach((grp, gIdx) => {
                 const isGroupSelected = (state.selectedHoleIdx === gIdx);
-                const holeOutlineColor = isHoleEditing ? '#f97316' : '#00a0e9';
                 const holeOutline = isGroupSelected
-                    ? `outline: 1.5pt dashed ${holeOutlineColor}; outline-offset: 2px; cursor: move;`
+                    ? `outline: 1.5pt dashed #00a0e9; outline-offset: 2px; cursor: move;`
                     : '';
                 const pairHoles = [grp.left, grp.right];
                 pairHoles.forEach((h, sideIdx) => {
@@ -2043,14 +2052,12 @@
                 });
             });
 
-            // 客製化文字與 IG 圖示 / LOGO 圖片（自動防遮：LOGO 永遠排在文字與 IG 圖示下層；單擊藍線、雙擊編輯抽屜中橘線）
+            // 客製化文字與 IG 圖示 / LOGO 圖片（自動防遮：LOGO 永遠排在文字與 IG 圖示下層；統一藍色虛線外框）
             getOrderedCustomItemEntries().forEach(({ item, idx }) => {
                 const leftPx = item.x * PX_PER_MM;
                 const topPx = item.y * PX_PER_MM;
-                const isEditingThis = isBottomSheetActive && editingItemIdx === idx;
-                const itemOutlineColor = isEditingThis ? '#f97316' : '#00a0e9';
                 const selectedOutline = (state.selectedCustomIdx === idx)
-                    ? `outline: 1.5pt dashed ${itemOutlineColor}; outline-offset: 2px;`
+                    ? `outline: 1.5pt dashed #00a0e9; outline-offset: 2px;`
                     : '';
                 if (item.type === 'text') {
                     const fontPx = item.size * (PX_PER_MM * 0.3527);
@@ -2179,8 +2186,7 @@
             document.querySelectorAll('.custom-item').forEach(el => {
                 const idx = Number(el.dataset.idx);
                 if (idx === state.selectedCustomIdx) {
-                    const isEditingThis = isBottomSheetActive && editingItemIdx === idx;
-                    el.style.outline = `1.5pt dashed ${isEditingThis ? '#f97316' : '#00a0e9'}`;
+                    el.style.outline = `1.5pt dashed #00a0e9`;
                     el.style.outlineOffset = '2px';
                     el.style.cursor = 'move';
                 } else {
@@ -2189,11 +2195,10 @@
                     el.style.cursor = 'pointer';
                 }
             });
-            const isHoleEditing = isBottomSheetActive && !document.getElementById('modal-hole-controls')?.classList.contains('hidden');
             document.querySelectorAll('.hole-item').forEach(el => {
                 const gIdx = Number(el.dataset.group);
                 if (state.selectedHoleIdx !== -1 && gIdx === state.selectedHoleIdx) {
-                    el.style.outline = `1.5pt dashed ${isHoleEditing ? '#f97316' : '#00a0e9'}`;
+                    el.style.outline = `1.5pt dashed #00a0e9`;
                     el.style.outlineOffset = '2px';
                     el.style.cursor = 'move';
                 } else {
@@ -3781,6 +3786,7 @@
 
         function setStep3BottomSheetLayout(active) {
             isBottomSheetActive = Boolean(active);
+            document.body.classList.toggle('step3-editing-bg', isBottomSheetActive);
             const headerEl = document.getElementById('main-brand-header');
             const topBarEl = document.getElementById('step3-top-bar');
             const hintEl = document.getElementById('step3-sheet-gesture-hint');
