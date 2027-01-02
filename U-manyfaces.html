@@ -1182,6 +1182,65 @@
             document.getElementById('zoom-level-label').innerText = `${Math.round(userZoom * 100)}%`;
         }
         function resetStep3Zoom() { userZoom = 1; panX = 0; panY = 0; applyStep3WrapperTransform(false); }
+        (function initStep3PinchZoom() {
+            const canvasArea = document.getElementById('step3-canvas-area');
+            if (!canvasArea) return;
+            let isPinching = false, isSinglePanning = false;
+            let startDist = 1, startZoom = 1;
+            let startMidX = 0, startMidY = 0;
+            let panStartX = 0, panStartY = 0;
+            let startPanX = 0, startPanY = 0;
+
+            canvasArea.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 2) {
+                    e.preventDefault();
+                    isPinching = true;
+                    isSinglePanning = false;
+                    const t0 = e.touches[0];
+                    const t1 = e.touches[1];
+                    startDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+                    startZoom = userZoom;
+                    startMidX = (t0.clientX + t1.clientX) / 2;
+                    startMidY = (t0.clientY + t1.clientY) / 2;
+                    startPanX = panX;
+                    startPanY = panY;
+                } else if (e.touches.length === 1 && userZoom > 1.01) {
+                    if (e.target.closest('.custom-item, .hole-item, #tag-hole-item')) return;
+                    isSinglePanning = true;
+                    panStartX = e.touches[0].clientX;
+                    panStartY = e.touches[0].clientY;
+                    startPanX = panX;
+                    startPanY = panY;
+                }
+            }, { passive: false });
+
+            canvasArea.addEventListener('touchmove', (e) => {
+                if (isPinching && e.touches.length === 2) {
+                    e.preventDefault();
+                    const t0 = e.touches[0];
+                    const t1 = e.touches[1];
+                    const dist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY) || 1;
+                    const midX = (t0.clientX + t1.clientX) / 2;
+                    const midY = (t0.clientY + t1.clientY) / 2;
+                    userZoom = Math.max(1, Math.min(4, startZoom * (dist / startDist)));
+                    panX = startPanX + (midX - startMidX);
+                    panY = startPanY + (midY - startMidY);
+                    applyStep3WrapperTransform(true);
+                } else if (isSinglePanning && e.touches.length === 1 && userZoom > 1.01) {
+                    e.preventDefault();
+                    panX = startPanX + (e.touches[0].clientX - panStartX);
+                    panY = startPanY + (e.touches[0].clientY - panStartY);
+                    applyStep3WrapperTransform(true);
+                }
+            }, { passive: false });
+
+            const endTouch = (e) => {
+                if (e.touches.length < 2) isPinching = false;
+                if (e.touches.length === 0) isSinglePanning = false;
+            };
+            canvasArea.addEventListener('touchend', endTouch);
+            canvasArea.addEventListener('touchcancel', endTouch);
+        })();
         function updateEarringEyeIcon() {
             const svg = document.getElementById('icon-earring-eye');
             if (!svg) return;
